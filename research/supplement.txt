@@ -1,0 +1,38 @@
+cap|b|W Corp. L3 Cleanup Captain Outis
+wcor|b|W Corp.
+wtrain|r|WARP Corp.
+wpr|b|Craving Bloodbag Passenger
+wpv|b|Violent Bloodbag Passenger
+wpa|b|Aggressive Bloodbag Passenger
+wpx|b|Bloodbag Prosthetic Fixer
+hn|b|Heishou Pack - Mao: Featherstriker
+hm|b|Heishou Pack - Mao: Umbrastriker
+hd|b|Heishou Pack - Si : Depthstriker
+hv|b|Heishou Pack - Si : Veilstriker
+hsd|b|Heishou Pack - Si : Shadestriker
+nsev|b|N Corp. E.G.O::Fell Bullet Yi Sang
+thumb|b|The Thumb
+inde|b|The Index
+thru|r|The Thumb (reception)
+inru|r|The Index Proxies (reception)
+pres|r|Index Proselytes (reception)
+ldc|b|LCD
+lcc|b|LCCA
+lce|b|LCE
+lca|b|LCA
+lbus|b|Mephistopheles
+ldn|b|Dante's Notes
+wbut|b|Hostile Wuthering Heights Butler
+wbut2|b|Trained Wuthering Heights Butler
+wdead|b|Fierce Dead Rabbits Henchman
+lmw|b|Well-dressed Bloodbag
+lme|b|Embellished Bloodbag
+lmi|b|Insane Fashionista Bloodfiend
+lmp|b|The Priest/Enemy
+lmpr|b|Bloodbag of the Painful Parade
+lmr|b|Bloodbag of the Rear Parade
+lmd|b|Dulcinea/Enemy
+lmh|b|Bloodfiend of the Happy Parade
+lmj|b|Bloodfiend of the Joyful Parade
+lml|b|La Manchaland's Don Quixote/Enemy
+lmf|b|Bloodfiends

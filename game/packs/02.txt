@@ -1,0 +1,106 @@
+#一级安保 adce89 1 K3
+一级警备员 m1_121.KG.KAsH1 盔 K Corp. Class 1
+受威胁的警备员 m1_121.HsP1 人 Threatened K Corp. Class 1 Staff
+惊慌的警备员 v1.DqR2 盾 Unnerved K Corp. Class 1 Staff
+安保警棍 m2.AxS2 棒 Baton
+安保盾牌 m2_141.G.A1 盾 Shield
+复苏警卫·警棍 m3!.R2.WxT3 棒 Revived K Corp. Security (Baton)
+复苏警卫·盾牌 m3!.G.R2.HsA1 盾 Revived K Corp. Security (Shield)
+失控的安保系统 x2.PxS2.PyP1 眼 Hacked
+再起动 o2.iP1r,R2.dD 机 Revived
+安保复苏 o3!.dS.fH1 针 Revived K Corp. Staff >复苏的安保人员
+复苏的安保人员 m2~_231.R2 盔 Revived K Corp. Staff
+#二级检查站 56c3d6 1 K3
+检查站警备员 m2.G.V 盾 K Corp. Checkpoint Security
+冷静的警备员 r3_231.G.KAxD1 靶 Calm K Corp. Checkpoint Security
+沉默的警备员 m2.V.KG 面 Quiet K Corp. Checkpoint Security
+严厉的警备员 v3!.Q.MrB 棒 Stern K Corp. Checkpoint Security
+可靠的警备员 m4.G.A1.KHqR1 盾 Reliable K Corp. Checkpoint Security
+二级安保班 m4!.G.Y1.KP1 队 Class 2 Security
+检查站闸机 m2_051.G.DhH1 闸 K Corp. Checkpoint Security
+身份查验 o2.eB.dD 卡 Checkpoint Security
+禁止通行 x2.TxL 门 ks:No Trespassing
+可疑人员 o2.eS2,B 眼 ks:Suspicious Individuals
+强制拘束 o3.eB.eB 链 ks:Restrain
+检查站冲突 o3.wX3.hH1 盾 K:Canto III · Checkpoint
+#三级切除科 e1eb87 2 K5
+三级切除人员 v4!.R2.HsP1 剑 K Corp. Class 3 Excision Staff
+切除科精锐 v5*.A1.R2.HsP1.WxD1 盔 K3:K Corp. Class 3 · Elite
+阻截入侵者 m3_241.G.EeB,U1w 矛 Impede the Intruder
+腐坏之刃 m3.V.WxD2w 刀 Decay Blade
+切除目标 o3!.eD3,D2w 靶 Excise Target
+腐坏安瓿 o2.eU1,D2 瓶 Decay Ampule
+安瓿注射 o1.iH1,H1r,R1 针 Ampule Injection
+再生安瓿启动 o2.iP2r,R2 药 Regeneration Ampule Activation
+三级强化人员 m5!.G.HsR2.AxD1 甲 ks:K Corp. Class 3 Empowered Staff
+过载恢复弹 r4.WqR2.HsP1 弹 ks:Overloaded HP Bullet
+治疗安瓿 x1.YtH2 滴 ks:Healing Ampule Injection
+应急投药 x2.ZhH3.ZyR1 针 ks:Emergency Ampule Administration
+#无人机组 80ebbf 0 K3
+摄影无人机 r2_121.EdD 眼 K Corp. Filming Drone
+逮捕无人机 r3.EeB 网 K Corp. Arrest Drone
+再生无人机 r3_231.BqR1.KBqH1 机 Regen Drone
+遭入侵的再生机 b4.HrD2.DyH2 电 Hacked K Corp. Regen Drone
+展开机械臂 v2.Q.MqR1 爪 kk:Hacked Regen Drone (arms extended)
+寻找无人机 o2.dT.dD 靶 kk:Looking for a Drone >再生机体
+再生机体 r1~_121.EyR1 机 K Corp. Regen Drone
+现场摄录 x1.CdD.CyW 眼 K Corp. Filming Drones
+影像回传 o2.dD2 卷 K:Filming Drones · Singularity
+无人机拦截 x2.TxX2.TxB 网 K Corp. Arrest Drone
+恢复弹 o1.lH1w,H2 弹 ks:HP Bullet
+过载注射 o2!.iN2,D1,R1 针 ks:Overloaded HP Bullet
+#奇点研究 8bffa1 0 K
+流泪之物·泪滴 o1~.iR1.hH1 滴 K1:The Tearful Thing
+泪水提炼 m3.G.EdT 管 Helapoiesis >流泪之物·泪滴
+再生安瓿 o1~.iR1,R1w,H1 瓶 K5:Regeneration Ampule Activation
+安瓿生产线 r4!.EdT.BdTh 机 Helapoiesis >再生安瓿
+生命复原 o4!.fH2.fR2 心 Singularity · Helapoiesis
+液化 o5*.eZ.hH2 滴 Helapoiesis · Overdose
+奇点的代价 o3.hD2.dD3 眼 K1:The Tearful Thing
+苦难的影像 b5!.ErS3.BdT 框 K1:Backstory >流泪之物·泪滴
+镜头中的灾难 x2*.XhI.XdT 眼 K1:The Tearful Thing >流泪之物·泪滴
+眼泪之源 m7*.G.A1.BfR1.HdT 滴 K1:Backstory >流泪之物·泪滴
+禁忌_K185 o3!.eC,B 封 Taboo K185
+#十一巢 9fbd69 2 K
+食品资源开发部 r4!.EdD.BqH1 瓶 K Corp. Department of Food Resource Development
+食品部研究员 m2_221.DqR1.DdD1 书 K Corp. Department of Food Resource Development
+概念焚烧机 b6*.EeC.WxD2 焰 Concept Incinerator
+技术解放事件 o4!.gS2.dD2 机 Technology Liberation Alliance
+卡尔夫镇 m4_351.G.DhH2.DqR1 楼 Calw
+卡尔夫惨剧 o4.bD2.dD 火 Calw · Canto III
+K-02支部 m5!.G.EnA1.DdD 门 K4:Location · Branch K-02
+鸡肉店的委托 o2.dD.hH2 信 Eunbong’s Bar & Fryers
+菩萨炸鸡 m1_121.DqH1,R1 碗 Bodhisattva Chicken
+头鸡附身 o2.uC,S1 面 Headchicken a.k.a. Bongy
+眩晕的警备员 m1_131.DrS1 盔 K3:Stunned K Corp. Checkpoint Security
+困惑的警备员 r2.HqP1 人 K3:Confused K Corp. Checkpoint Security
+恍惚的警备员 v2.MrS2 棒 K3:Hazed K Corp. Checkpoint Security
+招架不住的警备员 m3.DyR3 盾 K3:Swamped K Corp. Checkpoint Security
+头鸡安保队 m4!.V.DdS 队 K3:Chicken-headed K Corp. Checkpoint Security >附身的安保
+附身的安保 m2~_231.G 面 K3:Chicken-headed Security
+#警备战术 c4dbb8 1 kd
+近距离射击 o2.eX4 枪 Proximity Shooting
+无人机后撤 o1.iL.hH1 翼 Retreat
+闪光压制 o2.rB.rS2 星 Flash
+弱点扫描 o1.eS2.dD 靶 kf:Scanning for Weaknesses
+阻挠移动 x1.TxB.TyR1 链 kf:Impeding Movement
+制服目标 o3.eB,D2 棒 ka:Neutralize Target
+#无人机组·应急程式 80ebbf 0 kr
+治疗弹投放 r3_231.EoR1.BhH1 药 Administering HP Ampule
+抗性安瓿 o1.iA1r,H1 瓶 Administering Resister Ampule
+腐坏弹发射 b5!.ErU1.WxS2 弹 Discharging Decay Ampule
+回避机动 x2.YtL.YhH2 翼 Initiating evasive maneuver
+持续交战 o2!.iP1,Ff.dD1 枪 Continue engaging.
+#检查站·警棍组 59bda9 1 ka
+保安突袭 v2_221.MrT1,U1w 棒 Raid
+压倒拘捕 o2.eT2,E,B 链 Takedown
+恢复弹启动 x2.YtR2.YdT 针 Activate HP Bullet >再生安瓿
+恐惧装置 r3_131.BwS1.G 机 Terror Device
+紧张戒备 m2_131.G.HqR1 盾 Nervous
+#复苏警卫·盾阵 70b699 2 kv
+警卫庇护 m3.G.EnR1 盾 Shelter
+盾墙封锁 m4!.G.AxT3,E 闸 Blockade
+相互掩护 o2.iG.iA1 盾 Cover
+#三级切除科·强化 e1eb87 2 K5
+高阶安瓿 o3!.iN1,R3.dT 针 High-grade Ampule >流泪之物·泪滴
+切除科诱敌 m5*_352.G.HrU1.DdT 靶 Aggro >再生安瓿

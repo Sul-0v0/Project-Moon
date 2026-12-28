@@ -1,0 +1,22 @@
+lW|l|E.G.O武器
+lB|l|E.G.O护甲
+K5|b|K Corp. Class 3 Excision Staff Hong Lu
+ks|b|K Corp. Class 3 Excision Staff
+kk|b|K Corp. Class 1 Staff
+kd|b|K Corp. Arrest Drone
+kf|b|K Corp. Filming Drone
+ke|b|K Corp. Regen Drone
+ka|b|Calm K Corp. Checkpoint Security
+kv|b|Revived K Corp. Security (Shield)
+kb|b|Revived K Corp. Security (Baton)
+kr|b|Hacked K Corp. Regen Drone
+kb1|b|Brazen Bull
+kt|b|The Tearful Thing
+lcc|b|Helapoiesis
+RR|r|R Corp. (reception)
+WW|r|WARP Cleanup Crew (reception)
+EE|b|K Corp. Checkpoint Security
+TT|b|T Corp. Class 3 Collector - Suppress
+TN|b|T Corp. Class 3 Collector - Neutralize
+TR|b|Imagined T Corp. Class 3 Collector
+TE|b|T Corp. Class 2 Collection Staff

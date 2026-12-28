@@ -1,0 +1,6 @@
+The Control Team is managed by the Sephirah Malkuth and is located in the Asiyah layer of the facility. It is the first Department unlocked within the facility, becoming accessible on Day 1. This Department has a maximum of 4 Abnormality Containment Units that will be unlocked as the game progresses.
+The Control Team is in charge of monitoring employees and Abnormalities. They surveil the various parts of the facility through CCTV feeds, giving immediate orders to other employees.
+The Agents will wear red shoulder bands with the letter 'M' on them. The Clerks will wear brown suits with yellow ties. The Team's main color is Light Yellow.
+The Department Functions help increase the mobility of the employees in the facility.
+Clerk Benefits: Increase the Movement Speed of all employees in the facility based on the percentage of Clerks alive and sane within the department. If all the Clerks of the department are dead and/or panicking, the effects are negated.
+Atziluth: Record Team - Extraction Team - Architecture Team

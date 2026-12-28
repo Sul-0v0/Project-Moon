@@ -1,0 +1,56 @@
+K5|b|K Corp. Class 3 Excision Staff Hong Lu
+T3|b|T Corp. Class 3 VDCU Staff Outis
+T4|b|T Corp. Class 3 Collection Staff Don Quixote
+T5|b|T Corp. Class 2 Collection Staff Rodion
+H1|b|Heishou Pack
+H2|b|Heishou Pack - Mao Branch Adept Faust
+H3|b|Heishou Pack - Mao Branch Ryōshū
+H4|b|Heishou Pack - Mao Branch Outis
+H5|b|Heishou Pack - Si Branch Adept Meursault
+H6|b|Heishou Pack - Si Branch Gregor
+H7|b|Heishou Pack - Si Branch Rodion
+H8|b|Heishou Pack - Wu Branch Adept Yi Sang
+H9|b|Heishou Pack - You Branch Adept Heathcliff
+H10|b|Heishou Pack - You Branch Sinclair
+H11|b|Heishou Pack - Wei Branch Don Quixote
+R1|b|R Corp. 4th Pack Rabbit Heathcliff
+R2|b|R Corp. 4th Pack Reindeer Ishmael
+R3|b|R Corp. 4th Pack Reindeer Hong Lu
+R4|b|R Corp. 4th Pack Reindeer Rodion
+R5|b|R Corp. 4th Pack Rhino Meursault
+W1|b|W Corp. L4 Cleanup Agent - CCA Heathcliff
+W2|b|W Corp. L3 Cleanup Captain Outis
+W3|b|W Corp. L3 Cleanup Agent Yi Sang
+W4|b|W Corp. L3 Cleanup Agent Don Quixote
+W5|b|W Corp. L3 Cleanup Agent Ryōshū
+W6|b|W Corp. L2 Cleanup Agent Faust
+W7|b|W Corp. L2 Cleanup Agent Meursault
+W8|b|W Corp. L2 Cleanup Agent Hong Lu
+N1|b|Grand Magasin Sisyphe
+N2|b|N Corp. Service des Clous
+N3|b|N Corp. Großhammer Meursault
+N4|b|N Corp. Mittelhammer Don Quixote
+N5|b|N Corp. Mittelhammer Rodion
+N6|b|N Corp. Kleinhammer Heathcliff
+N7|b|N Corp. E.G.O::Fell Bullet Yi Sang
+N8|b|N Corp. E.G.O::Contempt, Awe Ryōshū
+F1|b|The House of Spiders: The Pinky Apprentice Sinclair
+LM1|b|The Barber of La Manchaland Outis
+LM2|b|The Priest of La Manchaland Gregor
+LM3|b|The Princess of La Manchaland Rodion
+LM4|b|The Manager of La Manchaland Don Quixote
+LM5|b|The Prince of La Manchaland Meursault
+WH1|b|Hostile Wuthering Heights Butler
+WH2|b|Trained Wuthering Heights Butler
+WH3|b|Wild Hunt Heathcliff
+WH4|b|Wuthering Heights Chief Butler Outis
+WH5|b|Wuthering Heights Butler Faust
+e58|b|K Corp. Checkpoint Security
+e59|b|K Corp. Excision Staff
+e63|b|T Corp. Class 3 Collection Staff
+e64|b|T Corp. Class 2 Collection Staff
+e68|b|Edgar Family Butler Ishmael
+e69|b|Edgar Family Chief Butler Ryōshū
+e70|b|The One Who Grips Faust
+e90|b|LCB Sinner Ishmael
+e94|b|District 20 Yurodiviye Hong Lu

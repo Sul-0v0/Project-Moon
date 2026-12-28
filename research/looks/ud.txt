@@ -1,0 +1,4 @@
+The Disciplinary Team is managed by the Sephirah Gebura and is located in the Briah layer of the facility. It can either be the sixth or seventh Department unlocked in the facility, depending on if it or the Welfare Team is chosen on Day 26.
+The Agents will wear red shoulder bands with the letter 'G' on them. The Clerks will wear red tracksuits with light gray lines and red pants. The Team's main color is Red.
+Continuous Service: Increase E.G.O Weapon Attack Speed of the respective Agent by the amount of days in a row while assigned to the department. It will reset if reassigning the agent out or to another department for a day.
+Atziluth: Record Team - Extraction Team - Architecture Team

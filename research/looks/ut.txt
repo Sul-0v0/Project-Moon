@@ -1,0 +1,4 @@
+The Training Team is managed by the Sephirah Hod and is located in the Asiyah layer of the facility. It can either be the third or fourth Department unlocked in the facility, depending on if it or the Safety Team is chosen on Day 11.
+The Agents will wear orange shoulder bands with the letter 'H' on them. The Clerks will wear orange knitted cardigans with black pockets over white dress shirts, red bowties and black pants. The Team's main color is Orange.
+Office Worker Effect: Increase the Growth Rate (Stat increase by works) of all the employees in the facility by the percentage of Clerks alive and sanity of the department. If all the Clerks of the department are dead and/or panicking&gt;, the effects are negated.
+Atziluth: Record Team - Extraction Team - Architecture Team

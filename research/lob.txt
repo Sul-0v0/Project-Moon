@@ -1,0 +1,24 @@
+lW|l|E.G.O武器
+lB|l|E.G.O护甲
+lC|l|部门
+lT|l|职员
+lH|l|考验
+lR|g|Research
+lV|g|Bullet Research
+lK|g|Daily Cycle
+lM|g|Qliphoth Meltdown
+lz|g|Abnormality Work
+luc|g|Employees
+lt|g|E.G.O Weapons
+ls|g|Extraction Team
+lWhite|g|Ordeals of White
+lhist|r|Floor of History
+llit|r|Floor of Literature
+lart|r|Floor of Art
+ltech|r|Floor of Technological Sciences
+lgen|r|Floor of General Works
+lnat|r|Floor of Natural Sciences
+lsoc|r|Floor of Social Sciences
+llan|r|Floor of Language
+lphi|r|Floor of Philosophy
+lrel|r|Floor of Religion

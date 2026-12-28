@@ -1,0 +1,116 @@
+#LCB·巴士部 c94638 0 lbus
+梅菲斯托费勒斯 v6*_452.R2.KG.MdD1 车 Mephistopheles
+脑啡肽提取 o1.dT.dD1 管 Enkephalin Extraction >脑啡肽
+脑啡肽 o0~.dP1.yR1w 瓶 Enkephalin
+巴士后门 m2_131.EqM1.DdD1c 门 Backdoor
+耐久模式 x2.XhH2.XyA1 甲 Endure Mode
+备用供电系统 o2!.dM1,P1.dT 电 Backup Power System >脑啡肽
+小艇形态 v3_321.Q.KM 车 Skiff
+巴士再生 o2.iR2,H2.dT 轮 Regeneration >脑啡肽
+#LCB·罪人 c2483b 0 lcs
+罪人小队 m3.KG.KBnP1 队 LCB · Sinners
+入职契约 o1.iK1,H1 纸 Contracts
+契约承诺 x2!.YdD1.YyW 信 Contractual Promise
+罪人招募 o2.yK1.dD1,D1c 纸 Recruitment
+军人思维 r3_231.KWxT2.KMrX1 靶 westOU:Military Mindset
+回身斩 m2_211.V.KHxX1 刃 westOU:Backslash
+连续斧击 m4!.F.KP1 斧 westRO:Axe Combo
+劈恶 m3.KJ.MrD1 斧 westRO:Split Evil
+#LCB·罪人 c2483b 1 westMA
+一二连拳 m2_221.WxX1t,T1 拳 Un, Deux
+钉桩拳 m3!_341.MrT1.WxT3,E 拳 Nailing Fist
+接连重击 o2.eD2t,T2,E 拳 Des Coups
+坚忍不拔 m2_131.G.KHsR2 盾 Staunchness
+#LCCB·先遣组 629396 1 lcs
+先遣组 v2_221.Q.KMrT3 队 LCCB · Before Team
+初步观察 o1.eT2.dD1l 眼 Preliminary Observation
+先遣组代理 r3_231.KG.ErT1.WxT1 枪 westIS:LCCB Assistant Manager
+推撞 v2_231.MrT2,S1 盾 westIS:Shove
+震颤弹 o1~.eT2,E,S1 弹 westIS:Quake Rounds
+薄弱点洞察 r3.EdT.KBrT2 靶 westIS:Eye for Weakness >震颤弹
+按章行事 x1.PxT2.PdT 书 westIS:By the Manual >震颤弹
+压制射击 b4!_432.ErT3,E.WxD1t 枪 westIS:Suppress · Tremor Burst
+突破防线 o2.eCa,T3,E 盾 lp:Breach Defense
+棍棒重击 m3_341.ErX1,S1 棒 lp:Bludgeon
+T.N. v3_331.MdT 刀 westRY:T.N. >震颤弹
+O.O.F. b5*.ErT3,E.DgD1t 枪 westRY:O.O.F.
+#LCA·乌加特 6ea4d2 1 la
+乌加特先锋 m3.G.KP1.MrT2 盾 The Udjat -Vanguard-
+先锋三队队长 r6*_352.KBrD1.EgT3 旗 LCA Udjat Vanguard Team 3 Leader
+镰形剑术 v3.KV.WxS2 镰 Khopesh Swordplay
+蜃景切割 o2!.eT3,E.eS2 刃 Mirage Incision
+裂解弹 o1~.eD2,D1t 弹 LCA Fracture Round
+装填裂解弹 r4.EdT.LdT 枪 Reload · LCA Fracture Round >裂解弹
+蓝砂 x2.TxT3,E,S2 沙 Blue Sand
+荷鲁斯权杖·仿制 b5!_442.ErS2.BgE 棒 The Scepter of Horus - Replica
+鹰眼 r2_211.KJ 靶 Eagle Eye
+影之破裂 o4!.gE,D2t 镜 Sheut Fracture
+#LCCA·善后组 788381 0 lcs
+善后组 m3.KG.DhH2 队 LCCA · After Team
+常规作业 o2.cN1 纸 Normal Operations
+安瓿救护 x2.YtH3.YhH1 药 HP Ampules
+#LCA·特殊作战 566371 0 lcs
+特殊作战部队 v4!.Q.KM.MrB 盔 The LCA · Special Operations
+破墙突入 o3.wX3.mP1 爆 The LCA · Leviathan
+先锋收尾 r3.EvW 枪 la:The Vanguard will See it Down
+#LCD·扭曲部 956ab8 2 lcs
+现场调查推理组 r3_221.KG.EdD1l.ErCw 眼 On-site Investigative Reasoning Team
+扭曲调查 o2.eC.dD1 书 Limbus Company Distortion Department
+#LCB·金枝 d5a949 2 relic
+金枝 o2*.dM1,P1.dS 树 Golden Bough >光之树苗
+光之树苗 m2~_041.BqH1 叶 Sapling of Light
+自我之境 b4_332.ErT3.KBrS1 镜 Fathoms of the Ego
+心象地牢 m3_241.G.DrT3,E 门 Dungeon of the Fathoms
+逆卡巴拉威慑 x2!.PxC,B 锁 Qliphoth Deterrence
+抵抗苍白化 o1.iC,R2 羽 Counteracting Pallidification
+#LCB·管理记录 c48f42 2 lclock
+金枝共鸣 r4!.EdD1.KBhH1 树 Golden Bough Resonance
+心灵感应 o2.iY1.dD1 环 Telepathy
+逆转时钟 o4*.fH2.hH3 钟 Turning back the clock
+远程视野 r2.KM.ErS1 眼 Remote Sight
+光之树苗·怠惰 x2.CpT3,E.CdD1l 钟 Sapling of Light Ability · Pigritia
+掌上终端 m1_111.EdD1l.DqM1 卡 ldn:PDA Device
+镜像地牢 v3!.KQ.MdD1 镜 ldn:Mirror Dungeons
+折射轨道 b4_432.MpT2.WxX2t 轨 ldn:Refraction Railways
+#LCE·脑啡肽部 709992 2 lcs
+脑啡肽部研究员 m2_121.EdT.KG 管 LCE · Researchers >脑啡肽
+脑啡肽部文职 m1_121.DdT 纸 LCE · Clerks >脑啡肽
+E.G.O提取 o3.dD2.dTm 机 The LCE · E.G.O extraction >脑啡肽
+单石 m4_441.ErC,S1 石 The LCE · Monolith
+#LCE·提灯 9ab37a 0 westLA
+提灯 r3.KG.ErB 灯 LCE E.G.O::Lantern
+妖精诱饵 x1.TxS2 花 Fairy Lure
+#LCE·高压电流 8db6e3 1 lg
+AEDD m4!.A1.HrT3 电 LCE E.G.O::AEDD
+直流逆转 o2.uL 电 DC Inversion
+高压外骨骼 m5!.A1.G.KBrT3 甲 High-voltage Exoskeleton
+最大功率放电 o4.gD2,E 电 Maximum Output - Ultra High-voltage Current Discharge
+#LCE·炽热之星 e88555 2 lf
+炽热之星 b6!.ErD2.DgD1 焰 LCE E.G.O::Ardor Blossom Star
+引燃 o1.jD1,D1f 火 Ignition
+余热 x2.XxD2.XdT 焰 Residual Heat >脑啡肽
+#LCE·次元切割 917fc7 0 lg1
+次元切割者 v5!.Q.KJ.WxL 刀 LCE E.G.O::Dimension Shredder
+连续次元斩 m4.F.KM 刃 Consecutive Dimensional Slice
+四维折射时序斩 o5*.eL.eL.dD1 镜 Four-dimensional Refraction Time Series Severance
+#LCB·巴士部 c94638 0 lcs
+巴士乘务员 m3_241.KUxM1 车 Bus Staff
+遗失的员工证 o1.iK1.dD1c 卡 Someone's Dropped Employee Card Gift
+#LCC·清场部 788381 0 lcs
+常规作业装备 o2.iN1,W 甲 Regular Operational Gear Gift
+清场部 r4_241.KG.KMrB 队 Limbus Company Clearance Department
+#LCE·广播区 85acaf 0 lcs
+广播一区 o2.cP1.mH1 波 LCE Research Team Broadcast Sector 1
+#LCA·侦察组 566371 1 lcs
+侦察组特工 v3_221.Q.MrT3.KM 眼 LCA Reconnaissance Team Agent
+高危作业装备 o3!.iA1,P1.dT 盔 High-risk Operational Gear Gift >震颤弹
+#LCE·高压电流 8db6e3 1 lg
+蓄能螫针 m2_221.V.AxD1t,T2 针 Charged Sting
+高压电流释放 o3.gT2,E.hD1 电 High-voltage Current Discharge
+交替放电支援 r4!_241.KBrT3,E 波 Alternating Discharge Support
+#LCE·研究设施 709992 2 lcs
+研究组安保一队 m3_241.G.AhH1 盾 LCE Research Team Security Unit 1
+零件储藏室 m3_141.EdT.DdD1m 盒 LCE Research Team Components Storage >脑啡肽
+研究区电梯 x2!.TxL.TdT 闸 LCE Research Team Elevator >脑啡肽
+研究组隔离区 x2.PxC,Bf 门 LCE Research Team Quarantine Zone
+恢复室 m5*_261.G.BqR2.DhH2 药 LCE Recovery Room

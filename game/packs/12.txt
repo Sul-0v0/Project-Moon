@@ -1,0 +1,111 @@
+#一区·裁缝房 cf3544 0 LM
+美丽与奇妙 m3_241.G.HdT 门 Pretty and Wonderful >硬血剪刃
+幻想血战 b4!.ErX2.HrD1 靶 Fantasy Blood-shooting
+巨型剪刀 m3.ErX1.HsP1 刃 Area 1 · Giant scissors
+硬血剪刃 o0~.iP1,P1w 刀 LM1:Blood-tinged Scissorblades
+鸟喙面具 x1.YtV 面 Area 1 · Beaked masks
+衣着考究的血袋 m2_231.HsA1w 人 lmw:Well-dressed Bloodbag
+华饰血袋 m2_221.DdT 人 lme:Embellished Bloodbag >硬血剪刃
+痴狂的时尚血魔 v3_231.Q.HqP1 刃 lmi:Insane Fashionista Bloodfiend
+硬血突刺 o2.eD2,D1w.hH1 刺 lmw:Hardblood Stab
+硬血重劈 m3_331.HrX2 斧 lme:Hardblood Powerchop
+勿催促 x1.TxX2 棒 lmi:Don't Rush Me
+盛装打扮 o1.iH2.dT 面 lmi:Let's Dress Up >硬血剪刃
+缝纫 m2_121.HsR1.EdT 针 LM1:Sewing >硬血剪刃
+剪裁 v4!_341.F.MsD1,P1 刃 LM1:Scission
+新裙裁制 o3!.iA1,N1.dT 卷 LM1:I'll Make You a New Dress! >硬血剪刃
+错装 x2.YxD2w.YtP1 面 LM1:WRONG COSTUME!!!
+#二区·忏悔室 688ca8 0 LM
+为了心灵健康 r4!.G.HqH1 心 For Your Mental Health
+鬼屋·血腥玛丽 m4.V.HrS2 楼 Area 2 · The Haunted: Bloody Mary
+园区医务室 o2.fH2w.dD1 药 Area 2 · Infirmary
+告解室 m2_141.G.HsS1 门 Area 2 · Confessional
+山羊骷髅面具 x2.YxS2.YtR2 面 Area 2 · Goat skulls
+忏悔失败的幽灵 v2_221.MsD1.MrS2 棒 "Ghost" Bloodfiend of Failed Penitence
+祈祷的幽灵 r3_231.HhH1 棒 "Ghost" Bloodfiend of Prayers
+怪异血袋 m1_121.DrS1.DqR1w 人 Eerie Bloodbag
+阴森血袋 v2_221.DqR1,P1w 人 Sinister Bloodbag
+染血之手 m3_331.HsP1,H1r 手 LM2:Bloodied Hand
+难以宽恕的罪 o3!.eD3.iD1,P2 链 LM2:The Unforgivable Sin
+苦痛之心 o1.iD1,H1,R2 心 LM2:Ailing Heart
+窒息的负罪感 o2.eBw,D2 锁 LM2:Suffocating Guilt
+为家人牺牲 m3!.G.HqN1 盾 lmp:Sacrifice for the Family
+临终敷油 x2.ZhH2.ZfH1w 滴 lmp:Unctio Extrema
+自毁的奉献 m4!.G.HrD1.DvH1 盾 LM2:Self-destructive Dedication
+#三区·永恒庆典 9464b9 2 LM
+永恒嘉年华 r4!.DdS 旗 Eternal Carnival >后列游行血袋
+过山车 v4_441.Q.MsD1.MrD2 轨 Area 3 · Roller coaster
+游行焰火 o3.gX2.dT 爆 Area 3 · Fireworks >绽放之棘
+蝶形面具 o2.iL.fR1w.dD1l 蝶 Area 3 · Butterfly masks
+痛苦游行血袋 m2_221.DdT 人 lmpr:Bloodbag of the Painful Parade >绽放之棘
+后列游行血袋 r2~_211.DqH1 人 lmr:Bloodbag of the Rear Parade
+蒙羞血袋 m1_111.DdD1l.DqR1 面 Disgraced Bloodbag
+绝望血袋 m2_231.DrD1.DqH1 面 Despairing Bloodbag
+幸福游行血魔 v3!.Q.DdS 人 lmh:Bloodfiend of the Happy Parade >后列游行血袋
+欢乐游行血魔 r3_231.DqN1 人 lmj:Bloodfiend of the Joyful Parade
+硬血下斩 o1.eX2.hH1 刀 lmpr:Hardblood Downward Cut
+硬血鞭挞 r3_231.WxX1.WsR1w 链 lmr:Hardblood Lash
+齐步共舞 o3.mN1.dD1 旗 lmj:Let's All Match Our Steps, Dance!
+沉醉歌声 x2.CdS 琴 lmj:Lose Yourself in the Singing >后列游行血袋
+欢乐的笑容 o1.iR2.dT 面 lmh:Blossom your Smiles of Joy! >绽放之棘
+庆典之声 r4_331.DvP1 琴 lmr:Festive Sounds
+#三区·花车 b371ca 2 lmd
+奇迹巡游 v4.DdS.MqP1 旗 Parade of Wonders >后列游行血袋
+未完的巡游 x2!.XdS 轮 Imperfect Parade >后列游行血袋
+招徕观众 o3.dS.dD1 手 Beckon the Audience Hither >后列游行血袋
+优雅步伐 v3.Q.DqM 羽 Walk With Grace
+永续的幸福巡游 b6*.DdS.DvH2 轮 Eternal Parade of Happiness >后列游行血袋
+庆典终幕 o4!.gD2.dT 花 The Finale >绽放之棘
+#三区·硬血术 be73a5 1 LM3
+绽放之棘 o0~.iR1,P1w 花 Blooming Thorn
+硬血荆棘 m2_121.R1.HrD1 刺 Hardblood Thorn
+血织荆棘 r3_231.R1.DdT 刺 Bloodwoven Thorn >绽放之棘
+硬血术十五式·阳伞 m5!.G.A1.R2 盾 Don Quixote Hardblood Arts 15: Parasol
+细雨如雾 o2.fR1.dD1 滴 In Finely Ground Mistfall
+祭典终有落幕 o3!.iZ.gD2.dT 花 The Festival Will End >绽放之棘
+#镜世界·重建 d48f4a 1 LM5
+进行曲指挥 r4!.BqR1 旗 March Conductor
+序曲 x1.PyR2 琴 Ouvertüre
+重建之责 m3.G.DqR2 楼 Responsibility to Rebuild
+凝结的血衣 o2.iA1,H2w 甲 Let us wear the coagulated mantle of blood.
+#镜世界·家族 b12e53 1 LM4
+血之铠甲 m4!.A1.HsR1 甲 Armadura de Sangre
+任万物绽放 o4*.fR2,N1 花 Let All Blossom Free
+异式硬血术六式·鞭 r4!.HsR1.WxD1 链 Variant Sancho Hardblood Arts 6 - Whip
+异式硬血术八式·裂 v4_441.Q.WxD1w.WsR1 刃 Variant Sancho Hardblood Arts 8 - Split Apart
+#四区·拉曼却之眼 e3bb5c 1 LM
+拉曼却之眼 b7*_452.BqR2.DdS 轮 La Mancha Eye >后列游行血袋
+园区机关 x1.TxX1.TyR2 齿 Area 4 · Device
+#血魔家族 d85b68 1 lmf
+血宴 o1~.iH2,R1w 杯 lml:Bloodfeast
+嗜血渴求 m2_231.WsH1 牙 Thirst for Blood
+血液凝固 o1.iA1,D1 滴 lmw:Blood Coagulation
+血魔眷族 m3.R1.DdT 牙 Kindreds >血宴
+#四区·永恒之轮 e3bb5c 1 lml
+血宴时刻 o2!.eD2.dT 杯 Moment of Bloodfeast >血宴
+硬血术二式·桩 m4.ErX2.R1 柱 Don Quixote Hardblood Arts 2 - Stake
+硬血术四式·裂解 b5!.ErD2.DdT 刃 Don Quixote Hardblood Arts 4 - Sundering >血宴
+硬血术十四式·披风 m6*.G.A1.BsR1 甲 Don Quixote Hardblood Arts 14 Mantle
+无尽之轮 o3*.dD2.dT 轮 The Endless Wheel >血宴
+金枝的强制仲裁 o3!.eC,B.dD1 树 The Golden Bough's Forced Arbitration
+#一区·裁缝房 cf3544 0 LM
+恶血魔扮演者 m2_131.HsP1.DdT 面 evil Bloodfiends >硬血剪刃
+木制道具 x1.YtH1.YxU1 棒 wooden or foam props
+缝纫标记 o2.iD1,V,P1 针 LM1:Sewing Target
+#二区·忏悔室 688ca8 0 LM
+执杖血魔 m3_141.G.HxD1 棒 canes
+耗尽的耐心 o2!.fD1.gD2 钟 LM2:Faded Patience
+#四区·永恒之轮 e3bb5c 1 lml
+硬血楔 v3_321.MsR1.WsP1r 刺 Hardblood Wedge
+陌生的宴席 o2.fH1r.dT 杯 An Unfamiliar Banquet >血宴
+重燃的血欲 x2.YtR2.YdT 滴 Returning Bloodlust >血宴
+#镜世界·重建 d48f4a 1 LM5
+斟满圣杯 r4!_231.BqR1.LdT 杯 Flood the Chalice >血宴
+专注演奏 m3_231.R1.AnP1r 琴 Focused Performance
+#三区·永恒庆典 9464b9 2 LM
+游行饰杆 m2_121.DnP1.DdT 柱 decorative poles >绽放之棘
+硬血雕切 v4!_421.Q.DqR2 刃 lmpr:Hardblood Carve
+节庆狂热 o2!.iZ.dS,T 焰 lmh:Festive Fever >后列游行血袋
+#四区·永恒之轮 e3bb5c 2 lml
+染血旋转木马 b6*_342.DdS.DgD1 轮 Bloody-Merry-Go-Round >后列游行血袋
+再转一圈 o2.iL.dT 轮 Here we go... another lap. >后列游行血袋

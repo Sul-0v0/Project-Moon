@@ -1,0 +1,112 @@
+#恩肖庄园 715e93 0 WH
+山庄主厅 m3_151.G.HrS1 楼 Overview · Main hall
+荒原石楠 o0~.eS1 花 Overview · Flowering heath
+紫色荒原 r3_231.EdT.DdT 花 Overview · Moorland >荒原石楠
+庄园铁栅 m2_041.G.HxS1 门 Overview · Tall metal fences
+螺旋阶梯 x1.TxBs,S1 轮 Overview · Spiral staircase
+山庄高塔 r4!.BrS2 灯 Overview · Tower
+地下室入口 m3.G.DdD1 门 Overview · Basement
+复色灯笼 o2.iC,H2.dD1 灯 Overview · Lanterns
+#山庄管家 98684a 2 WH1
+怀有敌意的管家 m2_211.V.DrD1s 人 Hostile Wuthering Heights Butler
+开始打扫 m1_121.MrS1.MsH1w 手 Housekeeping Start
+接待闯入者 x2!.TxS2,B 门 Interloper Reception
+接待术二式·缚 o2.eB,S2,D1 链 Reception Arts 2: Bind
+训练有素的管家 m3_241.G.AxS1.AqV 人 WH2:Trained Wuthering Heights Butler
+应对闯入者 x2.YxS1.YtV 手 WH2:Interloper Response
+接待术二式·摔 m3_331.WxB,D1s 叉 WH2:Reception Arts 2: Topple
+尽我所能 o1.iV 盾 I Will... Do My Best
+#山庄管家 98684a 0 WH4
+山庄管家长 m5!.V.EgS1 旗 Wuthering Heights Chief Butler
+叩门 m2_231.EpS1.MrS1 门 Knocking
+掸尘 o1.eU1s,S1 羽 Dusting
+谨遵夫人之命 o3!.gS2.mP1 信 As Mistress Commands
+庄园回响 r4_231.BrS1.WxD2s 波 Echoes of the Manor
+夫人的声音 x2.CgS1.CyV 波 The Mistress's Voice
+管家训练 o1.iH2,Vf 书 Butler Training
+无礼之徒 x2.YxX2,D2s 拳 Insolent Fool
+#山庄管家 98684a 2 WH5
+没收 m3.EeC 手 Confiscation
+接待术四式·封心 r4!.ErS2,B 锁 Reception Arts 4: Heartseal
+狩猎计划 o2.iV,P1 靶 Hunting Plans
+管家式应对 m2.G.AsP1 拳 Butler Style Response
+预判训练 r3_221.V.EdT 眼 Anticipatory Training >荒原石楠
+清扫时间 o2.eD2,D2s 手 g3:Time to Clean
+一尘不染 o4*.gD1,D2s 羽 g3:Not Even a Speck of Dust!
+狡猾的老鼠 x1.XxS2,B 牙 g3:Slippery Rat!
+#埃德加家·管家 7191ab 2 e67
+埃德加资深男管家 m4!_431.V.A1 刀 Veteran Edgar Family Butler (Male)
+埃德加资深女管家 r4!_341.V.WxB 刺 Veteran Edgar Family Butler (Female)
+迅捷的埃德加管家 v2_221.Q.WxS1 人 Swift Edgar Family Butler
+狡黠的埃德加管家 v3.V.J 刃 Shifty Edgar Family Butler
+受训的埃德加管家 m2.V.DqH1 人 Trained Edgar Family Butler
+次元手提箱 o2.dT.dD1 盒 Fighting Style · Dimensional attache case >战斗餐具
+战斗餐具 o0~.iJ,P1f 叉 Fighting Style · Combat cutlery
+埃德加管家长 m5*.V.EdT.UxP1 旗 westBY:Edgar Family Chief Butler >战斗餐具
+管家标记 o1.eB.dT 靶 g2:Butler's Mark >战斗餐具
+接待术一式·猎 v3.Q.MrS1 刀 g2:Receiving Arts 1: The Hunt
+接待术七式·擒 x2!.TxB,Ls 链 g2:Receiving Arts 7: Capture
+不速之客 o2!.eD2s,S2.dD1 门 g2:The Uninvited
+#埃德加家 506999 0 g1
+军刀斩 m3_341.MrS1.WxD1s 刀 Sabre Slash
+再刺 v3_131.F.WxS1.WsM1w 刺 Remise
+梦魇狩猎 b5!.ErS2.WrD2s 眼 Nightmare Hunt
+无尽梦魇 r5*.BgS1 月 Endless Nightmares
+#死兔帮·山庄事件 99505f 1 g6
+死兔帮旧部 m2_231.DqP1 棒 Dead Rabbits · Original members
+兔耳围巾 o1.iW,P1 卷 Scarf
+长金属棍 o1.iP1.eX1 棒 Metal bats
+死兔帮重组 o3.dD2.dT 面 The Ring · Revival >红兔面具
+红兔面具 m1~_111.DqV 面 Red rabbit masks
+沉重的死兔帮众 m3.G.DdS 棒 e97:Hefty Dead Rabbits Henchman >红兔面具
+凶悍的死兔帮众 v2_221.MsP1w.WxS1 棒 e97:Fierce Dead Rabbits Henchman
+敏锐的死兔帮众 r3.V.DdT 靶 e97:Sharp Dead Rabbits Henchman >红兔面具
+诡异的死兔帮众 m2.DrB 面 e97:Bizarre Dead Rabbits Henchman
+蒙面的死兔帮众 v3.Q.DqV 面 e97:Veiled Dead Rabbits Henchman
+#狂猎 7454a4 1 WH3
+棺柩 m1~_021.G.DnH1 棺 Coffin
+追悼行列 m4!.G.DdS 棺 Memorial Procession >棺柩
+安魂曲 o3.fH1.dS.dD1 琴 Requiem >棺柩
+无头坐骑 v4!.Q.DdT 角 Dullahan >棺柩
+魔王的呼唤 o4*.dS2.dD1 旗 Call of the Erlking >棺柩
+斩首 o3.eZw.eD2 斧 Beheading
+#狂猎 7454a4 1 g5
+破碎镜界的熔合刃 m6*_552.V.DdT 刃 Fused Blade of Ruined Mirror Worlds >恸哭的玻璃碎片
+恸哭的玻璃碎片 o1~.eD1s,S2,Bw 镜 Glass Shard of Wailing Sorrow
+了却积怨 x2.ZrD2.ZdT 火 Resolving Grudges >恸哭的玻璃碎片
+归来的梦魇复仇 v5!_551.Q.DgD1s 镜 The Nightmarish Vengeance, Returned
+奔赴死亡 v4_441.MsP1.DrS2 角 Ride for Death, Dullahan
+荒芜狂猎 b7*.EgS2.DdS 旗 Wild Hunt of Desolation >棺柩
+抵御 m2.G.DdT 盾 Withstand >恸哭的玻璃碎片
+哀恸交加 o3!.gS1.dT.dD1 月 Deep Bereavement >恸哭的玻璃碎片
+积怨凝结 r4.HsP1.DrD2 晶 Amalgamated Resentment
+复仇之心 o2.iF,P1h 心 Heart of Vengeance
+#镜世界 7f80b0 0 g4
+沉重一击 m3_341.ErX1,Bs 拳 Smackdown
+破碎之心 m2.DgS1 心 Broken Heart
+遥远的人格 r3.ErS1.DdT 镜 A Distant Identity >恸哭的玻璃碎片
+悲恸之泪 o1.eD2s,S1 滴 Tears of Sorrow
+悲剧之握 o3.eB,D3s 爪 Clutch of Tragedy
+一切皆无意义 o5*.gL.dT 镜 It's All Pointless >恸哭的玻璃碎片
+#恩肖庄园 715e93 0 WH
+山庄林地 m3_141.G.AsH1.ArS1 树 Forest
+独立谷仓 x2.PxS1.PdT 楼 Barn >荒原石楠
+庄园厨房 o2.fH1.eS2 碗 Kitchens
+壁炉间 r3_131.BqR1.DrS1 焰 Fireplace area
+#狂猎 7454a4 0 g5
+忧郁爆发 o3!.gD2s.gS1.hH1 波 Explosive Gloom
+#死兔帮·山庄事件 99505f 1 g6
+迟缓的死兔帮众 m3_232.A1.DdS 棒 Slow Dead Rabbits Henchman >红兔面具
+伪装的死兔帮 x2.TxT2.TdS 面 False Dead Rabbits >红兔面具
+#狂猎 7454a4 1 g4
+空棺重锤 m4!_431.WxS1.DdS 锤 Hollow Coffin Mace >棺柩
+情绪蔓延 r4!_231.HrS1.DrT3 波 g5:Spreading Emotions
+苦痛雷光 b6*_432.EdT.DgD2s 电 Lightning of Suffering >恸哭的玻璃碎片
+#山庄管家 98684a 2 WH
+缠臂餐巾 o2.iV,H2.dTf 手 Serviette >荒原石楠
+#埃德加家·管家 7191ab 2 westSW
+掌握弱点 v3_321.V.MrU1 眼 Grasping Vulnerabilities
+护甲破裂 o2.eCa,D1,D1d 甲 Armor Fracture
+#埃德加家·管家 7191ab 2 westVW
+驱鼠 x2!.TxL.TgS1 门 Rat Herding
+授箱礼 r4!_241.V.AdT 盒 Box Conferment >战斗餐具

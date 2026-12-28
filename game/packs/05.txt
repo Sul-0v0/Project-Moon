@@ -1,0 +1,107 @@
+#WARP列车 4b93df 0 wtrain
+WARP列车 v6*_452.Q.ErL 车 WARP Train|★对站台上的钟来说，一次旅程只过去了短短几秒。
+头等舱 m3_141.G.EnH1.MqM 门 First Class
+休眠舱 x2.YtL 棺 First Class · stasis
+跃迁技术 o2.uL.dD1 环 Singularity · Warp
+原状复原 o1.iL.dP1 机 Restoration
+车厢清扫 o4!.wL 车 r103:WARP Cleanup Crew
+WARP清扫人员 m2_231.EdT 盔 WW:WARP Cleanup Agent >列车清扫手册
+列车清扫手册 o0~.iH1 书 W8:Train Cleanup Manual
+清扫人员之书 o2!.dD2.dT 书 WW:Book of a WARP Cleanup Agent >列车清扫手册
+次元裂缝 b4!.ErL 环 WW:Dimensional Rift
+#清扫队 84c5ed 0 WW
+空间切割 o3!.eD3,L 刃 Rip Space
+空间涟漪 r2_121.ErS1,T1 波 Ripple
+回溯 x2!.TxL.ThH1 钟 Rewind
+过度充能 o2.iP3,B 电 Overcharge
+能量循环 m2_221.EdP1.DqM 电 Energy Cycle
+跃击 v3!.Q.MrD1 刀 Leap
+清扫队·第一幕 m4.KG.EvH1 队 Act 1 · WARP Cleanup Agent ×4
+清扫队·第二幕 r5!.KBrD1.EdT 旗 Act 2 · WARP Cleanup Agent >列车清扫手册
+超载充能 b5_532.WsD1 电 Overloaded Charge
+空间撕裂者 b7*_542.ErD3,Lw 刺 Space Ripper
+#二级清扫人员 69a1c1 1 W6
+二级清扫人员 v2_221.Q.MsM 人 W Corp. L2 Cleanup Agent
+自我充能 m2.LdP1 电 Self-charging
+无线电通讯 o1.dD1l.dT 网 Radio Comms >列车清扫手册
+能量电流 r3.ErD1.WxT2 电 W7:Energy Current
+坚韧精神 m3_141.G.A1.HsH1f 盾 W7:Enduring Spirit
+沉默寡言 x2.YxS3 面 W7:Taciturn
+清扫支援 r2.KG.EoH2 队 W8:Cleanup Support
+展开充能屏障 o2.iA1,G 盾 W8:Deploy Charge Barrier
+充能屏障 x2!.YtA1,H2 盾 W8:Charge Barrier
+熟练清扫 v3.Q.LdD1 刃 W8:Cleanup Mastery
+#三级清扫人员 3eaef5 2 W3
+三级清扫人员 v3_331.MdP1 盔 W Corp. L3 Cleanup Agent
+次元切口 r3.ErB 刺 Dimensional Slit
+中空次元 x3!.XxL 环 Hollow Dimension
+放空思绪 o1.iC,M 面 Emptied Thought
+清扫示范 v4!.UxM 刀 Cleanup Demonstration
+撕裂 m1_211.WxX1w 刃 W4:Rip
+空间撕裂 v5!.Q.J.WsD1 刃 W4:Rip Space
+快速充电 o1!.iM.dP1 电 W4:Quick Recharge
+破碎意志 o2.eBs,S3 镜 W4:Broken Spirit
+三级清扫队长 r5*_341.Y1.KUxM 旗 W2:W Corp. L3 Cleanup Captain
+#次元折射刃 a9bafa 2 W5
+E.C. v2.EdP1 电 E.C.
+跳跃斩 v3_321.Q.MsJ 刀 Leap
+次元魔刃 m4!.F.MsP1 剑 Dimensional Demon Edge
+充能闪避 x1.YtL.YxS1 翼 Charged Evade
+次元折射刃·七型 o4*.iQ,F,M 刃 Dimensional Refraction Edge - Type: Blade Mk7
+D.D.E.D.R. b6!_552.ErX4,Lb 爆 D.D.E.D.R.
+斩击脆弱 o1.eU1w,X2 刺 Slash Fragility
+次元撕裂 o3!.eL.dT 环 W3:Dimensional Rift >次元切隙
+次元切隙 o1~.eD1,Lt 环 W3:Dimensional Slit
+折射刃充能 m3.HsP1.BsH1 电 Charge
+#拥堵清扫装甲 62d9ef 2 W1
+四级清扫人员 m6*_362.A2.G.EnM 甲 W Corp. L4 Cleanup Agent - CCA
+拥堵清扫 v4_441.MsA1 轨 Congestion Cleanup
+推进肘刃 v3.Q.WxX1 刃 Boost Elbow Blade
+CCA超负荷 o2.iN1,A1 甲 CCA Overcharge
+撕裂空间·超速 b7*.ErD4.EgT2 爆 Rip Space - CCA Overdrive
+防御性充能 o2.iG,A1.dP1 盾 Defence-Oriented Charge
+拥堵清扫装甲 m4!.A2 甲 Congestion Cleaning Armour
+停运列车装甲 m5!.G.V.A1 车 Armour for Cancelled Trains
+停滞 x1.PxB,T1 锁 Immobilized
+超载锁定 o2.eBt,T2 靶 Overcharge · Immobilized
+#列车事件·乘客 dc6a75 0 wpr
+饥渴的血袋乘客 m1_111.DdT 人 Craving Bloodbag Passenger >凝血手臂
+凝血手臂 m1~_221.HsR1 手 Coagulated Arm
+硬血锯刃 o2.eD2.eD1 刃 Hardblood Jag
+采血 o1.eD1.hH1 滴 Collecting Blood
+暴力的血袋乘客 m2_321.MsD1.WsH2 爪 wpv:Violent Bloodbag Passenger
+硬血切片 o2!.eX4,D1w 刀 wpv:Hardblood Slice
+好斗的血袋乘客 v2_221.MsP1 拳 wpa:Aggressive Bloodbag Passenger
+硬血打击 m3.ErX2.WsH1 拳 wpa:Hardblood Strike
+爆裂血袋 x2.ZdS 爆 Burst Bloodbag >凝血手臂
+血袋义体收尾人 r4!.A1.WxB 机 wpx:Bloodbag Prosthetic Fixer
+#列车事件·清扫人员 c24858 1 wn
+无情的血袋清扫员 v3!.Q.WsH1 盔 Merciless Bloodbag Cleanup Agent
+向下刺击 o2.eD3 刺 Stab Down
+硬血武器 o1.iP1,P1f 刀 Hardblood Weapon
+电力泄露 x1.PxT3,E 电 Power Leakage
+狂暴的血袋清扫员 m3_331.F.WsD1 斧 wf:Feral Bloodbag Cleanup Agent
+血袋劈砍 m2_321.MsH1 刃 wf:Cleave
+饥饿的血袋清扫员 r3.ErT2.HsP1 矛 wa:Hungering Bloodbag Cleanup Agent
+扯开伤口 o2!.eD2w,D1,S1 爪 wa:Tear Up Wound
+硬血鱼叉 b5!.ErB.WxD1 矛 wpx:Hardblood Harpoon
+鱼叉标记 o1.eB,U1w 靶 wpx:Harpoon Mark
+#WARP车站 4b93df 0 W
+WARP终点站 m4!_241.G.ErL.DdT 轨 Singularity · Terminal >列车清扫手册
+经济舱 m2_141.G.DqL 车 Economy Class Carriages
+分子结构扫描 o2.iL.dD.dP 网 Singularity · Molecular Structure Scan
+复原装置 r4_331.EdT.AxL 机 Singularity · Restoration Machine >列车清扫手册
+次元之门 x3!.PxL.PdT 门 Singularity · Gates Between Dimensions >次元切隙
+#WARP特快列车事件 69a1c1 1 we
+十秒抵达 o2.iQ,M.dT 钟 W:WARP Train · 10 Seconds >列车清扫手册
+平民回收包 m1_111.EnH1.DdT 盒 Civilian Recov. Pack >列车清扫手册
+收尾人回收包 v3_231.Q.DdT 盒 Fixer Recov. Pack >次元切隙
+#列车事件·血袋 dc6a75 1 wpx
+义体启动 v3_321.Q.MsA1.WsD1 机 Activate Prosthesis
+血液回流 x2.YtP1,R2.YxU1 滴 Blood to Brain
+#三级清扫队长 3eaef5 2 W2
+展开等离子 m3_231.G.AnH1.DdT 盾 Deploy Plasma >次元切隙
+清扫队长·裂维 o3!.eD2.dT.dP 刃 Rip Dimension >次元切隙
+载荷 r3_221.EnP1.LdT 电 Load >次元切隙
+折射 x2.CdT.CrS2 镜 Refraction >次元切隙
+超负荷·清扫指令 b6*_442.ErD2.WdT 刃 Overcharge / Cleanup Order >次元切隙

@@ -1,0 +1,5 @@
+The Information Team is managed by the Sephirah Yesod and is located in the Asiyah layer of the facility. It is the second Department unlocked within the facility, becoming accessible on Day 6. This Department has a maximum of 4 Abnormality Containment Units that will be unlocked as the game progresses.
+The Agents will wear purple shoulder bands with the 'Y' letter on them. The clerks will wear purple double-breasted waistcoats with dark purple ties over a white dress shirt. The Team's main color is Purple.
+The Department Functions help increase the Success Rate of the employees in the facility.
+Clerk Benefits: Increase the Success Rate of all the employees in the facility based on the percentage of Clerks alive and sane within the department. If all the Clerks of the department are dead and/or panicking, the effects are negated.
+Atziluth: Record Team - Extraction Team - Architecture Team

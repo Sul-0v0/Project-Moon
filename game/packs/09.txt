@@ -1,0 +1,119 @@
+#拇指 b7473f 1 thru
+拇指士兵 r2_221.DdT 枪 Thumb Soldato >拇指穿甲弹
+装填 o1.dT.dD1 盒 Reload >拇指火焰弹
+刺刀格斗 m2_231.AxT2 刺 Bayonet Combat
+拇指压制射击 o2.eX3,B 枪 Suppressing Shot
+冲击弹 x2.TxT2,E,X2 弹 Shock Round
+集火 b4!_432.ErX1,X1,X2 靶 Focus Fire
+阶级与尊重 o2.iK1,H2.dT 旗 Class and Respect >拇指寒冰弹
+拇指穿甲弹 o1~.jD2 弹 Armor-piercing Ammunition
+拇指火焰弹 o1~.eD1.eX1,S1 火 Flame Ammunition
+拇指寒冰弹 o1~.eS1b,B 晶 Frost Ammunition
+#东部拇指 d48456 1 kZ
+东部拇指二等兵 r3_231.EdT 枪 The Thumb East Soldato II >拇指穿甲弹
+推进器压缩 v4!_441.Q.MdP1.WxT2 锤 Thruster Compression
+铁壁防御 x2.YtA1.YdT 盾 Ferrous Guard >拇指寒冰弹
+弹药上缴 m2_221.KG.EdT 盒 Ammunition Tribute >拇指火焰弹
+装填手 r3!.KWdT 卡 Reloader >拇指穿甲弹
+#拇指 b7473f 0 thumb
+拇指副头目 r6*_452.Y1.EdT 旗 Sottocapo >拇指穿甲弹
+#食指 d7d7c5 0 inde
+食指苦行者 m1_121.KMrS2 剑 Proselyte
+食指代理人 v4!.KV.MdT 剑 Proxy >纸条指令
+食指传令员 r2_121.EdT 信 Messenger >纸条指令
+食指织造者 r4!.KBdT 网 Weaver >纸条指令
+赫尔墨斯 m5*_261.KG.UxK1 机 Hermes
+被遗弃的神谕 o2.eS1.dD1,D1c 卷 The Abandoned Oracle Gift
+某人的终端 m3.G.DdT 盒 Someone's Device Gift >纸条指令
+#食指 d7d7c5 1 eastvw
+纸条指令 o1~.eS1.dP1c 纸 Prescript Delivered on Paper Slips
+指令的印记 o2.eS2.dT 封 Mark of the Prescript >纸条指令
+苦行者之剑 v2_221.KJ.LrS1 剑 Proselyte's Blade
+因果报应 x2.YxS2,D1 秤 Karmic Consequence
+指令的目标 b4_332.ErD2s 靶 The Prescript's Target
+#食指 d7d7c5 1 kI
+碎颅 m3_331.WxS2 锤 Skull Crushing
+噤声 o2.eC,S1.dDf 锁 B-be Thee Silent
+代理·刻印 r5!.ErS2.KBrD1 刃 kI:Procuration: Engrave
+解锁·三阶 o3!.iF,Jc,M1c 锁 Unlock - III
+#中指 b27bcf 2 bb1
+中指·强壮的小弟 m2_231.G.KHsP1 拳 Sturdy Little Brother of the Middle
+中指·严厉的小弟 m3_331.V.AxU1w 拳 Stern Little Brother of the Middle
+中指小妹 v3!.Q.KG 队 eastvm:The Middle Little Sister
+中指大哥 m6*_552.V.AxD2 拳 kU:The Middle Big Brother
+复仇之书 o2.dD1.iV 书 The Book of Vengeance Gift
+复仇之书·附录 x1.XdD1.XxS1 卷 The Book of Vengeance - Annex Gift
+中指的规矩 x2.PxB.PdD1 书 Rules of the Middle Gift
+#中指 b27bcf 0 eastvn
+忠诚锁链 m3_241.KG.EnK1 链 Chains of Loyalty
+一家人 o3.cH2.dDc 队 One Family
+记录 r3_231.KAdD1 纸 Recording
+#中指 b27bcf 2 kU
+复仇纹身 m3_231.HsP1.KHqP1 手 Vengeance Tattoo
+复仇标记 o2.eD1,D3c 靶 Vengeance Mark
+小心背后 x2.YxD2w,B 眼 Watch Your Back!
+多重报复 m4!_441.V.AxD1,D1w 拳 eastvm:Multifold Retribution
+应有的复仇 v4!.Q.MrD3w 链 eastvm:A Just Vengeance
+彻底歼灭 o5*.gX2,D2w 爆 COMPLETE AND TOTAL EXTERMINATION!!
+#环指·点彩派 ed857e 1 eastvr
+点彩派学徒 r2_121.ErT2,S1w 笔 The Ring Pointillist Student
+覆盖作画 o2.eC,T3 笔 Paint Over
+血色点彩 b4!.ErS1,T3.WrD1 滴 Sanguine Pointillism
+作业评价 o2.eD1,D2t,D1s 纸 Assignment Evaluation
+点染 x1.PxS2,T1 笔 eastvs:Dotting
+密集色点 r3_231.KBrT2.DrD1t 网 eastvs:Multitude of Dots
+#环指·野兽派 739dd2 0 eastvf
+野兽派学徒 m2_221.KG.DrS1,T1 面 The Ring Fauvist Student
+粗犷描绘 o1.eS2.dDc 笔 Rough Portrayal
+涌现的灵感 r3!_231.KBdD1l.KBrS1 灯 Welling Inspiration
+犬面具 m4!.V.DrS2 面 Le Fauvisme - Masque de Chien
+#环指·肉体派 c092aa 0 bb2
+肉体派自动人偶·战斗员 v3_331.Q.DqK1 刃 e97:The Ring Corporist Automanikin - Combatant
+肉体派自动人偶·研究员 m3_241.DdT 机 e97:The Ring Corporist Automanikin - Researcher >平凡的艺术品
+#环指 e4d4c3 0 bb2
+平凡的艺术品 o0~.iK1,H1w 框 Average Artwork Gift
+精妙的艺术品 o2.iN1.dT 框 Exquisite Artwork Gift >平凡的艺术品
+大师之戒 r5*.Y1.DdD1 环 A Maestro's Ring-Turned-Artwork Gift
+天性标本 b5!.EpX2 牙 Artwork- Taxidermied Ferity Gift
+#小指 79adc6 0 bb3
+小指持席者 m4_341.V.KAqP1 剑 Seat Holders
+星铸之刃 o3!.iK2,J 剑 Star-forged blade
+承继星位 x2.YdD1.YyP1,P1c 星 Seat Holders
+仁 o2.cH1.iW.dD1 心 Virtue of Humanity
+郊区之战 b5.EgX2 楼 Outskirts · The Ring
+小指走廊 m3.G.KV 门 cte:The Pinky Corridor
+#蜘蛛之家·小指 97cde0 2 kP
+小指学徒 v2_221.KM.KWxX1 刃 The House of Spiders: The Pinky Apprentice
+连击 m3_231.F 刀 連擊
+无名斩 v4!.Q.J.AxD1 剑 無名斬
+落星一杀 b7*_552.EeD4 星 落星一殺
+守 x1.YtG,H2 盾 守
+回 x2!.YtL.YdD1 环 回
+整剑 m3.MsV.KG 剑 整劍
+静念 o1.iV.dDf 月 靜念
+月光苍刃 r4!.V.ErS1 月 Moonlit Azure Blade
+一心 o2.iP2,Vc 眼 Singular Focus of the Mind
+#食指 d7d7c5 0 inde
+神谕代理人 r4!_241.KG.KLdT 剑 The Oracle's Proxy >纸条指令
+终端指令 o2.dT.iK1,M1 盒 kI:Prescript Delivered on a Device >纸条指令
+#环指 e4d4c3 0 bb2
+环指讲师 m3_241.KV.UxK1 笔 Docent
+#中指 b27bcf 0 bb1
+中指·青年手足 m4!_331.KA1.AqN1 链 Young Sibling
+忠诚的证明 o2.iW,P1.hH2c 旗 eastvm:Proof of Loyalty
+#拇指 b7473f 1 thumb
+拇指·严厉的士兵 r3_221.LdT.WxT2 枪 Stern Soldato of the Thumb >拇指火焰弹
+拇指·古板的士兵 m3_231.G.AdT 盔 Rigid Soldato of the Thumb >拇指寒冰弹
+#东部拇指 d48456 1 eastvt
+虎标弹 o2.eD2,T3.dTf 弹 Tigermark Round >拇指穿甲弹
+快刀乱麻 v4!_331.Q.WxE.DdT 刀 快刀亂麻 >拇指火焰弹
+天退星刀 b6*_442.EwD2.LdT 剑 天退星刀 >拇指穿甲弹
+#中指 b27bcf 2 eastvm
+查阅复仇之书 x1.YxS1.YyP1 书 Checking the Book
+偏爱 o2.iA1,Vw 链 Favoritism
+#环指·野兽派 739dd2 2 eastvf
+厚涂伤痕 m3_331.HrS1.AxT2 笔 Impastoed Scar
+#蜘蛛之家·环指 e4d4c3 2 eastvx
+禁止毁坏展品 x2!.YxB.YdT 框 No Acts of Vandalism Allowed. >平凡的艺术品
+#蜘蛛之家·小指 97cde0 2 kP
+蜘蛛之家 o3.eB.mV.dDc 楼 The House of Spiders

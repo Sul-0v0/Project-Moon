@@ -1,0 +1,7 @@
+The Extraction Team is managed by the Sephirah Binah and is located in the Atziluth layer of the facility. It can either be the eighth or ninth Department unlocked in the facility, depending on if it or the Record Team is chosen on Day 36.
+The Agents will wear black shoulder bands with the letter 'B' on them. The Clerks will wear black suits and dark grey cloaks with gold hexagon patterns and black pants. The team's main color is Black.
+Continuous Service: Increase E.G.O Weapon Attack Speed and E.G.O Suit Defenses of the respective Agent by the amount of days in a row while assigned to the department. It will reset if reassigning the Agent out or to another department for a day.
+Goal: Complete the day with every Abnormality currently within the facility at the maximum observation level.
+Gives a 25% chance to recover the E.G.O equipment (Armor and Weapon separated) when an employee dies.
+During the Abnormality Selection, a Re-extraction button will appear at the top of screen to get another selection of Abnormalities to pick. Once per selection.
+Atziluth: Record Team - Extraction Team - Architecture Team

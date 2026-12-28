@@ -1,0 +1,184 @@
+/* 同一局域网，双人入座与观战 */
+[data-screen=lan] #scene{background:#0c1015}
+[data-screen=lan] #scene .stage{opacity:.16;filter:grayscale(.62)}
+[data-screen=lan] main{width:min(92vw,1320px);padding-block:clamp(17px,4.2vh,54px) 24px}
+.lan .head{margin-bottom:clamp(12px,2.5vh,29px)}
+.lan .head .glyph,.lan .inkBtn{border-color:transparent;background:none;box-shadow:none}
+.lan .head .context{color:#b59c69;letter-spacing:.2em}
+.lan .head:after{background:#66563a}
+.lan .head h2{letter-spacing:.16em;color:#f7e3b9}
+.lan input,.lan select{height:43px;background:#0f1319;border-color:#474649;color:#f3efdd;font-size:15px}
+.lan select:focus,.lan input:focus{border-color:#d6b066}
+.lan .btn:not(.primary,.inkBtn){background:#1d2024;box-shadow:none;color:#e6cf9f;border-color:#655a43}
+.lan .btn:not(.primary,.inkBtn):hover:enabled{border-color:#e3c58b;background:#2b2c2b}
+.lan .btn.primary,.lan .btn.primary:hover:enabled{box-shadow:none;border:0}
+.lan .btn.primary{background:#e7bd72}
+.lan .btn.primary:hover:enabled{background:#f1d594}
+.lan .textbtn{font-size:13px;color:#debe84;border-color:transparent}
+.lan .textbtn:hover{border-color:#ac8e53}
+.lanBar{display:flex;align-items:center;gap:14px;padding:0 0 22px;min-width:0}
+.lanBar label,.lanPlayer label{font-size:14px;color:#cdc3b1}
+.lanBar label{white-space:nowrap;display:flex;align-items:center;gap:10px}
+.lanBar label svg{color:#dfc084}
+.lanBar input{width:clamp(195px,22vw,305px);height:37px;font:16px var(--digits);letter-spacing:.015em}
+.lanBar input[readonly]{border-color:#313538;color:#c9c6bc}
+.lanBar .btn{height:37px;min-width:80px}
+.lanStatus{color:#bab6ab;display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.lanStatus:before{content:"";display:inline-block;width:6px;height:6px;background:currentColor;flex:none}
+.lanStatus.ok{color:#9ed4ba}.lanStatus.bad{color:#ff9684}.lanStatus.wait{color:#e5b965}
+.lanColumns{display:grid;grid-template-columns:clamp(315px,26.5vw,392px) minmax(0,1fr);gap:clamp(18px,2.5vw,38px);align-items:stretch}
+.lanPlayer,.lanRooms,.lanWait{min-width:0;background:#13171de8;border-top:1px solid #47403a;box-shadow:0 10px 30px #05070a33}
+.lanPlayer{display:flex;flex-direction:column;padding:clamp(17px,1.8vw,28px)}
+.lanPlayer input,.lanPlayer select{width:100%;margin-top:8px}
+.lanPlayer>.row{margin-top:clamp(12px,2.3vh,25px)}
+.lanPlayer>.btn.primary{min-height:45px;font-size:16px;letter-spacing:.12em}
+#lanPreview{margin:clamp(14px,2.5vh,28px) 0;flex:1;min-height:0}
+#lanPreview .tags{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;margin:13px 0 0}
+#lanPreview .deckfi{flex:0 1 auto}
+#lanPreview .f-tag{font-size:13px;background:none;padding:1px 3px}
+.lanFort{height:clamp(108px,20vh,160px);position:relative;overflow:hidden;background:#090d16}
+.lanFort img,.lanBanner img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.lanFort>div{position:absolute;left:0;right:0;bottom:0;padding:32px 14px 11px;background:linear-gradient(transparent,#0c0d15eb 83%);display:flex;align-items:center;justify-content:space-between}
+.lanFort strong{color:#f9edd1;font:700 clamp(16px,1.35vw,21px) var(--title);text-shadow:1px 1px #100f0f}
+.lanFort span{font:bold 17px var(--digits);display:inline-flex;align-items:center;gap:4px}
+.lanFort svg{width:17px;color:#f49a85;fill:#a54638}
+.lanRooms{display:flex;flex-direction:column;padding:0 clamp(18px,2vw,34px);min-height:0}
+.lanPicker,.lanTabs,.lanQuick{display:flex;align-items:center}
+.lanPicker{justify-content:space-between;gap:15px;border-bottom:1px solid #3c3b38;flex-wrap:wrap}
+.lanTabs{gap:clamp(17px,2.1vw,31px)}
+.lanTabs button{display:inline-flex;align-items:center;gap:10px;position:relative;height:73px;color:#aaa8a6;font-size:17px;white-space:nowrap}
+.lanTabs button[aria-pressed=true]{color:#ffe2a6}
+.lanTabs button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#dfb56a}
+.lanTabs strong{font:15px var(--digits)}
+.lanQuick{gap:7px}
+.lanQuick input{width:125px;height:34px;font:15px var(--digits);letter-spacing:.1em}
+.lanQuick input::placeholder{font:13px var(--font);letter-spacing:0}
+.lanQuick .btn{min-height:34px;min-width:61px}
+#netList{flex:1;display:flex;flex-direction:column;min-height:260px;max-height:max(375px,57vh);overflow-y:auto;scrollbar-color:#68583d transparent}
+.lanBlank{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:13px;color:#c7c3b7;padding:32px 15px}
+.lanBlank svg:first-child{width:43px;height:43px;color:#c4a363;stroke-width:1.25}
+.lanBlank h3,.lanBlank strong{font:700 20px var(--title);color:#e4d8bd;letter-spacing:.11em}
+.lanBlank p,.lanBlank span{font-size:14px;line-height:1.9;color:#b5b1aa;max-width:32em;text-wrap:balance}
+.lanBlank button svg:first-child{width:16px;height:16px}
+#lanPreview .lanBlank{background:#10141a;padding:15px 10px;gap:7px;min-height:150px}
+#lanPreview .lanBlank svg:first-child{width:29px;height:29px}
+#lanPreview .lanBlank button svg:first-child{width:16px;height:16px}
+#lanPreview .lanBlank strong{font-size:17px}
+#lanPreview .lanBlank span{font-size:13px}
+.lanCaption{padding:18px 0;border-top:1px solid #343638;display:flex;align-items:center;gap:8px;font-size:13px;color:#b5b2a8}
+.lanCaption svg{color:#b5a576}
+.lanMember{display:grid;grid-template-columns:minmax(78px,14%) minmax(0,1fr) auto auto;align-items:center;gap:clamp(10px,1.55vw,25px);padding:18px 6px;border-bottom:1px solid #313438}
+.lanMember.matched{background:linear-gradient(90deg,#bc8e4126,transparent)}
+.lanMember>b{font:bold 18px var(--digits);letter-spacing:.12em;color:#ecd09a}
+.lanNames{display:flex;align-items:center;gap:12px}
+.lanNames span{min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.lanNames em{font:13px var(--digits);color:#b7a172}
+.lanMember small{white-space:nowrap}
+.lanMember .btn{min-width:78px}
+.lanWait{margin:auto;display:grid;width:min(99%,920px);grid-template-columns:43fr 57fr;border-block:1px solid #6d5836}
+.lanBanner{min-height:370px;position:relative;isolation:isolate;overflow:hidden}
+.lanBanner>div{position:absolute;inset:auto 0 0;padding:45px 25px 29px;background:linear-gradient(transparent,#0a0c11ef 72%);text-align:center}
+.lanBanner h2{font-size:24px;letter-spacing:.08em;text-shadow:0 2px 6px #000}
+.lanBanner p{margin-top:6px;color:#d8d1be;overflow-wrap:anywhere}
+.lanInvite{padding:clamp(26px,3.6vw,54px);min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+.lanInvite>small:first-child{font-size:16px;color:#d7bd86;letter-spacing:.2em}
+.lanInvite p{font-size:14px;color:#e0dbca}
+.lanDigits{font:bold clamp(36px,5.4vw,68px)/1.25 var(--digits);letter-spacing:.16em;color:#ffdfa0;user-select:all;padding:5px 0}
+.lanLink{display:flex;align-items:stretch;margin:25px 0 8px;gap:7px}
+.lanLink input{flex:1;min-width:0;height:39px;padding-inline:8px;font:13px var(--digits)}
+.lanLink~div{margin-top:26px}
+.lanInstructions h3{font-size:18px;color:#efcc85;margin-bottom:5px}
+.lanInstructions>.btn{margin:5px 0 10px;color:#ffda92;box-shadow:none}
+.lanInstructions p{line-height:1.85;margin-bottom:13px}
+.lanInstructions code{user-select:all;display:block;color:#a6e2ce;background:#10161a;padding:7px 13px;margin:0 0 10px}
+#netOffline{position:fixed;z-index:95;left:50%;top:10px;transform:translateX(-50%);max-width:96vw;width:max-content;background:#201919;border:1px solid #b06855;box-shadow:0 7px 24px #000b;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 14px;color:#ffd6bf;font-size:14px}
+#netOffline .textbtn{font-size:12px}
+[data-lan-pending] :is(.lane,.hand,.prompts,.opening,.eventPanel,.lanColumns){pointer-events:none}
+.lan[data-lan-pending] .lanColumns{opacity:.83}
+@media(max-width:1020px){
+ .lanColumns{grid-template-columns:285px minmax(0,1fr);gap:18px}
+ .lanRooms{padding-inline:14px}
+ .lanPicker{gap:9px}
+ .lanTabs{gap:11px}
+ .lanTabs button{font-size:15px;gap:5px}
+ .lanQuick input{width:103px}
+ .lanMember{grid-template-columns:78px minmax(0,1fr) auto;padding:13px 5px;gap:7px}
+ .lanMember small{grid-column:2;grid-row:2}
+ .lanMember .btn{grid-column:3;grid-row:1/3}
+ .lanMember b{grid-column:1;grid-row:1/3;font-size:16px}
+ .lanNames{gap:7px}.lanNames span{font-size:14px}
+ .lanWait{grid-template-columns:37fr 63fr}
+}
+@media(max-width:840px){
+ .lanPicker{gap:5px;padding-bottom:12px}
+ .lanTabs{gap:23px}
+ .lanTabs button{height:50px}
+ .lanQuick{width:100%;padding-top:8px}
+ .lanQuick input{flex:1}
+ .lanBar{flex-wrap:wrap;gap:9px;row-gap:7px}
+ .lanStatus{min-width:70px}
+}
+@media(max-width:740px){
+ [data-screen=lan] main{padding-block:13px;width:94vw}
+ .lan .head{gap:5px;flex-wrap:nowrap;padding-bottom:10px}
+ .lan .head h2{letter-spacing:.08em;font-size:20px}
+ .lan .head .btn,.lan .head .glyph{padding-inline:4px;height:31px}
+ .lan .head .btn svg{display:none}
+ .lanBar{padding-bottom:13px}
+ .lanBar input{width:auto;flex:1;height:34px;padding-inline:8px;font-size:14px}
+ .lanBar label{font-size:13px;gap:5px}
+ .lanBar .btn{height:34px;min-width:61px}
+ .lanStatus{font-size:12px}
+ .lanColumns{display:flex;flex-direction:column;gap:12px}
+ .lanPlayer{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px 12px;padding:13px 15px}
+ .lanPlayer label{font-size:13px}
+ .lanPlayer input,.lanPlayer select{height:35px;margin:0;font-size:14px}
+ .lanPlayer>.row{margin:0}
+ .lanPlayer>.row button,.lanPlayer>.row .spacer{display:none}
+ .lanPlayer>.row:has(+ #lanPreview){display:none}
+ #lanPreview{grid-column:1/-1;margin:2px 0}
+ #lanPreview .tags{justify-content:start;gap:13px;margin-top:0}
+ #lanPreview .f-tag{font-size:12px}
+ .lanFort{display:none}
+ #lanPreview .lanBlank{min-height:0;display:grid;grid-template-columns:1fr auto;gap:0 8px;text-align:left;padding:8px}
+ #lanPreview .lanBlank>svg{display:none}
+ #lanPreview .lanBlank strong{font-size:14px;letter-spacing:0}
+ #lanPreview .lanBlank span{font-size:12px;line-height:1.6}
+ #lanPreview .lanBlank button{grid-column:2;grid-row:1/3}
+ .lanPlayer>.btn.primary{min-height:38px;grid-column:1/-1;font-size:15px;margin-top:5px}
+ .lanTabs button{height:44px}
+ .lanRooms{padding-inline:15px}
+ .lanCaption{font-size:12px;padding-block:11px}
+ .lanBlank{padding:16px 6px;gap:7px}
+ .lanBlank svg:first-child{width:29px;height:29px}
+ .lanBlank h3{font-size:16px}
+ .lanBlank p{font-size:13px}
+ #netList{min-height:175px;max-height:unset}
+ .lanMember{grid-template-columns:67px minmax(0,1fr) auto;padding:11px 0;gap:4px}
+ .lanMember .btn{min-width:57px;padding-inline:7px}
+ .lanMember b{font-size:15px;letter-spacing:.06em}
+ .lanMember small{font-size:12px}
+ .lanWait{display:flex;flex-direction:column;margin:4vh auto 0}
+ .lanBanner{min-height:154px}
+ .lanBanner>div{padding-bottom:13px}
+ .lanBanner h2{font-size:21px}
+ .lanInvite{padding:22px}
+ .lanLink{margin-top:15px;flex-wrap:wrap}
+ .lanLink input{min-width:100px}
+ .lanDigits{font-size:clamp(30px,11vw,53px)}
+ #netOffline{gap:5px;padding:8px;font-size:13px}
+ #netOffline span{width:100%;text-align:center}
+}
+@media(max-width:465px){.lanStatus{width:100%;min-height:17px}}
+
+.lanFort,.lanBanner{background:#d3c3a0 var(--paper)}
+.lanMap{opacity:.87}
+.lanFort img.lanSeal,.lanBanner img.lanSeal{left:50%;top:39%;transform:translate(-50%,-50%);width:auto;height:55%;object-fit:contain}
+.lanFort>div,.lanBanner>div{background:linear-gradient(transparent,#171612f7 76%)}
+.lanFort svg{color:#ff9981;fill:#ae3822}
+@media(max-width:740px){.lanBanner>div{padding-top:18px}.lanBanner img.lanSeal{top:29%;height:43%}}
+/* 观战时已有“甲方回合”提示，窄屏仅补上局内轮次。 */
+@media(max-aspect-ratio:1/1),(max-width:830px){
+ .inBattle .turnBox:has(.turnWho) .turnTag span[aria-label]{display:inline-block;min-width:17px;padding:2px 3px;background:#151c21;border:1px solid #897550;border-radius:12px;text-align:center;color:#ffda92;font:700 11px/1 var(--digits)}
+ .inBattle .turnBox:has(.turnWho) .turnTag small{display:none}
+}

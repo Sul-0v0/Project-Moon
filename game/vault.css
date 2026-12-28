@@ -1,0 +1,223 @@
+/* 收藏、星盘与商店 */
+.vGold,.vDoor,.vDoor button,.vTabs,.vTabs>button,.vFilter,.vFilter button,.vStrip,.vKicker,.vCtas,.vDetailActions,.vPoolTitle,.vRollButtons,.vResults{display:flex;align-items:center}
+.vGold{display:inline-flex;gap:6px;color:#ffdb8b;font:700 16px var(--digits);letter-spacing:.01em;white-space:nowrap;vertical-align:middle}
+.goldCoin{width:1.15em;height:1.15em;flex-shrink:0}
+.home .foot .vDoor{gap:20px;padding-right:21px;border-right:1px solid #826238}
+.home .foot .vDoor button{color:#f7d290;font-weight:600;border:0;padding:1px 0;gap:7px;font-size:15px}
+.home .foot .vDoor button:hover{color:#ffefae;text-shadow:0 0 10px #ffc26780}
+.home .foot .vDoor .vGold{border:1px solid #9e7540a6;border-radius:6px 2px 6px 2px;min-width:56px;padding:3px 9px;background:#1a130ea8;justify-content:center}
+.home .foot .vDoor button:first-child svg{color:#ffd576}
+[data-screen=vault] #scene .stage{opacity:.22}
+[data-screen=vault] #scene{background:#090a0e}
+[data-screen=vault] main{width:min(92vw,1440px);margin:0 auto;padding:clamp(17px,3vh,38px) 0 25px;--brass:var(--skin-accent,var(--gold));--edge-v:color-mix(in srgb,var(--brass) 32%,#1a1714);--back-v:linear-gradient(130deg,color-mix(in srgb,var(--skin-base,#231e17) 60%,#11131a),#0f1015 78%)}
+.vault .head{margin:0}
+.vault .head :is(.glyph,.btn.vBalance){border:1px solid var(--edge-v);border-radius:50%;background:#100f0f80;box-shadow:inset 0 0 0 2px #0f0e0e99}
+.vault .head :is(.glyph,.btn):hover{border-color:var(--brass);color:#fff1be}
+.vault .head .btn.vBalance{padding:6px 14px;min-height:36px;border-radius:8px 3px;align-items:center;gap:7px}
+.vBalance .vGold:after{content:"金币";color:var(--dim);font:13px var(--font);margin-left:2px}
+.vault .head .btn.vBalance svg.goldCoin{display:block}
+.vBalanceView{text-align:center;padding:12px 0 25px}
+.vBalanceView .vGold{font-size:30px}
+.vTabs{border-bottom:1px solid var(--edge-v);gap:clamp(16px,2.6vw,40px);margin:clamp(8px,1.8vh,19px) 0 0}
+.vTabs button:not(.btn){position:relative;gap:9px;min-height:52px;color:var(--dim);font-size:clamp(16px,1.3vw,19px);letter-spacing:.085em}
+.vTabs button[aria-pressed=true]{color:var(--pale);font-weight:600}
+.vTabs button:not(.btn):hover,.vFilter button:hover{color:var(--pale)}
+.vTabs button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--brass);box-shadow:0 0 12px #ffe79853}
+.vTabs .btn.vUpload{border:0;padding:4px 0 4px 8px;color:var(--pale);background:none;box-shadow:none;letter-spacing:.05em}
+.vTabs .btn.vUpload:hover{filter:brightness(1.22);background:none}
+.vFilter{margin:clamp(14px,2.3vh,23px) 0;gap:clamp(2px,.65vw,16px)}
+.vFilter button{border:1px solid transparent;padding:7px clamp(8px,1.05vw,18px);gap:6px;white-space:nowrap;color:var(--dim);font-size:clamp(13px,1.05vw,16px)}
+.vFilter [aria-pressed=true]{border-color:var(--edge-v);color:var(--pale);background:color-mix(in srgb,var(--brass) 12%,#0c1016);border-radius:9px 3px}
+.vLayout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);align-items:start;gap:clamp(20px,2.4vw,40px)}
+.vHero,.vPool,.vMachine{min-width:0;background:var(--back-v);border:1px solid var(--edge-v);border-radius:16px 4px;box-shadow:0 12px 32px #0006;overflow:hidden}
+.vHero{position:sticky;top:18px;border-color:color-mix(in srgb,var(--brass) 64%,#0c0907)}
+.vImage{margin:6px;position:relative;overflow:hidden;border-radius:11px 2px}
+.vImage button{display:block;position:relative;width:100%;overflow:hidden}
+.vImage button:focus-visible{outline-offset:-2px}
+.vZoom{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:32px;aspect-ratio:1;border:1px solid #d3b26d93;color:#ffe4a9;background:#0f0d0cdb;border-radius:50%;font-size:12px}
+.vImage:hover .vZoom{color:white;border-color:#fff0ba}
+.vCaption{display:grid;padding:clamp(15px,1.9vw,30px);padding-top:clamp(13px,1.5vw,24px);gap:10px}
+.vKicker{gap:11px;color:var(--brass);font-size:13px;letter-spacing:.12em}
+.vKicker i{width:5px;height:5px;transform:rotate(45deg);background:currentColor}
+.vKicker:after{content:"";height:1px;flex:1;background:linear-gradient(to right,var(--edge-v),transparent)}
+.vCaption h2{font:700 clamp(23px,2.25vw,36px)/1.3 var(--title);letter-spacing:.09em;color:#fff1d3;overflow-wrap:anywhere}
+.vCaption p,.vDetail>p,.vOdds p,.vRoll p{line-height:1.75;color:#d9d0c0;font-size:clamp(13px,1.08vw,16px)}
+.vPrice{display:flex;gap:15px;align-items:center;margin-top:8px}
+.vPrice .vGold{font-size:22px}
+.vPrice small{color:#d5b48a}
+.vCtas{padding-top:10px;gap:12px}
+.vault .vCtas .btn,.vDetailActions .btn,.vRoll .btn{min-height:43px;min-width:0;border-radius:10px 3px}
+.vCtas .btn{flex:1}
+.vCtas .btn:first-child{background:#161517;box-shadow:none;color:#ddc695}
+.btn.vOn:disabled{opacity:.93;background:#192423;color:#b9eacf;box-shadow:none;border-color:#487968}
+.vGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,20px)}
+.vItem,.vPrize,.vReveal{position:relative;display:block;text-align:left;overflow:hidden;border:1px solid var(--edge-v);background:#15151a;border-radius:10px 3px;box-shadow:0 5px 11px #0004;transition:transform .15s,border-color .15s,box-shadow .15s}
+.vItem:hover,.vPrize:hover,.vReveal:hover{transform:translateY(-2px);border-color:var(--brass,var(--gold));box-shadow:0 5px 18px #0009}
+.vItem[aria-pressed=true]{border-color:var(--pale);box-shadow:0 0 0 2px #1b1510,0 0 0 3px var(--brass),0 1px 25px #dbab5633}
+.vItem[aria-pressed=true] .vStrip{background:linear-gradient(100deg,#453421,#2e251c)}
+.vStrip{justify-content:space-between;gap:6px;padding:10px 12px;line-height:1.3;min-height:43px}
+.vStrip>b{font-size:clamp(13px,1.05vw,16px);color:#ffefdc;letter-spacing:.025em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vStrip>.vGold{font-size:15px;gap:4px}
+.vStrip>em,.vStrip>span:not(.vGold){font-size:12px;color:#d1c7ad;white-space:nowrap}
+.vStrip>em{color:#a2eac2}
+.vKind{position:absolute;top:8px;left:0;font-size:12px;background:linear-gradient(90deg,#080a11f7,#0e1015c9);padding:3px 15px 3px 9px;letter-spacing:.055em;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 50%,100% 100%,0 100%);color:#ffe6ac}
+.skinPreview.vRecord{position:relative;display:grid;place-items:center;--vyl:#da9751}
+.skinPreview.vRecord .skinPreview{filter:brightness(.82);position:absolute;inset:0;z-index:-1;height:100%}
+.skinPreview.vRecord .skinPreview-ui i{display:none}
+.vRecord.redVinyl{--vyl:#d36140}
+.vRecord.blueVinyl{--vyl:#79d3ea}
+.vRecord small{position:absolute;bottom:7%;right:5%;color:#fff3ca;text-shadow:0 2px 4px black;font:13px var(--digits);background:#080a0cbd;padding:2px 5px;border-radius:3px}
+.vDisc{width:50%;aspect-ratio:1;display:grid;place-items:center;position:relative;transform:rotate(-15deg);border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 2.2%,#7c807b28 2.6% 3.1%),conic-gradient(#05070b 5%,#555053 14%,#111319 23%,#050709 47%,#545259 57%,#0c0c0e 70%);box-shadow:0 5px 20px #000c,0 0 0 1px #a38d6c,inset 0 0 0 3px #0c0b0a}
+.vDisc i{display:grid;place-items:center;width:39%;aspect-ratio:1;background:var(--vyl);color:#16121a;border-radius:50%;box-shadow:0 0 0 2px #110f0b,0 0 0 3px var(--vyl)}
+.vDisc i svg{width:60%;height:60%;stroke-width:2}
+.vModal .dhead h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dialog.vModal{width:min(92vw,710px)}
+.vCover{width:min(100%,74vh);margin:auto;overflow:hidden;border-radius:8px 3px}
+.vDetail>p{margin-top:15px;font-size:15px}
+.vDetailActions{gap:12px;flex-wrap:wrap;border-top:1px solid #987b4744;margin-top:19px;padding-top:16px}
+.vDetailActions>div{display:grid;gap:3px}
+.vDetailActions>div .vGold{font-size:18px}
+.vLargeArt{isolation:isolate;background:#0b0b0e;position:relative;display:flex;justify-content:center;height:clamp(210px,42vh,430px);border-radius:8px 3px;overflow:hidden}
+.vLargeArt>img{height:100%;width:100%;object-fit:contain}
+.vLargeArt>span{position:absolute;bottom:0;inset-inline:0;display:flex;justify-content:center;align-items:center;gap:18px;color:#ffefcd;background:linear-gradient(transparent,#030406f2);padding:25px 5px 12px;font-size:15px;text-shadow:0 1px 3px #000}
+.vLargeArt>span b{color:#f9d285;font:14px var(--digits)}
+#vGallery .vLargeArt .glyph{position:absolute;left:9px;top:calc(50% - 20px);background:#0f1012d6;border:1px solid var(--line);border-radius:50%}
+#vGallery .vLargeArt .glyph+.glyph{left:auto;right:9px}
+.vThumbs{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;padding:12px 1px 1px}
+.vThumbs button{border:1px solid #4c453a;border-radius:5px 1px;overflow:hidden}
+.vThumbs button[aria-pressed=true]{border-color:var(--pale);box-shadow:0 0 0 1px var(--gold)}
+.vThumbs img{width:100%;aspect-ratio:.86;object-fit:cover}
+.vThumbs button:not([aria-pressed=true],:hover) img{opacity:.66}
+/* 限定奖池 */
+.vRaffle{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,2.3vw,38px);align-items:start;margin-top:clamp(17px,3.4vh,40px)}
+.vMachine{background:linear-gradient(0deg,#111118,#0f1f28);border-color:#886846}
+.vMachine figure{position:relative;border-bottom:1px solid #ad895b}
+.vMachine figure img,.vRolling img{width:100%;aspect-ratio:1.6;object-fit:cover}
+.vMachine figure i,.vMachine figure b,.vRolling b{position:absolute;left:49.3%;top:34.5%;transform:translate(-50%,-50%);width:15%;aspect-ratio:1;background:radial-gradient(#fffcc66b,#ffee6814 50%,transparent 75%);mix-blend-mode:screen;pointer-events:none}
+.vMachine figure i{animation:starGlass 4s ease-in-out infinite alternate}
+.vMachine figure b{top:82%;left:50%;width:17%;animation:starGlass 1.6s ease-in-out infinite alternate}
+@keyframes starGlass{0%{opacity:.05}100%{opacity:.9;transform:translate(-50%,-50%) scale(1.4)}}
+.vRoll{display:grid;text-align:center;justify-items:center;align-content:center;gap:15px;padding:clamp(18px,2.6vw,38px) 16px}
+.vRollButtons{justify-content:center;gap:clamp(10px,1.5vw,24px);width:100%}
+.vRollButtons .btn{flex:1;max-width:228px;gap:1em;min-height:50px;letter-spacing:.08em;font-size:16px}
+.vRoll .vGold{font-size:18px}
+.vRoll .btn.primary .vGold{color:#33220e}
+.vRoll .btn:disabled{opacity:.62}
+.vRoll .textbtn{font-size:15px;margin-left:12px}
+.vRoll p{font-size:14px;color:#d7c9ab}
+.vPool{padding:clamp(16px,1.7vw,28px);display:grid;gap:clamp(14px,1.6vw,27px)}
+.vPoolTitle h2{font-size:clamp(21px,1.7vw,28px);letter-spacing:.1em}
+.vPoolTitle span{color:#e9d8af;font-size:14px}
+.vPoolTitle b{font:700 17px var(--digits);color:var(--pale)}
+.vPoolGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,.9vw,15px)}
+.vPrize>span:last-of-type{display:block;text-align:center;font-size:clamp(12px,1vw,15px);padding:6px 0 7px;color:#ffebc2;background:#0f1014}
+.vPrize.vAcquired>span:first-child{opacity:.58}
+.vAcquired>b{display:grid;place-items:center;position:absolute;top:5px;right:5px;width:22px;height:22px;background:#183a30;color:#caffcd;border-radius:50%;border:1px solid #85d4ad;font-size:11px}
+.vOdds{border-top:1px solid var(--edge-v);padding-top:16px;color:var(--brass);font-size:15px}
+.vOdds p{font-size:14px;color:#c4b8a3;margin-top:5px}
+#dialog.vTurn .dhead{display:none}
+#dialog.vTurn .dbody{padding:0}
+.vRolling{display:block;width:100%;position:relative;overflow:hidden}
+.vRolling span{position:absolute;bottom:12px;right:18px;color:#ffe4ac;font-size:14px;text-shadow:0 1px 3px #000}
+.vRolling b{width:65%;background:radial-gradient(white 5%,#ffe9b7de 22%,#ffdf9677 53%,transparent 72%);animation:aperture .94s cubic-bezier(.68,.05,.95,.38) both}
+@keyframes aperture{0%{opacity:.25;transform:translate(-50%,-50%) scale(.1)}65%{opacity:1}100%{transform:translate(-50%,-50%) scale(3)}}
+.vResults{justify-content:center;gap:14px}
+.vReveal{flex:1;min-width:0;max-width:410px;border-color:#a88752;color:#ffe5a6;padding-bottom:16px;text-align:center;background:linear-gradient(0deg,#251f1a,#181416);animation:prizeIn .4s ease-out both}
+@keyframes prizeIn{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+.vReveal:nth-child(2){animation-delay:.09s}
+.vReveal:nth-child(3){animation-delay:.18s}
+.vReveal small{display:block;margin:10px 0 4px;color:#cdb489;letter-spacing:.1em}
+.vReveal strong{font:700 clamp(16px,1.5vw,21px) var(--title)}
+.light :is(.vMachine figure i,.vMachine figure b,.vReveal){animation:none}
+@media(max-width:1170px){
+ .vLayout{grid-template-columns:minmax(0,.73fr) minmax(0,1.28fr)}
+ .vStrip{padding:8px;min-height:38px}
+ .vStrip>.vGold{font-size:13px}
+ .vRaffle{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr)}
+ .vCaption{padding:14px;gap:8px}
+ .vCtas .btn{padding-inline:8px}
+ .home .foot .vDoor{gap:14px;padding-right:15px}
+ .home .foot .vDoor button{font-size:14px;gap:5px}
+}
+@media(max-width:980px){
+ .home .foot{gap:13px}
+ .home .foot>span:not(.spacer),.home .foot>i,.home .foot>b{display:none}
+ .vStrip>em svg{display:none}
+ .vHero .vCtas{gap:7px}
+}
+@media(max-width:880px){
+ .vLayout,.vRaffle{grid-template-columns:1fr}
+ .vHero{display:none}
+ .vItem[aria-pressed=true]{box-shadow:none;border-color:var(--edge-v)}
+ .vItem[aria-pressed=true] .vStrip{background:transparent}
+ .vPool .vPoolGrid{gap:13px}
+ .vTabs{margin-top:7px}
+ .vFilter button{padding-inline:8px}
+ .vFilter button svg{display:none}
+ .vGrid{gap:14px}
+ .vRoll{padding:18px 10px 14px;gap:9px}
+ .vRaffle{gap:13px;margin-top:16px}
+ .vRollButtons .btn{min-height:44px}
+}
+@media(max-width:740px){
+ .home .foot{display:grid;grid-template-columns:1fr 1fr;row-gap:10px}
+ .home .foot .vDoor{grid-column:1/-1;justify-content:space-between;border:none;padding-right:0;gap:5px}
+ .home .foot .vDoor button{min-height:31px;font-size:14px}
+ .home .foot .vDoor .vGold{font-size:14px;padding:3px 6px;min-width:48px}
+ .home .foot>[data-act=sources]{justify-self:end;padding-left:0;border:none}
+ .home .foot>button{font-size:12px;color:var(--dim)}
+ .vFilter{display:flex;flex-wrap:wrap;gap:2px}
+ .vFilter button{flex:1;padding:6px 7px}
+ .vTabs .btn.vUpload{font-size:13px}
+ .vDetailActions{gap:8px}
+ .vDetailActions .btn{min-height:37px;padding:6px 10px}
+ .vThumbs{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+ .vThumbs img{aspect-ratio:1.2}
+ .vLargeArt{height:clamp(192px,36vh,322px)}
+ .vRollButtons .btn{font-size:14px;padding-inline:8px}
+ .vRoll .vGold{font-size:16px}
+ .vRoll p,.vOdds p{font-size:13px}
+}
+@media(max-width:640px){
+ [data-screen=vault] main{width:93vw;padding-top:13px}
+ .vGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .vTabs button:not(.btn){font-size:15px;letter-spacing:0;min-height:43px}
+ .vTabs button:not(.btn) svg{display:none}
+ .vTabs{gap:clamp(12px,4.3vw,22px)}
+ .vFilter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:11px 0 14px}
+ .vFilter button{padding:6px 0;justify-content:center;font-size:14px}
+ .vFilter button svg{display:inline-block;width:1.1em}
+ .vKind{font-size:11px;top:5px}
+ .vStrip{padding:7px;min-height:35px;gap:2px}
+ .vStrip>b{font-size:13px;letter-spacing:0}
+ .vStrip>em,.vStrip>span:not(.vGold){font-size:11px}
+ .vStrip .vGold{font-size:13px;gap:2px}
+ .vPool .vPoolGrid{gap:7px}
+ .vRecord small{font-size:10px}
+ .vault .head .btn.vBalance{padding-inline:9px}
+ .vault .head .context,.vBalance .vGold:after{display:none}
+ .vResults.vN3{align-items:stretch;flex-direction:column;gap:8px}
+ .vResults.vN3 .vReveal{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:4px 6px;padding-bottom:0;max-width:100%}
+ .vN3 .vReveal .skinPreview{grid-row:1/3}
+ .vN3 .vReveal small{margin:0;align-self:end}
+ .vN3 .vReveal strong{align-self:start}
+ .vModal .dhead .mono{display:none}
+ .vDetailActions .btn svg{display:none}
+ .vLargeArt>span{gap:5px;font-size:13px;flex-wrap:wrap}
+ .vLargeArt>span b{font-size:12px}
+ .vDetailActions small{font-size:12px}
+ .vDetail>p{font-size:14px}
+ .vModal .dbody{padding:13px}
+ .vOdds{padding-top:10px}
+}
+@media(max-width:370px){
+ .home .foot .vDoor button{font-size:13px;gap:3px}
+ .home .foot .vDoor .vShelfLink svg{display:none}
+ .vFilter button svg,.vTabs .vUpload svg{display:none}
+ .vGrid{gap:9px}
+ .vPool{padding:11px}
+ .vPrize>span:last-of-type{font-size:11px}
+ .vDetailActions .btn{padding-inline:8px}
+ .vStrip{padding-inline:5px}
+}
+@media(prefers-reduced-motion:reduce){.vMachine figure i,.vMachine figure b,.vReveal{animation:none}}

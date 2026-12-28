@@ -1,0 +1,13 @@
+uc|g|Control Team
+ui|g|Information Team
+ut|g|Training Team
+us|g|Safety Team
+uj|g|Central Command Team
+ud|g|Disciplinary Team
+uw|g|Welfare Team
+ur|g|Record Team
+ue|g|Extraction Team
+ua|g|Architecture Team
+uemp|g|Employees
+ug|g|Equipment
+cap|b|W Corp. L3 Cleanup Captain Outis

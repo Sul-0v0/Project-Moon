@@ -1,0 +1,69 @@
+rr2|r|R Corp. Ⅱ
+rorg|r|R Corp.
+rb|g|Rabbit Team
+rn|r|Nikolai
+rrabbit|r|Myo
+rdeer|r|Rudolph
+rrhino|r|Maxim
+rbr|r|Book of the Rabbit Team
+rbs|r|The Thumb (reception)
+rbi|r|Index Proselytes (reception)
+rbp|r|Index Proxies (reception)
+rwt|r|WARP Train
+wp|r|Puppets (reception)
+wt|r|Love Town
+we|b|Murder on the WARP Express
+wtt|b|WARP Trains
+wn|b|Merciless Bloodbag Cleanup Agent
+wf|b|Feral Bloodbag Cleanup Agent
+wa|b|Hungering Bloodbag Cleanup Agent
+kR|b|The Ring Pointillist Student Yi Sang
+kS|b|The Index Proselyte:【Paper Slip】Faust
+kI|b|The Index Proxy - Effloresced E.G.O::Procuration Don Quixote
+kT|b|The Middle Little Sister Don Quixote
+kU|b|The Middle Big Brother Heathcliff
+kP|b|The House of Spiders: The Pinky Apprentice Sinclair
+kZ|b|The Thumb East Soldato II Sinclair
+cte|b|The House of Spiders
+ld|b|LCCB Assistant Manager Ishmael
+lp|b|LCCB Assistant Manager Rodion
+lk|b|LCCB Assistant Manager Ryōshū
+la|b|LCA Udjat Vanguard Team 3 Leader Outis
+lo|b|LCD OSIR Team Ishmael
+le|b|LCE E.G.O::Lantern Yi Sang
+lf|b|LCE E.G.O::Ardor Blossom Star Faust
+lg|b|LCE E.G.O::AEDD Gregor
+lg1|b|LCE E.G.O::Dimension Shredder Yi Sang
+k5a|b|K Corp. Class 3 Excision Staff Hong Lu/Identity Story
+relic|b|Golden Boughs
+lcs|b|Sinners
+ttax|b|Intervallo IV: Timekilling Time/Story Episodes
+lclock|b|Dante
+nhead|b|The Head, the Eye, the Claw
+wr|b|Rosespanner Workshop
+nest1|b|Singularities
+nest2|b|District 10 (J Corp.)
+nest3|b|District 16 (P Corp.)
+nest4|b|District 21 (U Corp.)
+nest5|b|District 7 (G Corp.)
+nest6|b|District 19 (Salpippyeo Agroindustries)
+nest7|b|District 13 (MDM Entreprise)
+nest8|b|District 6 (F Corp.)
+nest9|b|District 4 (D Corp.)
+work|b|Workshop
+bs1|r|Fixers
+bs2|r|Syndicates
+ofr|b|Offices
+asr|b|Associations
+bb1|b|The Middle
+bb2|b|The Ring
+bb3|b|The Pinky
+g1|b|Edgar Family Heir Gregor
+g2|b|Nelly/Enemy
+g3|b|Josephine/Enemy
+g4|b|Every Catherine/Enemy
+g5|b|Erlking Heathcliff/Enemy
+g6|b|Dead Rabbits
+g7|b|Wild Hunt Heathcliff
+hs|b|Daguanyuan
+hs2|b|Heishou Pack - You Branch Sinclair

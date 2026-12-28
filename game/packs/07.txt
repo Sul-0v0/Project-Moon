@@ -1,0 +1,112 @@
+#异端审判庭·小锤 9ca3ae 1 K2
+卑躬的审判官 m1_111.DdT 钉 Servile N Corp. Inquisitor >审判庭之钉
+顺从的审判官 m2_231.KG.WxT1 盔 Compliant N Corp. Inquisitor
+崇拜的审判官 r2_121.KBrX1,X1b 烛 Worshipping N Corp. Inquisitor
+笨拙的钉击 o1.eX1,Bw 钉 N6:Gawky Nailing
+钉牢 x1!.TxB,D1 钉 eastnv:Nail Pin
+审判庭之钉 o0~.eB 钉 eastnv:Nails
+#异端审判庭·中锤 c0917b 2 K2
+鞭笞的审判官 v3_321.MrT2,X1b 锤 Scourging N Corp. Inquisitor
+盘问的审判官 r3_231.ErB,D1w 眼 Interrogative N Corp. Inquisitor
+施虐的审判官 m3_331.HsP1.WxD1b 锤 Sadistic N Corp. Inquisitor
+执着的审判官 m4!.G.A1.DdT 甲 Obsessive N Corp. Inquisitor >审判庭之钉
+喜悦的审判官 v4!.KP1.MrT3,E 人 Joyous N Corp. Inquisitor
+无畏的审判官 m4_441.V.AxX1b 盔 Fearless N Corp. Inquisitor
+裁决之锤 o2.eT3,B,Ew 锤 eastnf:Ruling Hammer
+强硬审讯 x2.PxT3,E.PdD1 卷 eastni:Assertive Inquisition
+#异端审判庭·大锤 877560 0 N3
+大锤 m6*_362.G.A2.ErC 钉 N Corp. Großhammer
+歼灭异端 o3!.eD3,Zd 刺 Annihilate Heretics
+#异端审判庭·执钉者 a34f47 0 e70
+握紧之手 m3.ErC 手 The Gripping
+狂笑 r2.KP1.ErS1 面 Cackle
+凝视 x1.TxC 眼 Gaze
+处决 o4!.eZw,Zd,D2 钉 Execution
+污秽之物 o1.eC 滴 Such Filth
+口哨 o2!.cP1.dD1 波 Whistles
+耳语 r3!.KBrD1.ErC 眼 Whispers
+狂热 o1~.iK1,P1c 焰 Fanatic
+#异端审判庭·继承者 c46447 0 eastnk
+被迫的审判 m3_231.EeC,B 钉 Coerced Judgement
+不道德的执行 v4!.Q.MrC 刀 Amoral Enactment
+自毁式净化 b6*_532.EgX3.EsD2 焰 Self-destructive Purge
+狂焰 r3.HrD1.DdT 焰 Mad Flame >狂热
+逼入绝境 o2.eB,D2d.dD1 笼 Cornering
+#异端审判庭·大锤 877560 1 N3
+洗净罪孽 o2.eB,S2.dT 钉 You Are Cleansed of Sin >狂热
+愚不可及 x2.YxB.YtA1 盾 Foolishness...!
+至高荣誉 m5!.G.A1.HsP1 旗 Highest Honor
+#异端审判庭·中锤 c0917b 2 N4
+正当清洗 m2_221.ErT2,Cw 锤 Rightful Purge
+执行教令 o2.eE,D3t 卷 Enactment!
+狂信的判决 r4!.ErT3,E 眼 Fanatical Judgement
+狂热之锤 m3_331.KF 锤 Hammer of Zealotry
+虔诚锤击 o2.eX3,T2 锤 N5:Devoted Hammering
+热诚净化 v3!.Q.MrD2t 焰 N5:Zealous Purge
+铁甲报应 x2.YxT3,E,D1 甲 N5:Ironclad Retribution
+信仰高涨 o2.iA1,K1.dT 烛 N5:Rising Faith >狂热
+#异端审判庭·教义 aab3be 1 eastno
+坚固信仰 m2_141.KA1 盾 Hardy Faith
+集会 o2.fP1w,H1 旗 Congregate
+沉重的异端裁判 b5!.ErB.EgD2b 钉 Ponderous Inquisition
+高尚的牺牲 o2.iZ.dD2,T 烛 Noble be Thy Sacrifice >审判庭之钉
+行刑之悦 m3.KP1.WdT 钉 Joy of Execution >审判庭之钉
+强硬布道 r3.WxB 书 eastni:Oppressive Preaching
+岂敢 x1.YxD2b.YdD1 拳 eastni:You Dare!
+齐声赞咏 m4!.KBrB.EdD1 卷 N6:Cantillation
+#K-02·侵蚀审判官 94735e 1 eastnq
+爬行的审判官 v2_221.MsP1,H1w 爪 Crawling Inquisitor
+盲目冲锋 v3_421.Q.WsD2 爪 eastnl:Blind Charge
+警戒 x1.PyV.PdD1 眼 eastnl:Lookout
+暴烈抓挠 o2.eX3,D2b 爪 eastnl:Violent Scratch
+前行的审判官 m3_231.R2.HsP1r 甲 Proceeding Inquisitor
+再生外壳 o2.iR2,A1w,H1 甲 eastnp:Regenerating Shell
+骨爆 b4_332.ErD2 爆 eastne:Bone Blast
+审判官的一切 m5!.A1.R2.WsH1 甲 Everything There of an Inquisitor
+蠕动的审判官 r4_231.V.AxB,T2 手 Slithering Inquisitor
+盘绕双臂 o2.eB.eB,T1 链 eastns:Coiling Arms
+蜕皮 x2!.YtC,H3 面 eastns:Molt
+终结仪式 o4*.gD1,D2b.dD1 烛 Rite of Conclusion
+#钉务局·定格组 c9c5b9 2 N2
+冷峻的二级职员 r3_231.ErT2.DdD1 盒 Icy N Corp. Class 2 Staff
+寡言的二级职员 m3_241.KG.ErT2,U1b 盒 Reticent N Corp. Class 2 Staff
+定格钉 o1~.eT3,E 钉 Pinning Nail
+情报收集 o2.dD1,T 纸 Intelligence Gathering >定格钉
+#钉务局·定格组 c9c5b9 2 eastna
+快照 x2.CrT3,E.CdD1 盒 Snapshot
+取景框定 r4!.EdT.WxT2 框 Enframe Subject >定格钉
+调查指令 o2.eT3.dD1 卷 Investigation Order
+坚实钉击 m4.A1.MrB 钉 Firm Nailing
+记忆散落 o3!.gT3,E 纸 Scattering Memories
+记忆迁移 o2.uL.dT 镜 Memory Transition >定格钉
+#新九人会·E.G.O 8c92a5 0 nsev
+凶弹 b6*_442.EeC,D2 枪 Fell Bullet
+看破防御 o2.eC,D2 眼 See Through Defenses
+贯穿 r3_321.J 弹 Punch Through
+调整目标射击 b5!.ErD2.WrD1 枪 Target Readjustment Fire
+前线支援 r4.KBrD1.EmH1 旗 Front Line Support
+指定目标 x2!.PxC.PdT 靶 Designate Target >审判庭之钉
+#新九人会·E.G.O a07d54 2 N8
+蔑视，敬畏 b6*.EgT3,E 眼 Contempt, Awe
+轻蔑的凝视 r3_231.KBrT3 眼 Gaze of Contempt
+心生敬畏 o2.gE.dD1 手 Be Awed
+绝不容坠落的紧握 m4!.G.AxB.DdD1 手 Grasp that Forbids Falling
+#西西弗百货 9c8261 0 N1
+西西弗百货 m4!_341.G.ErC.DdD 楼 Grand Magasin Sisyphe
+西西弗之塔 b5!_342.ErC.WxD2d 柱 Sisyphe Tower
+西西弗惩罚 o3!.eD3d,C,B 秤 Sisyphe Penalty
+西西弗染坊 r3_231.ErU1.BrD1d 瓶 Dyehouse
+地下二层·绞纱巢 x2.PxC.PxS2 网 B2F Skein Nest
+#异端审判庭·教义 aab3be 1 eastnh
+女巫之锤 o3*.gD2b.dT.dD 书 The Malleus Maleficarum >审判庭之钉
+贯钉突刺 v3_331.MrB.WxX1b 钉 eastnf:Thrusting Nail
+#K-02·侵蚀审判官 94735e 1 eastns
+屏息潜伏 x2.TxB,U1,X2d 眼 Held Breath
+狂乱挥臂 m3_231.AxB.WxD2b 手 Thrashing Arms
+诡谲之眼 r3_221.ErB.DdT 眼 eastne:Eerie Eyes >审判庭之钉
+#钉务局·定格组 c9c5b9 2 eastna
+公文箱角击 v2_221.MrT3.WxT1 盒 Briefcase Corner Point
+加重锤击 o2.eX2,E,D2t 锤 Weighted Bash
+钢板猛击 m4_341.A1.AxT3,E 甲 eastnb:Steel Plate Slam
+钉头敲击 r4!_331.WxX1t,E.EdT 钉 eastnb:Nailhead Strike >定格钉
+重新对焦 x2.CgE.CdT 框 eastnb:Focus Recompose >定格钉

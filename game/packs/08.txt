@@ -1,0 +1,118 @@
+#总类层 dcdde0 0 lgen
+总类层助理司书 m2_231.DdD1l.DhH1 书 Available Librarians
+苍白的手 m2_131.G.AxBs,S1 手 Pale Hands
+悸动 o2.iP2,H1.dD1 心 Pulsation
+炽热的心跳 m4!.F.HsP1 心 Fervent Beats
+学习 o2.dD2.dPl 书 Learning
+好奇心 o3!.dD2,Dl 纸 Curiosity
+霜之剑 r4_341.ErBs,S1 剑 Sword of Frost
+暴风雪 x3!.TwB 月 Blizzard
+#历史层 e6c654 0 lhist
+历史层助理司书 v2_221.MdD1 书 Available Librarians
+火柴光 o2.jD2.hD1.dD1 焰 Matchlight
+灰烬 x2.YxD2.YdD1 火 Ashes
+幸福的回忆 o2.iM.dD1 书 Happy Memories
+孢子 r3.HrD1 花 Spores
+工蜂 v1~_211.Q.DqH1 刺 Worker Bee
+忠诚 o3!.dS.cN1 旗 Loyalty >工蜂
+黄蜂 b5!.EdS.WrD1 翼 Hornet >工蜂
+#科技层 9b77c5 0 ltech
+科技层助理司书 r3_231.EdD1l.ErT3 书 Available Librarians
+锁链之怒 m3_341.WsB 链 Chained Wrath
+金属回响 r3.ErT3.WxE 波 Metallic Ringing
+充电 o1.dD1,P1 电 Recharge
+棺木 x2.PxB,S1 棺 Coffin
+委托 o2.eD2.dDl 信 Request
+第七颗子弹 b6*_442.EjD3 弹 The Seventh Bullet
+暗焰 m4!.J.MgX1 焰 Dark Flame
+#文学层 e69a59 2 llit
+文学层助理司书 m2_221.AxS1,Bw 书 Available Librarians
+保持距离 x2.TxL.TpS1 门 Social Distancing
+斧头 m3_431.AxX1 斧 Axe
+茧 o1.eB,S1w 网 Cocoon
+警觉 r3_231.V.KP1 眼 Alertness
+惊喜礼物 o2!.dT.dD1 盒 Surprise Gift >朋友
+朋友 m1~_221.DrD1,Bs 面 Friend
+破旧的阳伞 m4!_351.G.AxS1,Lw 盾 Well-worn Parasol
+#艺术层 6aad7f 1 lart
+艺术层助理司书 r2_121.ErS1.EnH1 书 Available Librarians
+彼岸的回声 x2.CgS1.CdD1 波 Echoes from the Beyond
+触手 m3.AxS2.KG 爪 Tentacles
+泪滴 o2.eS2.iH2 滴 Teardrop
+小石子 o1~.iIw,H1 石 Pebble
+友情的信物 m3_241.EdT 星 A Token of Friendship >小石子
+春之创世 r4!.BsR1.DdT 花 Spring’s Genesis >小石子
+终曲 b7*_442.EgS2.BgD1 琴 The Finale
+#自然科学层 eab72b 1 lnat
+自然科学层助理司书 m2_131.G.DrS1.UxH1l 书 Available Librarians
+祝福 o2.iA1,H1 星 Blessing
+泪水磨砺的剑 m4!.V.WxS1 剑 Blades Whetted by Teardrops
+绝望 x2.YxS3.YtH2 滴 Despair
+通往幸福之路 v3.Q.MsH1 轨 Road to Happiness
+酸性淤泥 o2.eD1s,S1,X2 滴 Acidic Sludge
+虚无 o4*.gC.hD2 环 Nihil
+黄金冲锋 v5!_551.Q.MrX2.MsP1l 拳 Gold Rush
+#语言层 d9554c 2 llan
+语言层助理司书 v3_331.KWsH1.KJ 书 Available Librarians
+猎物 o1.eD1,S1w 靶 Prey
+复仇 x2.YxD3 弹 Vengeance
+野性之爪 v3!.Q.WsP1 爪 Claws of Savagery
+本能 m2_221.HsP1,R1 牙 Instincts
+尸山 m6*.DdD2.HsP1 面 Mountain of Corpses
+葡萄酒 o1.iP1,R2 杯 Wine
+吸血鬼症 r4!.WsH2.DhH1 滴 Vampirism
+#社会科学层 528acd 0 lsoc
+社会科学层助理司书 m2_231.KBdD1 书 Available Librarians
+撕碎的智慧 o2.dD1.dP2c 卷 Torn Off Wisdom
+耙子 m3.G.AdD1 叉 Rake
+温暖的心 m3.R1.EnH1 心 A Warm Heart
+携手同行 o2.iK1.iW.dDc 轨 A Road Walked Together
+遗忘 x2!.PxC.PdD1 沙 Oblivion
+生命粉末 o1~.iN1 晶 Powder of Life
+虚假王座 r5*.Y1.EdT 秤 False Throne >生命粉末
+#哲学层 b49344 2 lphi
+哲学层助理司书 r3_231.AxB 书 Available Librarians
+监视之眼 x2.CrB.CdD1 眼 Watchful Eyes
+长明灯 r4_251.G.KBpS1 灯 Eternally Lit Lamp
+惩罚 o2.eD2,D2b 牙 Punishment
+罪孽的重量 o2.eT3,E.dD1 秤 The Weight of Sin
+倾斜的天秤 m4!.V.AqH2 秤 Tilted Scale
+审判 b5!_542.ErX2,D2s 秤 Judgement
+森林的守护者 m6*_462.G.A1.V.DnH1 树 Guardians of the Forest
+#宗教层 96999d 1 lrel
+宗教层助理司书 m2_231.DnR1.DhH1 书 Available Librarians
+他人的视线 r3.KBrS2.ErS1 眼 Gaze of Others
+第十三声钟响 b6!.EgD1.EgD2s 钟 The Thirteenth Toll
+缄默 x2!.XxC,S2 面 Silence
+殉教者 m1_111.DqR1,H1w 烛 Martyr
+怀念的声音 o2.gS1.dD1,D1l 波 A Nostalgic Sound
+洗礼 o2.iR2,W.dDc 滴 Baptism
+降临 r6*_352.Y1.EgS1 翼 Advent
+#总类层 dcdde0 0 lgen
+谎言 o2.iM1.dD1,P1l 面 Lies
+#历史层 e6c654 0 lhist
+妖精的照顾 o2.iR2,P1w.dD1 羽 The Fairies’ Care
+#科技层 9b77c5 0 ltech
+重复模式识别 r4!_241.UdP1m.LdD1 齿 Repetitive Pattern-Recognition
+哀悼 b5!_342.DrS2.DdD1 蝶 Lament
+#社会科学层 528acd 0 lsoc
+魔术戏法 o3!.dD2,Tl 卡 Magic Trick >生命粉末
+#文学层 e69a59 1 llit
+羞怯 m2_141.AsL.DrS1 面 Shyness
+#艺术层 6aad7f 1 lart
+秋之凋零 r3_231.HrS1.DqH2 叶 Autumn’s Passing
+欢笑粉末 o2.gS1.hH1 晶 Laughing Powder
+#自然科学层 eab72b 1 lnat
+贪婪 v4_341.WxS1.WsP1 拳 Greed
+#语言层 d9554c 1 llan
+吸收 v3_321.WsR1.WxS1 滴 Absorption
+#历史层 e6c654 2 lhist
+荆棘屏障 x2.YxD2.YtG 树 Barrier of Thorns
+#科技层 9b77c5 2 ltech
+永恒安息 x2.XxL.XdD1 棺 Eternal Rest
+#文学层 e69a59 2 llit
+恶作剧 x2!.PxL.PhD1 盒 Funny Prank
+#哲学层 b49344 2 lphi
+轻轻振翅 v2_211.V.AxU1 羽 Small Flutters
+#宗教层 96999d 2 lrel
+哨兵 m5*_351.G.AxL.AhH1 盾 Sentinel

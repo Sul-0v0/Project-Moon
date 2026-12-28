@@ -1,0 +1,118 @@
+#老鼠 9d8265 0 westRA
+后巷老鼠 m1_121.MsJ.LsH1 人 Rats
+脏招 o1.eCa,D1 拳 Dirty Blow
+啃咬 m2_221.WxD1.WsH1w 牙 Bite Off
+后巷疾行 v2_211.Q.LdT 街 Backstreets Dash >摘取脏器
+溜之大吉 o1.iL.rS1 手 Skitter Away
+摘取脏器 o0~.eD1w.dD1 刀 Gut-harvesting
+#丧家犬 e68a58 0 westSD
+丧家犬打手 m2_321.MnP1 拳 Stray Dog
+热身 o1.iP1.dP1f 拳 Loosen Up
+先来点轻的 v2_221.MrX1,T1 手 Startin’ Out Lightly
+震撼一击 m3_331.WxT2,E 拳 Shocking Blow
+打断 x1.TxS1,X1 手 Cut In
+街头斗殴 o2.bX2 街 Brawl
+破坏性冲击 m4!_451.MrX3,E 锤 Destructive Impact
+粉碎 v4!_441.Q.WxD1a 拳 Crush
+了结你 o3!.eZw.eX2 靶 I’ll End You
+撤回前言 m3_231.F.WsS1 拳 Scratch That!
+#钩子事务所 c6554c 0 westHO
+钩子收尾人 m2_221.Q.DdT 刃 Hook Fixer >生锈的钩子
+生锈的钩子 o0~.eX1,T1w 刃 Rusty Hook
+抢先出手 v3!_331.Q.MdP1 刀 Goin’ First
+横冲直撞 v4_431.MrD2 爆 Rampage
+压制对手 m3_331.WxU1 拳 Overpower
+追踪行迹 x2.PxD1.PdD1 靶 Track
+#街灯事务所 e9bb6a 1 westSO
+街灯收尾人 m2_231.KG.KAnH1 灯 Streetlight Office
+偏斜 x1.YtA1.YxU1 剑 Deflect
+心有准备 m3_241.G.KAxB 盾 Prepared Mind
+连续强攻 v4!.KF.WqP1 剑 Nonstop Assault
+轻快步伐 v2_221.KQ.KMdP1 羽 Fleet Footsteps
+搜集情报 o2.dD1.dD1c 纸 Gather Intel
+#楔子事务所 89aecc 1 westWO
+楔子枪兵 m3.KP1.AxD1 矛 Wedge Office
+贯穿之枪 o3.eX4,D2f 矛 Transpierce
+火花枪 r4!_441.KWxX1 矛 Sparking Spear
+高速刺击 v3_331.Q.KMsP1 矛 High-speed Stabbing
+长枪横扫 o3.gX2 矛 Speared Sweep
+迎面冲撞 x2.TxD2.TyK1 盾 Collision
+#句点事务所 91a5ae 2 westFO
+句点枪手 r3_231.ErX1,X1c 枪 Full-Stop Office
+直击靶心 o2.eX3,X2b 靶 Going for Bullseye
+还击射击 x1.YxX1,X1f 弹 Return Fire
+无差别射击 b4!.ErX2.ErX1 枪 Indiscriminate Shots
+厌恶近战 r3.V.AxL 枪 I Hate CQC
+到此为止 x2.TxX2,Bw 靶 Not Another Step
+扣下扳机 o1.jX2 枪 Take the Shot
+爆头 o4!.eX4,D2d 靶 Headshot
+发现目标 r2_121.EeS1.WxX1s 眼 Target Spotted
+#后巷工坊 c89356 1 work
+工坊大师 m4!.KG.EdT 齿 Meister >烙印工坊热刃
+烙印工坊热刃 o1~.iP1.eD1w 刃 Stigma Workshop · Heating technology
+联合工坊仿生武装 m3_331.KMsA1 手 Union Co. Workshop · Bionic weapons
+逻辑工坊枪械 b5!_542.KEpX1 枪 Atelier Logic · Firearms
+工坊协会评鉴 o2.iK1.dD1 秤 Tres Association · Registration
+#死协会 a54851 2 westSH
+死协会收尾人 v4_341.J.HsVw 刀 Shi Association
+死之边界 o5*.eD4,Zw 刃 Boundary of Death
+极限之刃 m4!.V.HsP1 刀 Extreme Edge
+闪击 x2!.TxX2.TxX1w 剑 Flashing Strike
+飞剑 r4!_331.V.ErD2w 剑 Flying Sword
+无休之战 m4!_341.F.HsM1w.WsP1w 刃 Endless Battle
+拼死抵抗 x2.YtP1.YxD2 盾 Desperate Struggle
+克服危机 o2.iH2,P2w.dD1 剑 To Overcome Crisis
+#哈娜协会 cfc8b7 1 westHA
+哈娜协会收尾人 m5!_461.G.KBnH1 旗 Hana Association
+真·四卦阵 o4*.cN1.dD2c 旗 True Trigram Formation
+卜卦重击 b5!.KMrD3 石 Divinatory Impact
+占断之踢 v4.KP1.MrL 人 Augury Kick
+天枪 b6*_652.KBrD2.KLrX1 矛 Celestial Spear
+神速 v4!_341.Q.KMdP1.KJ 刃 Godspeed
+不屈一击 m3.KG.HqP1 拳 Unyielding Strike
+齐步前进 o2.fK1.dP1c 旗 Forward March
+#后巷·收尾人 bca980 1 bs1
+八阶收尾人 m1_121.KHqP1 剑 Grade 8 Fixers
+七阶收尾人 v2_221.KM1 刀 Grade 7 Fixers
+收尾人保险 x2.ZhH2.ZdD1 纸 Fixer Insurance
+#后巷之夜 535a81 2 BS
+后巷居民 m1_121.DnH1w.DhH1 人 Backstreets · Residents
+闭门避难 o2.iO.dD1l 门 The Night in the Backstreets · Indoors
+后巷之夜 o4!.gX2.dS 月 Night in the Backstreets >清道夫
+三轮清扫 b7*.EdS.DdS 街 Sweepers · Three waves >清道夫
+清道夫 m2~_221.R1.WsH1w 面 Sweepers
+金属躯壳 m3_231.A1.HsG 甲 Sweepers · Metal body
+流体之躯 v3_231.R1.HsR1w 滴 Sweepers · Red liquid
+#清道夫 b24c55 2 westSU
+深夜清道夫 m4.V.R1 面 Late Night Sweeper
+垃圾处理 o3.eD3.dT 盒 Trash Disposal >提取燃料
+扫荡后巷 v5!_551.Q.MpX1.WsR1w 街 Sweep the Backstreets
+为了家人 m3.G.DdS 盾 For the Family >清道夫
+提取燃料 o0~.iR1,M1w 滴 Extract Fuel
+顽强生命力 o1.iH2r,R1 心 Persistent Vitality
+#后巷帮派 b6653d 0 bs2
+斧头帮 v2_211.MsP1.LsH1 斧 Axe Gang
+锈链帮 m3_321.Q.MrU1 链 Rusted Chains
+黑云会剑客 v4!_341.MsJ.WxD1w 刀 Kurokumo Clan
+#火拳事务所 cf654b 0 ofr
+火拳收尾人 m3_321.Q.MrX1,D1w 拳 Firefist Office
+#钩子事务所 c6554c 0 westHO
+肢解 o2.eX2,U1.dTf 刃 Mutilate >生锈的钩子
+#后巷事务所 cf9d69 1 ofr
+多裂事务所 m3_241.KG.KAsP1 手 MultiCrack Office
+三斧事务所 v4!_431.KM1.KWqP1 斧 Tri-axe Office
+#玫瑰扳手工坊 d68765 1 e91
+自信的工坊收尾人 r4!_331.KErT2,E 锤 Confident Rosespanner Workshop Fixer
+#哈娜协会 cfc8b7 1 westHA
+残影 x2.YtH2.YtK1 人 Afterimage
+重整架势 o2.iW,H2.dP1c 盾 Brace Up
+#后巷帮派 835194 2 bs2
+夜锥刺客 v3_231.V.AxD1w 矛 Night Awls
+#猎牙事务所 b24c55 2 ofr
+猎牙收尾人 r4!_321.V.EeCr 靶 Fanghunt Office
+#哈娜协会 cfc8b7 2 westHA
+正面对峙 x2.TxU1.TyV 盾 Confrontation
+#清道夫 b24c55 2 westSU
+珍贵的家人 o4*.dS2.fH1r 心 Precious Family >清道夫
+#后巷工坊 c89356 2 work
+墨工坊 o2.iV,J.dTl 刀 Mook Workshop >烙印工坊热刃

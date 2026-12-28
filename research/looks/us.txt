@@ -1,0 +1,4 @@
+The Safety Team is managed by the Sephirah Netzach and is located in the Asiyah layer of the facility. It can either be the third or fourth Department unlocked in the facility, depending on if it or the Training Team is chosen on Day 11.
+The Agents will wear green shoulder bands with the letter 'N' on them. The clerks will wear fern colored suits with white shirts, dark ties, black pants and green shoes. The Team's main color is Green.
+Office Worker Effect: Increase the Healing Rate of all the employees in the facility by the percentage of Clerks alive and sanity of the department. If all the Clerks of the department are dead and/or panicking&gt;, the effects are negated.
+Atziluth: Record Team - Extraction Team - Architecture Team

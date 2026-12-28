@@ -1,0 +1,17 @@
+# 本地运行结果和临时预览
+/checks/*
+!/checks/*.cjs
+!/checks/status-board.png
+!/checks/status-phone.png
+!/checks/status-guide.png
+!/checks/online-updated.png
+/art/music/*.dat
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,114 @@
+#控制部 e1af45 1 uc
+控制部文职 m1_121.DdT 卡 Control Team · Clerks >PE-BOX|★倒下的职员没有再回应呼叫，终端上还亮着最后一次工作记录。
+控制部员工 m2_231.KG 人 Control Team · Agents
+#情报部 c07fba 0 ui
+情报部员工 r3_231.KBrD1 眼 Information Team
+#培训部 e89c63 1 ut
+培训部员工 m2!.EoP1.KG 书 Training Team
+#安保部 90c258 2 us
+安保部员工 m3.G.A1.KA1 人 Safety Team
+#中央本部 e0ce67 1 uj
+中央本部员工 v4!.Y1.KG 旗 Central Command Team
+#惩戒部 df5139 2 ud
+惩戒部员工 v3.Q.MrX2 棒 Disciplinary Team
+#福利部 67a5d9 2 uw
+福利部员工 r3.G.EnH2 药 Welfare Team
+#记录部 b5beba 1 ur
+记录部员工 r4!.DdD2 纸 Record Team
+#研发部 c79446 0 ue
+研发部员工 b5*.EdT.BdT 管 Extraction Team >PE-BOX
+#构筑部 dbdded 2 ua
+构筑部员工 m6*.G.A2.DhH3 楼 Architecture Team
+部门扩建 o3.dM.dT 门 lD:Departments >PE-BOX
+#能源生产 88eed2 0 lD
+PE-BOX o0~.dP 电 lE:PE-Boxes
+本能工作 o1.iH2,R 碗 L:本能工作
+洞察工作 o2.dD.iA 灯 L:洞察工作
+沟通工作 o1.iW,H1 信 L:沟通工作
+压迫工作 o2.eC,S 叉 L:压迫工作
+收容单元 m2_041.G.DdT 笼 L:收容单元 >PE-BOX
+逆卡巴拉熔毁 o3!.bD2.dT 爆 lD:Qliphoth Meltdown >PE-BOX
+抑制核心 o4*.gC.dD 封 lD:Sephirah Meltdown
+能源配额 o3.dM,P.dD 电 lD:Daily Cycle
+#主管权限 e6c87a 2 lV
+处决弹 o3!.iZ.dD2 弹 Bullet Research · Execution Bullet
+生命恢复弹 o1.lH3 药 Bullet Research · HP Bullet
+精神恢复弹 o1.iC,H2 滴 Bullet Research · SP Bullet
+减速弹 x1.TxB 靶 Bullet Research · Slow Bullet
+物理伤害护盾 x1.YtA2 盾 Bullet Research · Red Shield
+精神伤害护盾 x1.CyO 环 Bullet Research · White Shield
+侵蚀伤害护盾 o2.iA,R2 甲 Bullet Research · Black Shield
+灵魂伤害护盾 o2!.iO 翼 Bullet Research · Pale Shield
+兔子队呼叫 o4*.wX4.dS 枪 lD:Rabbit Team >镇压兔子队
+镇压兔子队 v2~_221.Q.KMrX1 枪 lD:Rabbit Team
+#工具型收容物 68b6df 1 L
+特蕾西娅 o2.fH1.dD 琴 T-09-09
+渴望之心 o1.iP2,D1 心 T-09-77
+研究员的笔记 o2.iP2.dD 书 T-09-78
+血肉偶像 m3!.G.BvH1 柱 T-09-79
+巨树汁液 o1.iR3 树 T-09-80
+转性魔镜 o2.iL.dD 镜 O-09-81
+三月二十七日的避难所 o2!.lO 门 T-09-82
+我们可以改变一切 o2!.iZ.dM2 机 T-09-85
+黄泉列车 b5.MgD2 车 T-09-86
+人皮启示录 o2.uC.dD 书 T-09-90
+异世的肖像 x2.ZhH4 框 O-09-91
+你必须要幸福 o2.iN2,P1,D2 机 T-09-94
+荧光手镯 o1.iR2,H1h 环 O-09-95
+行为矫正仪 o2.iY,P1 盔 O-09-96
+古老的信念与承诺 o2.iP2,A 石 T-09-97
+回溯之钟 o6*.gL 钟 D-09-104
+#装备提取 ef8d74 0 lW
+忏悔 m1.DhH1 棒 One Sin and Hundreds of Good Deeds · Penitence
+第四根火柴 v2.DrD2 焰 Scorched Girl · Fourth Match Flame
+噪音护甲 r2.ErS2 波 lB:1.76 MHz · Noise
+赤瞳 m3.V.DrB 眼 Spider Bud · Red Eyes
+悔恨 m2_221.DdD1.DrT1 锤 Forsaken Murderer · Regret
+此刻的神色 m2.G.DrS2 面 Today's Shy Look · Today's Expression
+孤独 r2.DyH2 灯 Old Lady · Solitude
+犄角 v2.Q.DqP1 角 Beauty and the Beast · Horn
+决死之心 m4!.V.F 剑 Crumbling Armor · Life for a Daredevil
+尖喙 v2_221.Q.AxD1 刀 Punishing Bird · Beak
+小小银河 r3.EiR2 星 Child of the Galaxy · A Galaxy
+谐律 b4.ErX2 炮 Singing Machine · Harmony
+碎肉锯 v3.MrX3 齿 lE:All-Around Helper · Grinder Mk4
+霜之碎片 m3.G.EeB 剑 The Snow Queen · Frost Splinter
+猩红创痕 r4.Q.WxD1 枪 Little Red Riding Hooded Mercenary · Crimson Scar
+魔弹 b5!_442.WrD2 枪 Der Freischütz · Magic Bullet
+庄严哀悼 r4!.F.DdD 棺 The Funeral of the Dead Butterflies · Solemn Lament
+明灯 r4.HrS2.BqH1 灯 Big Bird · Lamp
+薄暝 m7*.A2.V.Y1 剑 Apocalypse Bird · Twilight
+失乐园 b8*.EdD2.BfH1 翼 WhiteNight · Paradise Lost
+拟态 m6!.HsP1.WsH2 刃 Nothing There · Mimicry
+Da_Capo b7*.EgS3.WgD1 琴 The Silent Orchestra · Da Capo
+笑靥 m5.DrD3.A1 锤 Mountain of Smiling Bodies · Smile
+星之声 r5!.EgS2.BrD1 星 Blue Star · Sound of a Star
+#考验警报 c2698d 2 lH
+绿色黎明 v1.DrX1 机 Green Ordeals · Dawn
+琥珀色黎明 v1.Q.DdT 牙 Amber Ordeals · Dawn >PE-BOX
+绿色正午 r4.A1.WrX1 机 Green Ordeals · Noon
+绯红色黄昏 v5!.F.DrD3 轮 Crimson Ordeals · Dusk
+紫罗兰色午夜 b7*.BgT3.EgE 柱 Violet Ordeals · Midnight
+靛蓝色正午 m4.G.HsR1 队 Indigo Ordeals · Noon
+白色考验 x3*.PyA1.PxC 面 Ordeals of White
+琥珀色午夜 m6!.A1.DdS 牙 Amber Ordeals · Midnight >琥珀色黄昏
+琥珀色黄昏 m3~_331.DdT.DrX1 牙 Amber Ordeals · Dusk >PE-BOX
+#总部·支援设施 b4c576 1 lD
+部门主厅 m3_151.G.SqH1 楼 Room Types · Main Room
+治疗发生器 r3_131.BnH1 机 Healing Generators
+电梯枢纽 v2_221.MqM 闸 Elevator Hubs
+集合指令 o2.fM.hH1 旗 Assembly Summons
+文职福利 x2.YtH1.YdT 卡 Clerk Benefit >PE-BOX
+#提取部·装备 ef8d74 0 lW
+翅振 m2_221.WsP1.DdT 羽 翅振 >PE-BOX
+悲鸣之楔 r3_231.WxS2.DdT 弓 悲鸣之楔 >PE-BOX
+E.G.O·黄蜂 b4!.WqP1.DrD2 刺 黄蜂
+青蓝创痕 v4!.MsP1.DdT 爪 青蓝创痕 >PE-BOX
+荣耀之羽 o3.iK1,A1.dT 羽 lB:荣耀之羽 >PE-BOX
+#主管权限 e6c87a 2 lV
+全属性抗性护盾 x2!.YtO.YhH1 盾 All-Type Damage Resistant Shield
+#考验警报 c2698d 2 lH
+绿色黄昏 m5!.G.BqA1 机 绿色的黄昏 · 须到达之地
+终末螺旋 o6*.bX4.dT 炮 绿色的午夜 · 终末螺旋 >PE-BOX
+理解的果实 m2_121.DrS2.DdT 眼 紫罗兰的黎明 · 理解的果实 >PE-BOX
+起始的欢呼 x2.PxX2.PrD1 爆 血色的黎明 · 起始的欢呼

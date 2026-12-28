@@ -1,0 +1,4 @@
+The Welfare Team is managed by the Sephirah Chesed and is located in the Briah layer of the facility. It can either be the sixth or seventh Department unlocked in the facility, depending on if it or the Disciplinary Team is chosen on Day 26.
+The Agents will wear blue shoulder bands with the letter 'C' on them. The Clerks will wear light blue sailor suits with blue neckties and light blue pants. The Team's main color is Blue.
+Continued Service: Increase E.G.O Suit Defenses of the respective Agent by the amount of days in a row while assigned to the department. It will reset if reassigning the Agent out or to another department for a day.
+Atziluth: Record Team - Extraction Team - Architecture Team

@@ -1,0 +1,59 @@
+/* 一列图标贴在卡片右上，避开费用、卡名和攻击 / 血量。 */
+.stateGlyph{
+ --s:26px;display:inline-grid;place-items:center;width:var(--s);height:var(--s);flex:none;
+ position:relative;vertical-align:middle;box-sizing:border-box;isolation:isolate;line-height:1;
+ background:linear-gradient(140deg,#292a2b,#14171c 72%);border-radius:18% 7% 18% 7%;
+ box-shadow:0 0 0 1px #0c0f14,0 1px 3px #020309ac,inset 0 1px #fff6c426;
+ color:#fff6db;font-style:normal;user-select:none
+}
+.stateGlyph>svg,.inBattle .unit .stateGlyph>svg{
+ display:block;box-sizing:border-box;position:static;width:84%;height:84%;overflow:visible;fill:none;
+ stroke:none;pointer-events:none;filter:drop-shadow(0 1px 0 #0306088a)
+}
+.stateGlyph[data-status=coop][data-active="0"] .coopMate{color:#737983;opacity:.58}
+.stateGlyph[data-status=coop][data-active="1"] .coopMate{color:#ffdf89;opacity:1}
+.stateGlyph[data-count]>svg,.inBattle .unit .stateGlyph[data-count]>svg{width:78%;height:78%;transform:translate(-7%,-6%)}
+.stateGlyph>sup{
+ position:absolute;right:1%;bottom:-1%;color:#fff8dd;background:transparent;
+ font:900 clamp(9px,calc(var(--s)*.53),17px)/1 var(--digits),monospace;
+ letter-spacing:0;text-indent:0;pointer-events:none;z-index:2;
+ text-shadow:1px 0 #080b11,-1px 0 #080b11,0 -1px #080b11,0 1px #080b11,-1px -1px #080b11,1px 1px #080b11
+}
+.inBattle .unit>.markers{
+ --size:min(30px,max(16px,calc(var(--space) - 7px)),calc((136cqw - 3px) / var(--nmarks) - 2px));
+ --w:max(12px,var(--size));display:flex;flex-flow:column nowrap;align-items:center;
+ width:var(--w);position:absolute;top:0;left:calc(100% + min(2px,var(--space) - var(--w) - 3px));
+ z-index:5;pointer-events:none;gap:2px;padding:0;margin:0
+}
+.inBattle .unit>.markers .stateGlyph{--s:var(--w)}
+.inBattle .unit>.markers[data-act] .stateGlyph{pointer-events:auto;cursor:help;touch-action:manipulation}
+.inBattle .unit>.markers[data-act] .stateGlyph:hover{box-shadow:0 0 0 1px var(--gold),0 2px 4px #000b;background:#3d3222}
+.inBattle .withGap .unit>.markers{
+ left:auto;right:0;top:19%;--w:clamp(9px,17cqw,20px);gap:1px;display:grid;
+ grid-template-rows:repeat(3,var(--w));grid-auto-flow:column;direction:rtl;width:auto
+}
+.inBattle .withGap .unit.hq>.markers{top:0}
+.stateList{display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px;margin:12px 0}
+.stateLine{display:flex;gap:8px;align-items:center;line-height:1.35}
+.stateLine strong{color:var(--cream);font:600 14px/1.35 var(--font)}
+.stateList.stateFull{flex-direction:column;align-items:stretch;gap:0;margin:0}
+.stateFull .stateLine{align-items:start;gap:14px;padding:14px 0}
+.stateFull .stateLine+.stateLine{border-top:1px solid #b99d6242}
+.stateFull .stateLine .stateGlyph{--s:34px;margin-top:2px}
+.stateFull .stateLine strong{color:var(--gold);font-size:17px}
+#dialog .stateFull .stateLine p{margin:4px 0 0;line-height:1.65;font-size:14px;color:var(--cream)}
+#dialog.statusDetails .dbody{padding-top:6px;padding-bottom:10px}
+#dialog .rulepage .rdef .stateGlyph{margin-right:9px}
+#dialog .rulepage .stateList{margin-bottom:20px}
+@media(max-width:740px),(max-height:520px){
+ .inBattle .unit>.markers{gap:1px;--size:min(21px,max(16px,calc(var(--space) - 4px)),calc(134cqw / var(--nmarks) - 1px))}
+ .inBattle .unit>.markers .stateGlyph>svg{filter:none}
+ .inBattle .unit>.markers .stateGlyph>sup{font-size:clamp(8px,calc(var(--s)*.58),11px)}
+}
+@media(max-width:740px) and (max-aspect-ratio:1/1){
+ #arena.inBattle{--space:3.45vw}
+ .inBattle .formation{padding-right:1vw}
+ .inBattle .unit>.markers{--w:clamp(10px,min(4.1vw,calc(113cqw / var(--nmarks) - 1px)),20px)}
+ .inBattle .unit:has(>.markers) .nodeTitle{padding-right:6px}
+ .inBattle .unit>.markers .stateGlyph>sup{right:0;bottom:0}
+}

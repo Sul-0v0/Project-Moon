@@ -1,0 +1,115 @@
+K1|b|The Tearful Thing
+K2|b|N Corp. Inquisition
+K3|b|K Corp. Security
+K4|b|Branch K-02
+K5|b|K Corp. Class 3 Excision Staff Hong Lu
+T1|b|T Corp. Collectors
+T2|b|The Time Ripper
+T3|b|T Corp. Class 3 VDCU Staff Outis
+T4|b|T Corp. Class 3 Collection Staff Don Quixote
+T5|b|T Corp. Class 2 Collection Staff Rodion
+H1|b|Heishou Pack
+H2|b|Heishou Pack - Mao Branch Adept Faust
+H3|b|Heishou Pack - Mao Branch Ryōshū
+H4|b|Heishou Pack - Mao Branch Outis
+H5|b|Heishou Pack - Si Branch Adept Meursault
+H6|b|Heishou Pack - Si Branch Gregor
+H7|b|Heishou Pack - Si Branch Rodion
+H8|b|Heishou Pack - Wu Branch Adept Yi Sang
+H9|b|Heishou Pack - You Branch Adept Heathcliff
+H10|b|Heishou Pack - You Branch Sinclair
+H11|b|Heishou Pack - Wei Branch Don Quixote
+R1|b|R Corp. 4th Pack Rabbit Heathcliff
+R2|b|R Corp. 4th Pack Reindeer Ishmael
+R3|b|R Corp. 4th Pack Reindeer Hong Lu
+R4|b|R Corp. 4th Pack Reindeer Rodion
+R5|b|R Corp. 4th Pack Rhino Meursault
+R6|b|The Thumb
+R7|b|The Index
+R8|b|The Middle
+R9|b|The Ring
+R10|b|The Pinky
+W1|b|W Corp. L4 Cleanup Agent - CCA Heathcliff
+W2|b|W Corp. L3 Cleanup Captain Outis
+W3|b|W Corp. L3 Cleanup Agent Yi Sang
+W4|b|W Corp. L3 Cleanup Agent Don Quixote
+W5|b|W Corp. L3 Cleanup Agent Ryōshū
+W6|b|W Corp. L2 Cleanup Agent Faust
+W7|b|W Corp. L2 Cleanup Agent Meursault
+W8|b|W Corp. L2 Cleanup Agent Hong Lu
+N1|b|Grand Magasin Sisyphe
+N2|b|N Corp. Service des Clous
+N3|b|N Corp. Großhammer Meursault
+N4|b|N Corp. Mittelhammer Don Quixote
+N5|b|N Corp. Mittelhammer Rodion
+N6|b|N Corp. Kleinhammer Heathcliff
+N7|b|N Corp. E.G.O::Fell Bullet Yi Sang
+N8|b|N Corp. E.G.O::Contempt, Awe Ryōshū
+F1|b|The House of Spiders: The Pinky Apprentice Sinclair
+LM1|b|The Barber of La Manchaland Outis
+LM2|b|The Priest of La Manchaland Gregor
+LM3|b|The Princess of La Manchaland Rodion
+LM4|b|The Manager of La Manchaland Don Quixote
+LM5|b|The Prince of La Manchaland Meursault
+WH1|b|Hostile Wuthering Heights Butler
+WH2|b|Trained Wuthering Heights Butler
+WH3|b|Wild Hunt Heathcliff
+WH4|b|Wuthering Heights Chief Butler Outis
+WH5|b|Wuthering Heights Butler Faust
+e58|b|K Corp. Checkpoint Security
+e59|b|K Corp. Excision Staff
+e60|b|Technology Liberation Alliance
+e61|b|Helapoiesis
+e62|b|T Corp. Time Collections Agency
+e63|b|T Corp. Class 3 Collection Staff
+e64|b|T Corp. Class 2 Collection Staff
+e65|b|T Corp. Class 3 VDCU Staff
+e66|b|The Wild Hunt
+e67|b|Edgar Family
+e68|b|Edgar Family Butler Ishmael
+e69|b|Edgar Family Chief Butler Ryōshū
+e70|b|The One Who Grips Faust
+e71|b|LCB
+e72|b|LCCB
+e73|b|LCCA
+e74|b|LCE
+e75|b|LCD
+e76|b|LCA
+e77|b|Mephistopheles
+e78|b|Dante's Notes
+e79|b|WARP Train
+e80|b|Wayfarer Company
+e81|b|P Corp.
+e82|b|J Corp.
+e83|b|U Corp.
+e84|b|D Corp.
+e85|b|S Corp.
+e86|b|The Head
+e87|b|Wings
+e88|b|The Middle Little Brother Sinclair
+e89|b|LCB Sinner Yi Sang
+e90|b|LCB Sinner Ishmael
+e91|b|Rosespanner Workshop
+e92|b|Yurodiviye
+e93|b|League of Nine Littérateurs
+e94|b|District 20 Yurodiviye Hong Lu
+e95|b|Time Moratorium
+e96|b|Time Ripper
+e97|b|List of Enemies
+e98|b|List of Identities
+e99|b|List of Abnormalities
+e100|b|Canto IV: The Unchanging
+r101|r|R Corp. Ⅱ
+r102|r|R Corp./Reception 2
+r103|r|WARP Cleanup Crew
+r104|r|The Library
+r105|r|Floors
+r106|r|Floor of History
+r107|r|Floor of Natural Sciences
+r108|r|Floor of General Works
+r109|r|The Thumb
+r110|r|The Index
+r111|r|Urban Nightmare
+r112|r|Smoke War
+r113|r|The City
+r114|r|Workshops

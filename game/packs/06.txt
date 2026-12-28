@@ -1,0 +1,112 @@
+#大观园 e9a8b6 0 hs
+忙碌的侍从 m1_121.KUnH1 人 Busy-looking Servant
+沉默的侍从 r2_221.KBrS1 眼 Reticent Servant
+大观园宴厅 o2.dD1.cH1 碗 Daguanyuan Banquet Hall
+怡红院 o2.iW,H2.dDc 楼 Yihongyuan (Day)
+#史家 c48362 0 e97
+史家疾行佣兵 v2_221.KQ 队 Swift Shi Family Mercenary
+史家老练佣兵 r3_231.KV.EnK1 人 Veteran Shi Family Mercenary
+史家重装佣兵 m4_261.G.KA1.MnP1 甲 Heavy Shi Family Mercenary
+#薛家 7184a2 2 e97
+隐匿的朴刀客 m2_221.V 刀 Furtive Podao Assailant
+迅疾的朴刀客 v3_321.Q.KMnP1 刃 Swift Podao Assailant
+魁梧的朴刀客 m4!_341.V.AxT3,X1 刀 Large Podao Assailant
+#王家 95907d 2 e97
+邪恶的丧仪僧 r3.G.AxS2 烛 Wicked Deathrite Monk
+恶灵附身的丧仪僧 b4!_432.DrD2,S2 面 Evil-possessed Deathrite Monk
+#大观园 e9a8b6 0 hs
+铁槛寺山门 x2.TcP1.TxB 门 Gate of Tiekan Temple
+缸中长老 m2_131.DdD1.DqH1c 瓶 Elder in a Jar
+机中长老 r4!.KBrD1.EdT 机 Elder in a Machine >龙纹牌
+龙纹牌 o0~.iK1 卡 H1:Dragon-Motif Playing Tiles Gift
+#黑兽·卯支 e0b752 1 hn
+卯支·羽击手 v2_221.Q.MqH1 盔 Heishou Pack - Mao: Featherstriker
+惊袭 x1.PxX2 刀 Startling Strike
+制缚 o2.eB.rX1c 锁 Restraint
+羽击 v3!_341.Q.MrD1,S1 羽 Feather Strike
+卯支·影击手 v3_321.V.KQ 人 hm:Heishou Pack - Mao: Umbrastriker
+追击 o1.eX2c,D1 靶 hm:Pursuit
+压倒 m3_331.MsP1.V 刃 hm:Overwhelm
+影击 v4!.Q.J.WsL 刃 hm:Umbra Strike
+#黑兽·卯支 e0b752 1 H2
+瞬步 o1.iQ,J 翼 瞬步
+云解显现 r4!.Q.ErS2 刀 雲解顯現
+超速护卫 x2.YtH2,G.YdD1 盾 超速護衛
+天究星之刃 v6*_442.Q.KF 刃 Tianjiu Star's Blade
+快刀 v1_111.Q.KJ 刀 快刀
+刻咒杀剑 o3!.eD4.dDf 剑 H4:刻呪殺劍
+卯支黑兽丸 o1~.iN1,Q 药 H1:Heishou Bolus - Mao Gift
+黑兽化训练 o2.dT.dD1 卷 H3:Partial Heishou Mutation Training >卯支黑兽丸
+#黑兽·巳支 a488d4 2 hd
+巳支·潜击手 r3_231.V.AxD1s 矛 Heishou Pack - Si : Depthstriker
+异变伸长腕 m2_231.AxS1,X1c 手 Mutated Elongating Arm
+蛇之锐枪 o2.eX3,S1 矛 Serpent's Keenlance
+静待时机 x1.YtV,Y 眼 Wait for a Chance
+巳支·帷击手 r4_341.KV.HsP1 矛 hv:Heishou Pack - Si : Veilstriker
+暗藏蛇刺 x2.TxD2,S2 刺 hv:Serpent's Concealed Puncture
+巳支·阴击手 r2_121.KP1.AxS1 矛 hsd:Heishou Pack - Si : Shadestriker
+阴击贯蛇 b4_332.ErS2.KWxX1 刺 hsd:陰擊貫蛇
+#黑兽·巳支 a488d4 2 H5
+蛇臂 m1~_211.KV 手 Serpent Arm
+巳募 o2.dS.dD1 旗 巳募 >蛇臂
+绝巳绞杀 o4!.eS1,Zw,Zb 链 絶巳絞殺
+伯巳暗夜 r5*_351.V.KBrD1 月 伯巳暗夜
+伯巳绝命巳乱 b6!.EgD2 矛 伯巳絕命巳亂
+反蹴 x1.YxX2,X1c 拳 反蹴
+暗林出牙 m3.V.DdS 牙 暗林出牙 >蛇臂
+巳闪 v3.KV.ErB 矛 H7:巳閃
+#黑兽·午支 788796 1 H8
+午支先锋 v3_331.MrT2.KMsA1 甲 筆頭先鋒
+月刀击 o2.eT3,E,D1f 刀 月刀擊
+先锋走破 v4!_441.Q.MrB,U1c 旗 先鋒走破
+黑风马脚月斩 v6*_542.Q.MpX2 刃 黑風馬脚月斬
+犬马之心 m2_141.KG.KEhH2 盾 狗馬之心
+黑铁马铠 o2.iA1,G,Mf 甲 H1:Blackiron Barding Gift
+黑风马脚 v4_341.A1.MsM 甲 黑風馬脚
+冲锋准备 o2.mP1.dD1 旗 Preparation Afore the Charge.
+号令 o3!.fQ.cP1 旗 Commanding Cry
+破阵 v3.J.MsP1 刀 Linebreaker
+#黑兽·未支 b69165 0 H11
+未支黑兽 m4_451.KG.MrS2 角 Heishou Pack - Wei Branch
+破竹之势 o2.iJ,P2 角 破竹之勢
+发角 m2.HsP1.KA1 角 發角
+破碎角 x2.XxD2,S2 晶 破碎角
+亡羊之叹 r3!.DrS3.KG 角 亡羊之嘆
+发破角碎 b5!_542.ErX2,T3 爆 發破角碎
+#黑兽·酉支 c24c45 1 H9
+酉支黑兽 v3_331.MsP1.WsD1 羽 Heishou Pack - You Branch
+血炎刀 m3_321.F.WsD1.WxX1 刃 hs2:血炎刀
+血炎乱舞 o3!.eD3.eX2 火 血炎亂舞
+血天下鸡舞乱刀 b7*_542.EgD1.WrD2 焰 血天下雞舞亂刀
+斗鸡 v2_221.HsP1.MsP1w 爪 鬪鷄
+炎鸟不死战 x2!.YtO,P2 焰 炎鳥不死戦
+背水一战 o2.iF,P2w 旗 Backed Against a River
+鸡穷则杀 v4!.Q.HsF 刀 hs2:鷄窮則殺
+战血本能 o1.iD1,P1,P1c 滴 Battleblood Instinct
+刃之血雨 r4.Q.DrX2 刃 Bloody Storm of Blades
+#鸿园生物工程 d291bf 0 H
+人寿保险 x1.YdD1.YhH2 纸 Life Insurance
+忆虫 o1~.dD1,D1c.rS1 环 Anamnaworm
+仙皇虫 o4*.dT.cN1 星 hs:Xianhuang Worm >忆虫
+黑兽丸染 o2.iK1,Q.dD1 药 H8:黑獸丸染
+黑兽仙人 m6*_362.Y1.KV 面 H1:Heishou-Xianren
+药丸 o2.dT.dP1 药 Bolus >卯支黑兽丸
+#大观园 e9a8b6 0 hs
+大观园正门 m2_131.KG.EdT 门 Daguanyuan Entrance >龙纹牌
+凸碧堂 r4!_241.KBrD1.EnW 楼 Tubitang
+僧袍长老 m3_231.KV.DdT 烛 Elder in Monk Robes >忆虫
+冷静的族人 r2_121.KP1.EoW 人 Cool-headed Clan Member
+家主选拔·二轮评议 o3!.cN1.dT 秤 Round 2 Evaluations Assembly >龙纹牌
+#黑兽·卯支 e0b752 1 H1
+影笠 v3_221.KQ.MrS2 盔 Shadow Bamboo Hat Gift
+兔跃 o2.iQ,J.dT 羽 Harestride event >龙纹牌
+卯支·蓄势 m2_221.MsP1.DdT 剑 hn:The Windup >卯支黑兽丸
+奉命出击 x2.TdT.TxS2 旗 hn:Received Mission >卯支黑兽丸
+#黑兽·午支 788796 1 H1
+黑面甲 v4!_341.Q.KA1.MnP1 面 Black Faceguard Gift
+#黑兽·巳支 a488d4 2 H1
+蛇皮围巾 o2.iV,K1.dT 链 Snakeskin Scarf Gift >龙纹牌
+噬咬蛇臂 m3_221.V.AsH1.AdS 牙 hsd:Gnawing Serpent Arm >蛇臂
+蛇尾横扫 x3!.TwS2.TxX3 矛 hsd:Serpentine Sweep
+绝巳捥彻 r4!_331.V.WxD2s.AxS1 刺 H6:絶巳捥徹
+擒贼擒王 o4*.eZs,B.dS 旗 H5:擒賊擒王 >蛇臂

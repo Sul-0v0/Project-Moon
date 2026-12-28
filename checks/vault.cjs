@@ -1,0 +1,168 @@
+'use strict'
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url')
+const {chromium}=require(path.resolve(path.dirname(process.execPath),'../node_modules/playwright'))
+const {pm}=require('../build.cjs')
+const key='ProjectMoon.cards.v11'
+const built=process.argv.includes('--release')
+const pageURL=pathToFileURL(path.resolve(__dirname,built?'../月亮计划卡牌对战.html':'preview.html')).href
+const deck={...pm.build([0,1,7],0,[],pm.rng(731)),uid:'one',name:'夜读 · 能源提取'}
+const shots=process.argv.includes('--shots'),failures=[],net=[]
+const first=(p,act,val)=>p.locator('[data-act="'+act+'"]'+(val===undefined?'':'[data-val="'+val+'"]')+':visible').first()
+const click=(p,a,v)=>first(p,a,v).click()
+const store=p=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)
+const close=p=>p.locator('#dialog .dhead [data-act=dismiss]').click()
+async function snap(p,file){
+ await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(x=>x.loading!=='lazy').map(x=>x.decode()))})
+ await p.waitForTimeout(130)
+ const errors=await p.evaluate(()=>{
+  const problems=[],bw=document.documentElement.clientWidth
+  for(const el of document.querySelectorAll('.vItem,.vPrize,.vCaption,.vRoll,.vFilter,.vTabs,.vDoor,.foot,.skinChooser,.lanColumns,.peerFill,.netModes,.vThumbs,.vDetailActions,.cpBanner,.tools,.vCtas,.vDetail,.vResults,.vGrid,.vDoor button')){
+   if(!el.offsetWidth||el.closest('dialog:not([open])'))continue
+   const rect=el.getBoundingClientRect()
+   if(rect.right>bw+1||rect.left< -1||el.scrollWidth>el.clientWidth+2)problems.push([el.className,rect.left,rect.right,el.scrollWidth,el.clientWidth])
+  }
+  return problems
+ })
+ if(errors.length)failures.push([file,errors.slice(0,4)])
+ if(shots)await p.screenshot({path:path.resolve(__dirname,'check-'+file+'.png'),animations:'disabled',fullPage:!await p.locator('#dialog[open]').count()})
+}
+;(async()=>{
+ const br=await chromium.launch({channel:'msedge',headless:true,args:['--disable-background-networking','--no-first-run']})
+ try{
+  async function client(width,height,coins=0){
+   const p=await br.newPage({viewport:{width,height},locale:'zh-CN'})
+   p.setDefaultTimeout(6000)
+   p.on('pageerror',e=>{console.log(e.message.slice(0,160));failures.push(e.message.slice(0,200))})
+   p.on('request',r=>{if(/^https?:/.test(r.url()))net.push(r.url().slice(0,45))})
+   await p.addInitScript(({key,deck,coins})=>{
+    if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({decks:[deck],current:deck.uid,volume:20,nick:'旧账户',speed:2.5,...(coins?{coins}:{})}))
+   },{key,deck,coins})
+   await p.goto(pageURL,{timeout:30000})
+   await p.waitForSelector('.tile-online')
+   return p
+  }
+  const p=await client(1459,949)
+  await snap(p,'home')
+  await click(p,'vault','shop');await snap(p,'shop')
+  assert.equal(await p.locator('.vItem').count(),9)
+  assert(await first(p,'vEarn').isVisible())
+  await click(p,'vMore','night');await snap(p,'atlas')
+  assert.equal(await p.locator('.vThumbs button').count(),14)
+  await click(p,'vArtNext')
+  assert.match(await p.locator('.vLargeArt span').innerText(),/2 \/ 14/)
+  await p.keyboard.press('ArrowLeft')
+  assert.match(await p.locator('.vLargeArt span').innerText(),/1 \/ 14/)
+  await close(p)
+  await click(p,'vault','draw');await snap(p,'draw')
+  assert(await first(p,'vDraw','1').isDisabled())
+  await click(p,'vEarn');await snap(p,'campaign')
+  await click(p,'duel');await snap(p,'solo');await click(p,'home')
+  await click(p,'settings');await snap(p,'options')
+  const step=p.locator('[data-theme-step="1"]')
+  await step.click()
+  assert.equal((await store(p)).vault.worn.ui,'jade');await close(p)
+  await snap(p,'jade');await p.reload({timeout:30000})
+  assert.equal(await p.locator('body').getAttribute('data-skin-ui'),'jade')
+  const saved=await store(p)
+  assert.deepEqual(saved.decks[0].ids,deck.ids)
+  assert.equal(saved.coins,0);assert.equal(saved.speed,2.5)
+  await click(p,'online');await snap(p,'direct')
+  await click(p,'netMode','server');await snap(p,'server')
+  await click(p,'netHome')
+  console.log('OK migration, zero balance, 14 illustrations, settings and theme save')
+  await p.close()
+  const rich=await client(1366,768,4000)
+  await click(rich,'vault','shop')
+  const ids=await rich.locator('.vItem').evaluateAll(els=>els.map(e=>e.dataset.val))
+  const price={night:220,glass:240,rail:140,gala:160,press:160,storm:160,velvet:180,petal:180,chimes:120}
+  let coins=4000
+  for(const id of ids){
+   await click(rich,'vPick',id)
+   if(!await rich.locator('dialog[open]').count())await click(rich,'vBuy',id)
+   await rich.locator('#dialog [data-act=vBuy]').evaluate(b=>{b.click();b.click()})
+   const db=await store(rich)
+   coins-=price[id];assert.equal(db.coins,coins)
+   assert.equal(db.vault.owned.filter(key=>key===id).length,1)
+  }
+  assert.deepEqual((await store(rich)).vault.sets,['night','glass'])
+  await click(rich,'vault','owned')
+  await click(rich,'vFilter','card')
+  await click(rich,'vPick','night')
+  await click(rich,'vOff','night')
+  assert.deepEqual((await store(rich)).vault.sets,['glass'])
+  await click(rich,'vWear','night')
+  assert.deepEqual((await store(rich)).vault.sets,['glass','night'])
+  await click(rich,'vFilter','all')
+  await snap(rich,'private')
+  await click(rich,'vault','draw')
+  const pool=await rich.locator('.vPrize').evaluateAll(els=>els.map(e=>e.dataset.val))
+  assert.equal(pool.length,9);assert(!pool.some(id=>ids.includes(id)))
+  await snap(rich,'pool-rich')
+  for(const n of [1,3,3,1,1]){
+   await first(rich,'vDraw',n).evaluate(b=>{b.click();b.click()})
+   await rich.locator('.vResults').waitFor()
+   coins-=80*n;const db=await store(rich)
+   assert.equal(db.coins,coins)
+   assert.equal(new Set(db.vault.owned).size,db.vault.owned.length)
+   assert.equal(await rich.locator('.vReveal').count(),n)
+   if(n===3)await snap(rich,'opened')
+   if(n===1)await click(rich,'vWear')
+   else await close(rich)
+  }
+  assert.equal(await rich.locator('.vAcquired').count(),9)
+  assert.equal(await rich.locator('[data-act=vDraw]').count(),0)
+  await rich.reload({timeout:30000});await click(rich,'vault','owned')
+  assert.equal(await rich.locator('.vItem').count(),28)
+  await click(rich,'vFilter','ui');assert.equal(await rich.locator('.vItem').count(),7)
+  await click(rich,'settings')
+  const themes=new Set()
+  for(let i=0;i<7;i++){await rich.locator('[data-theme-step="1"]').click();themes.add((await store(rich)).vault.worn.ui)}
+  assert.equal(themes.size,7)
+  await rich.locator('[data-theme-step="-1"]').click()
+  await close(rich)
+  const activeUI=(await store(rich)).vault.worn.ui
+  assert.equal(await rich.locator('.vItem:has(.vStrip em)').count(),1)
+  assert.equal(await rich.locator('.vItem:has(.vStrip em)').getAttribute('data-val'),activeUI)
+  assert.equal((await store(rich)).coins,coins)
+  console.log('OK nine purchases, nine non-repeating draws, no double charge, 28 collectibles, 7 themes')
+  await rich.close()
+  const fresh=await br.newPage({viewport:{width:1280,height:720}})
+  fresh.setDefaultTimeout(7000)
+  await fresh.goto(pageURL,{timeout:30000})
+  await click(fresh,'duel');await snap(fresh,'first')
+  for(const width of [390,320]){
+   await fresh.setViewportSize({width,height:width===320?680:844})
+   await snap(fresh,'first-'+width)
+  }
+  await fresh.setViewportSize({width:1280,height:720})
+  await click(fresh,'campaign');await click(fresh,'cpPlay')
+  await first(fresh,'redraw').waitFor()
+  const minted=await store(fresh)
+  assert.equal(minted.decks.length,1)
+  assert.equal(minted.decks[0].ids.length,50)
+  assert(!pm.validate(minted.decks[0]))
+  assert(minted.campaign.active)
+  await click(fresh,'quitBattle');await click(fresh,'cpPark')
+  await click(fresh,'vault','shop');await click(fresh,'campaign')
+  assert.equal(await first(fresh,'cpPlay').innerText(),'继续战斗')
+  assert.equal((await store(fresh)).coins,0)
+  await fresh.close()
+  const small=await client(390,844,200)
+  for(const [w,h] of [[390,844],[320,680],[768,1024],[1024,650],[1280,720]]){
+   await small.setViewportSize({width:w,height:h});await snap(small,w+'-home')
+   await click(small,'duel');await snap(small,w+'-solo');await click(small,'home')
+   await click(small,'vault','shop');await snap(small,w+'-shop')
+   await click(small,'vPick','night')
+   if(!await small.locator('dialog[open]').count())await click(small,'vMore','night')
+   await snap(small,w+'-atlas');await close(small)
+   await click(small,'vault','draw');await snap(small,w+'-draw')
+   await click(small,'vault','owned');await snap(small,w+'-owned')
+   await click(small,'home');await click(small,'online');await snap(small,w+'-direct')
+   await click(small,'netMode','server');await snap(small,w+'-server')
+   await click(small,'netHome')
+  }
+  assert.deepEqual(net,[])
+  assert.deepEqual(failures,[])
+  console.log('OK responsive layouts, no external requests')
+ }finally{await br.close()}
+})().catch(e=>{console.error(e.stack?.slice(-1400));process.exitCode=1})

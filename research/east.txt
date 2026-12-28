@@ -1,0 +1,31 @@
+eastnk|b|The One Who Shall Grip Sinclair
+eastno|b|Obsessive N Corp. Inquisitor
+eastni|b|Interrogative N Corp. Inquisitor
+eastnv|b|Servile N Corp. Inquisitor
+eastnf|b|Fearless N Corp. Inquisitor
+eastnj|b|Joyous N Corp. Inquisitor
+eastnq|b|Corroded Inquisitors
+eastne|b|Everything There of an Inquisitor
+eastnl|b|Crawling Inquisitor
+eastns|b|Slithering Inquisitor
+eastnp|b|Proceeding Inquisitor
+eastna|b|Icy N Corp. Class 2 Staff
+eastnb|b|Reticent N Corp. Class 2 Staff
+eastnc|b|Swift N Corp. E.G.O::Sticking
+eastnd|b|Nimble N Corp. E.G.O::Sticking
+eastnh|b|N Corp. Inquisition
+eastvm|b|The Middle Little Sister Don Quixote
+eastvn|b|The Middle Little Brother Meursault
+eastvr|b|The Ring Pointillist Student Yi Sang
+eastvs|b|The Ring Pointillist Student Outis
+eastvf|b|The Ring Fauvist Student Meursault
+eastvg|b|The Ring Fauvist Docent Rodion
+eastvw|b|The Index Proselyte:【Paper Slip】Faust
+eastvt|b|The Thumb East Capo IIII Meursault
+eastvi|b|The House of Spiders: The Index Nursefather Yi Sang
+eastvx|b|The House of Spiders: The Ring Apprentice Faust
+eastvo|b|The House of Spiders: The Thumb Apprentice Heathcliff
+eastvy|b|The House of Spiders: The Middle Apprentice Ishmael
+eastvc|b|The House of Spiders: The Thumb Nursefather Rodion
+eastvmf|b|The House of Spiders: The Middle Nursefather Outis
+eastvrf|b|The House of Spiders: The Ring Nursefather Hong Lu

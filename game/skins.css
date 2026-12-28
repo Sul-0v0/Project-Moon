@@ -1,0 +1,233 @@
+/* 主题切换只映射外壳和图案，卡面字色、阵营、费用与伤害提示独立保留。 */
+.skinPreview{
+ display:block;position:relative;isolation:isolate;overflow:hidden;width:100%;height:auto;aspect-ratio:1.6;
+ background:#181716 center/cover no-repeat;image-rendering:pixelated;pointer-events:none;flex-shrink:0}
+.skinPreview>img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;image-rendering:pixelated}
+.skinPreview-ui i{position:absolute;bottom:0;left:0;right:0;display:flex;gap:4%;align-items:center;height:21%;padding:4% 7%;
+ background:linear-gradient(0deg,var(--sample-ink) 15%,color-mix(in srgb,var(--sample-ink) 78%,transparent) 64%,transparent)}
+.skinPreview-ui i:before,.skinPreview-ui i:after{content:"";height:1px;flex:1;background:var(--sample-accent)}
+.skinPreview-ui i b{width:5%;aspect-ratio:1;transform:rotate(45deg);background:var(--sample-rim);border:1px solid var(--sample-ink)}
+.skinPreview-ui i b:nth-child(2){background:var(--sample-accent)}
+.skinPreview-ui i b:nth-child(3){background:var(--sample-bright)}
+.skinPreview-ui i b:nth-child(4){background:var(--sample-ink);border-color:var(--sample-rim)}
+.skinPreview-card>img,.skinPreview-hq>img{width:36%;height:100%;inset:0 auto 0 -3%;object-position:50% 44%;transform:skew(-6deg);image-rendering:auto}
+.skinPreview-card>img{width:27%;border-left:2px solid #191513}
+.skinPreview-card>img:nth-child(2){left:23.5%}
+.skinPreview-card>img:nth-child(3){left:49%}
+.skinPreview-card>img:nth-child(4){left:74%}
+.skinPreview-hq>img{width:57%;height:auto;top:16%;left:-19%;box-shadow:0 0 0 2px #e4c793,0 0 16px #040407d9;transform:rotate(-10deg);image-rendering:pixelated}
+.skinPreview-hq>img:nth-child(2){width:62%;top:6%;left:19%;z-index:1;transform:none}
+.skinPreview-hq>img:nth-child(3){left:62%;transform:rotate(10deg)}
+.skinPreview-hq{background:radial-gradient(ellipse at 50% 15%,#69533a,#2d261c,#0c0f12)}
+.skinChooser{
+ display:grid;grid-template-columns:36px minmax(64px,117px) minmax(98px,1fr) 36px;gap:clamp(7px,1.7vw,15px);
+ align-items:center;padding:7px 0 13px;border-bottom:1px solid color-mix(in srgb,var(--skin-accent) 29%,transparent)}
+.skinChooser .skinPreview{border:1px solid var(--skin-mid);border-radius:6px;box-shadow:0 2px 8px #0006}
+.skinChooser button{
+ display:grid;place-items:center;border:1px solid var(--skin-mid);width:36px;height:36px;border-radius:50%;
+ background:var(--dial-face,#221f19);box-shadow:var(--dial-ring);color:var(--skin-accent)}
+.skinChooser button:hover{color:#fff6d9;border-color:var(--skin-accent);background:var(--skin-base)}
+.skinChoiceText{display:grid;gap:4px;color:var(--skin-accent);white-space:nowrap;line-height:1.4}
+.skinChoiceText small{font:13px var(--font);display:flex;align-items:baseline;gap:8px;color:var(--cream)}
+.skinChoiceText em{font:12px var(--digits);color:var(--skin-accent)}
+.skinChoiceText strong{font:700 19px var(--title);letter-spacing:.075em}
+@media(max-width:415px){
+ .skinChooser{grid-template-columns:33px minmax(48px,1fr) 100px 33px;gap:8px}
+ .skinChooser button{width:33px;height:33px}
+ .skinChoiceText strong{font-size:17px}
+ .skinChoiceText small{font-size:12px}
+}
+@media(max-width:339px){
+ .skinChooser{grid-template-columns:33px minmax(37px,1fr) 87px 33px;gap:5px}
+ .skinChoiceText small{gap:4px}
+ .skinChoiceText strong{font-size:16px}
+}
+body[data-skin-field] #arena.inBattle{
+ background:radial-gradient(ellipse at 50% 44%,#05070cc9 0%,#08090eba 38%,#08080c5a 78%,#05080da1),
+ linear-gradient(to bottom,#060810a1,transparent 13% 67%,#05060978),var(--skin-field) center/100% 100% no-repeat,#0a121b}
+body[data-skin-field] .inBattle :is(.laneName,.noFront,.deskTitle){text-shadow:0 1px 3px #020202,0 1px 7px #020202}
+body[data-skin-field] .inBattle .noFront{opacity:1;color:#fae4ad}
+body[data-skin-field] .inBattle .laneName{color:#edd499}
+@media(max-aspect-ratio:4/5){
+ body[data-skin-field] #arena.inBattle{background-size:100% 100%,100% 100%,auto 100%;background-position:50%,50%,32% center}
+}
+body[data-skin-hq] .mapBlock{background:linear-gradient(#050914df,transparent 32%,transparent 66%,#040813a6),var(--carto) center/cover,#141c24;image-rendering:pixelated}
+body[data-skin-hq] .mapBlock:before{display:none}
+body[data-skin-hq] .mapBlock:after{opacity:.18}
+body[data-skin-hq] .mapBlock .englishHQ{margin:4cqw auto 0;color:#fff5d1;text-shadow:0 1px 1px #111,0 0 4px #000}
+body[data-skin-hq] .fileHQ .mapBlock .sigil{position:absolute;left:4%;bottom:6%;margin:0;width:21cqw;height:21cqw;color:#fff4cd;filter:drop-shadow(1px 2px 3px #000)}
+body[data-skin-hq] .fileHQ .mapBlock .unitSeal{position:absolute;left:2%;bottom:4%;width:25cqw;height:25cqw;border-radius:50%;background:#121118be;border:1px solid #e4ce9f9c}
+body[data-skin-ui]{
+ --gold:var(--skin-accent);--pale:var(--skin-warm);--hair:var(--skin-mid);--line:var(--skin-mid);
+ --skin-rim:color-mix(in srgb,var(--skin-mid) 62%,var(--skin-accent));--skin-text:color-mix(in srgb,var(--skin-accent) 53%,white);
+ --edging:linear-gradient(90deg,var(--skin-mid),var(--skin-accent) 15%,var(--skin-mid) 47% 57%,var(--skin-accent) 87%,var(--skin-mid));
+ --vellum-dark:linear-gradient(140deg,var(--skin-base),var(--skin-ink));
+ --dial-face:radial-gradient(ellipse at 44% 15%,var(--skin-base),var(--skin-ink) 80%);
+ --dial-ring:inset 0 0 0 2px var(--skin-ink),inset 0 0 0 3px color-mix(in srgb,var(--skin-mid) 66%,transparent),0 2px 5px #0005}
+body[data-skin-ui]:not([data-screen=battle]) #scene{
+ background:var(--skin-ui) center/cover no-repeat,var(--skin-ink);image-rendering:pixelated}
+body[data-skin-ui] #scene #hall{display:none}
+body[data-skin-ui]:not([data-screen=battle]) #scene:after{background:color-mix(in srgb,var(--skin-ink) 85%,transparent)}
+body[data-skin-ui][data-screen=home] #scene:after{
+ background:linear-gradient(to bottom,#05060abc,transparent 23%,transparent 78%,#05060abe),
+ radial-gradient(ellipse at center,#06060b2b,transparent 60%,#06060935)}
+body[data-skin-ui] #app .mast :is(h1,.chosen-deck b),body[data-skin-ui] #app .head h2,body[data-skin-ui] #dialog .dhead h2{
+ color:var(--skin-text);text-shadow:0 2px 3px #060507,0 0 12px #0303049c}
+body[data-skin-ui] #app .home .tile{
+ --edge:var(--skin-rim);box-shadow:0 0 0 1px var(--skin-ink),0 0 0 2px var(--skin-mid),0 10px 26px #000b}
+body[data-skin-ui] #app .home .tile-duel{--edge:var(--skin-accent)}
+body[data-skin-ui] #app .home .tile:hover{box-shadow:0 0 0 2px var(--skin-accent),0 13px 26px #000b,0 0 20px var(--skin-mid)}
+body[data-skin-ui] #app .tile .artbox:after{
+ background:linear-gradient(9deg,var(--skin-ink) 2%,color-mix(in srgb,var(--skin-ink) 65%,transparent) 25%,transparent 55%),
+ linear-gradient(120deg,color-mix(in srgb,var(--skin-base) 50%,transparent),transparent 45%)}
+body[data-skin-ui] #app .tile .code{background:var(--skin-ink);color:var(--skin-accent);border-color:var(--skin-rim)}
+body[data-skin-ui] #app .tile .caption strong{color:var(--skin-text)}
+body[data-skin-ui] #app .tile .caption :is(small,svg),body[data-skin-ui] #app .foot button,
+body[data-skin-ui] #app .mast :is(.kicker,.chosen-deck,.chosen-deck small),
+body[data-skin-ui] #app .head .context,body[data-skin-ui] #dialog .dhead .mono{color:var(--skin-accent);text-shadow:0 1px 3px #040408}
+body[data-skin-ui] #app .mast .tools .glyph,body[data-skin-ui] #app .head .glyph,body[data-skin-ui] #dialog .dhead .glyph,
+body[data-skin-ui] #app .foot button .mono,body[data-skin-ui] #app .rackHead .glyph{
+ background:var(--dial-face);color:var(--skin-accent);border-color:var(--skin-rim)}
+body[data-skin-ui]:not([data-screen=lan]) #dialog{
+ background:var(--vellum-dark);border-color:var(--skin-rim);box-shadow:inset 0 0 0 4px var(--skin-ink),inset 0 0 0 5px var(--skin-mid),0 14px 64px #000b}
+body[data-skin-ui]:not([data-screen=lan]) #dialog .dhead{background:var(--vellum-dark);border-bottom-color:var(--skin-mid)}
+body[data-skin-ui]:not([data-screen=lan]) #dialog .switchline{border-color:var(--skin-mid)}
+body[data-skin-ui]:not([data-screen=lan]) :is(.library,.duelChoice,.choose,#dialog) .btn:not(.primary,.warn,.active,.inkBtn){
+ background:var(--vellum-dark);border-color:var(--skin-rim);color:var(--skin-text)}
+body[data-skin-ui]:not([data-screen=lan]) :is(.library,.duelChoice,.choose,#dialog) .btn.primary:enabled{
+ background:linear-gradient(var(--skin-text),var(--skin-accent));border-color:var(--skin-rim);color:var(--skin-ink)}
+body[data-skin-ui]:not([data-screen=lan]) :is(.library,.duelChoice,.choose,#dialog) .btn:enabled:not(.warn,.active,.inkBtn):hover{
+ background:var(--skin-mid);border-color:var(--skin-accent);color:white}
+body[data-skin-ui] #app:is(.library,.duelChoice,.choose) :is(h3,.curve span),
+body[data-skin-ui] #dialog :is(.rulepage h3,.rdef b,#vol){color:var(--skin-text)}
+body[data-skin-ui] #app:is(.library,.duelChoice) .deckList>.frame{border-color:var(--skin-mid)}
+body[data-skin-ui] #app:is(.library,.duelChoice) .deckList>.frame:is(.current,:hover){border-color:var(--skin-accent)}
+body[data-skin-ui] #app:is(.library,.duelChoice) .deckList>.addDeck{
+ color:var(--skin-accent);background:var(--vellum-dark)}
+body[data-skin-ui] #app:is(.library,.duelChoice) .deckList>.addDeck strong{color:var(--skin-text)}
+body[data-skin-ui] #app .gilt:before,body[data-skin-ui] #app .gilt:after,body[data-skin-ui] #app .head:after{background:var(--edging)}
+body[data-skin-ui] #app .crest>g>path[fill="#e5b965"]{fill:var(--skin-accent)}
+body[data-skin-ui] #app .crest>g>circle:first-of-type{fill:var(--skin-base)}
+body[data-skin-ui=signal] #app .home .tile,body[data-skin-ui=signal] #app .tile .artbox,body[data-skin-ui=signal] #app .tile:before{border-radius:4px}
+body[data-skin-ui=signal] #app .tile .code{border-radius:0;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+body[data-skin-ui=signal] #app .tile .code:before{border-radius:50%;box-shadow:0 0 6px var(--skin-accent)}
+body[data-skin-ui=jade] #app .tile .code{border-radius:2px 13px 2px 2px}
+body[data-skin-ui=velvet] #app .tile .code{border-radius:20px;border-left:1px solid var(--edge);left:13px}
+body[data-skin-ui=velvet] #app .tile .code:before,body[data-skin-ui=velvet] #app .tile:before{color:var(--skin-warm);border-color:currentColor}
+body[data-skin-ui=petal] #app .tile .code:before{border-radius:60% 5%}
+body[data-skin-ui=luna] #app .tile .code:before{border-radius:50%;box-shadow:-2px -1px 0 1px var(--skin-accent);background:transparent}
+body[data-skin-ui=sol] #app .tile .code:before{border-radius:50%;outline:1px solid currentColor;outline-offset:2px}
+/* 操作区随主题换色，兵种、卡牌费用、可出牌光晕和阵线标记沿用战场语义色。 */
+body[data-skin-ui]:not([data-screen=lan]) #dialog :is(.switchline,.asktext,.rulepage p,.rdef){color:var(--cream)}
+body[data-skin-ui]:not([data-screen=lan]) #dialog :is(select,input:not([type])):not(.cardf *){
+ background-color:var(--skin-ink);color:var(--skin-text);border-color:var(--skin-mid)}
+body[data-skin-ui] #dialog #reduce{border-color:var(--skin-rim);background:var(--skin-ink)}
+body[data-skin-ui] #dialog #reduce:before{background:var(--skin-rim)}
+body[data-skin-ui] #dialog #reduce:checked{background:var(--skin-mid);border-color:var(--skin-accent)}
+body[data-skin-ui] #dialog #reduce:checked:before{background:var(--skin-text)}
+body[data-skin-ui] #dialog .rulepage h3:before{
+ background:var(--skin-accent);border-color:var(--skin-ink);box-shadow:0 0 0 1px var(--skin-mid)}
+body[data-skin-ui] #dialog .rdef{background:var(--vellum-dark);border-color:var(--skin-mid);border-left-color:var(--skin-rim)}
+body[data-skin-ui] #dialog .rulepage a{color:var(--skin-text);text-decoration-color:var(--skin-rim)}
+body[data-skin-ui]:not([data-screen=lan]) #dialog .tabs .btn.active[data-act=rules],
+body[data-skin-ui] #app .rack #deckSave:enabled,
+body[data-skin-ui] #app .rack .costRail button:is(.picked,:hover){
+ background:linear-gradient(var(--skin-text),var(--skin-accent));color:var(--skin-ink);border-color:var(--skin-rim)}
+body[data-skin-ui]:not([data-screen=lan]) :is(.library,.duelChoice,.choose,#dialog) .btn.primary:enabled,
+body[data-skin-ui] #dialog .tabs .btn.active[data-act=rules],
+body[data-skin-ui] #app .rack #deckSave:enabled,body[data-skin-ui] #app .rack .costRail button:is(.picked,:hover){
+ box-shadow:inset 0 0 0 2px var(--skin-accent),inset 0 0 0 3px var(--skin-mid),0 2px 6px #06050660}
+body[data-skin-ui] #app.editor .rack{--mould:var(--grain),var(--vellum-dark)}
+body[data-skin-ui] #app .rack :is(.rackHead,.filters){
+ box-shadow:inset 0 1px #fff1, inset 0 -1px var(--skin-mid), 0 3px 10px #05040878}
+body[data-skin-ui] #app .rack :is(.searchbox input,.rackTools,.rackFoot,#filtersPanel),body[data-skin-ui] #app.album #filtersPanel{
+ background:var(--skin-ink);color:var(--skin-text);border-color:var(--skin-mid)}
+body[data-skin-ui] #app .rack .costRail button:not(.picked):not(:hover){
+ border-color:var(--skin-rim);background:var(--vellum-dark);color:var(--skin-text);
+ box-shadow:inset 0 0 0 2px var(--skin-ink),inset 0 0 0 3px var(--skin-mid)}
+body[data-skin-ui] #app .rack :is(#deckName,.refineToggle,#total,#sort,.filters .searchbox svg),
+body[data-skin-ui] #app.library .libTools :is(em,.searchbox svg),
+body[data-skin-ui] #app .inBattle .battlehead h2{color:var(--skin-text)}
+body[data-skin-ui] #app .rack .rackTools .rackCurve i{background:var(--skin-accent)}
+body[data-skin-ui] #app .inBattle .battlehead .glyph,body[data-skin-ui] #app.library .libTools em{
+ color:var(--skin-accent);border-color:var(--skin-rim);background:var(--dial-face);box-shadow:var(--dial-ring)}
+body[data-skin-ui] #app .mast :is(.kicker,.chosen-deck,.chosen-deck small),body[data-skin-ui] #app .foot,
+body[data-skin-ui] #app .foot button{text-shadow:0 1px 3px #020405,0 0 8px #020405}
+body[data-skin-ui] #app .home>.tile .caption :is(small,svg){text-shadow:0 1px 2px #000,0 0 5px #000}
+body[data-skin-ui=sol][data-screen=home] #scene:after,body[data-skin-ui=petal][data-screen=home] #scene:after{
+ background:linear-gradient(to bottom,#05060add,#05060a82 12%,#05060a32 26% 68%,#05060a89 88%,#05060abe)}
+@media(max-width:450px){
+ .skinChooser .skinPreview{max-width:122px;justify-self:center}
+}
+@media(max-height:740px){
+ .skinChooser{padding-block:1px 8px}
+ .skinChooser .skinPreview{max-width:94px;justify-self:center}
+}
+body[data-skin-ui] #app.library .libTools .searchbox input,
+body[data-skin-ui] #app.library .deckButtons .glyph,body[data-skin-ui] #app.choose .ally{
+ border-color:var(--skin-mid);color:var(--skin-text);background:var(--skin-ink)}
+body[data-skin-ui] #app.library .addDeck>svg,body[data-skin-ui] #app.library .hintline svg{
+ color:var(--skin-accent);border-color:var(--skin-rim)}
+body[data-skin-ui] #app.library:has(>.hintline) .addDeck:after{
+ background:radial-gradient(var(--skin-base),var(--skin-ink));border-color:var(--skin-accent);
+ box-shadow:inset 0 0 0 4px var(--skin-ink),inset 0 0 0 5px var(--skin-mid),
+ -15px 2px var(--skin-base),-15px 2px 0 1px var(--skin-rim),15px 2px var(--skin-base),15px 2px 0 1px var(--skin-rim),0 8px 20px #030406}
+body[data-skin-ui] #app:is(.library,.duelChoice) .deckList>.frame:before{
+ border-color:color-mix(in srgb,var(--skin-rim) 44%,transparent)}
+body[data-skin-ui] #app:is(.library,.duelChoice) .saved .curve b{background:linear-gradient(var(--skin-text),var(--skin-mid))}
+body[data-skin-ui] #app:is(.library,.duelChoice) .current .dtitle span{background:var(--skin-accent);color:var(--skin-ink)}
+body[data-skin-ui] #app.choose .ally:disabled:first-child,body[data-skin-ui] #app.choose .ally:enabled+.ally:disabled{
+ border-color:var(--skin-rim);box-shadow:inset 0 0 0 3px var(--skin-ink),inset 0 0 0 4px var(--skin-mid);background:var(--vellum-dark)}
+body[data-skin-ui] #app.choose .ally :is(small,b){color:var(--skin-text)}
+body[data-skin-ui] #app.choose .ally:disabled :is(small,b){color:color-mix(in srgb,var(--skin-text) 65%,var(--skin-ink))}
+body[data-skin-ui] #app.choose .ally:disabled:first-child :is(small,b),body[data-skin-ui] #app.choose .ally:enabled+.ally:disabled :is(small,b){
+ color:var(--skin-accent)}
+body[data-skin-ui] #app.choose .alliances{background-color:transparent}
+@media(max-width:740px){
+ body[data-skin-ui] #app.choose .alliances{background-color:var(--skin-ink)}
+}
+/* 设置页两条音量滑轨共用列宽。本地曲目名称可很长，选择框只占剩余空间。 */
+#dialog.pmSettings .skinChooser{padding-top:1px}
+body #dialog.pmSettings .dbody .switchline{padding:8px 0;min-height:48px}
+#dialog.pmSettings :is(#vol,#musicVol){width:4ch;font:700 16px/1 var(--digits);text-align:right;color:var(--skin-accent)}
+#dialog.pmSettings :is(#volume,#musicVolume){
+ width:53%;margin:0 0 0 auto;cursor:pointer;accent-color:var(--skin-accent);min-width:0}
+#dialog.pmSettings .trackLine{display:grid;grid-template-columns:minmax(5em,1fr) minmax(0,1.62fr) auto;gap:8px}
+#dialog.pmSettings .trackLine label{white-space:nowrap}
+#dialog.pmSettings #musicSelect{width:100%;min-width:0;max-width:100%;height:35px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:14px;cursor:pointer}
+#dialog.pmSettings .trackLine:has(+#musicTools){border-bottom:none;padding-bottom:4px}
+#dialog.pmSettings #musicTools{
+ display:flex;align-items:center;gap:7px;min-width:0;padding:3px 0 10px;
+ border-bottom:1px solid color-mix(in srgb,var(--skin-accent) 25%,transparent)}
+#dialog.pmSettings #musicTools>span{
+ flex:1 1 auto;min-width:0;color:color-mix(in srgb,var(--skin-accent) 61%,var(--cream));font-size:13px;font-variant-numeric:tabular-nums;line-height:1.45}
+#dialog.pmSettings :is(.trackLine,#musicTools) .btn{
+ flex:none;min-width:0;gap:5px;min-height:31px;padding:5px 10px;white-space:nowrap;font-size:13px;letter-spacing:.02em}
+#dialog.pmSettings :is(.trackLine,#musicTools) .btn svg{width:15px;height:15px}
+body #dialog.pmSettings #musicTools .btn[aria-pressed=true]{
+ background:var(--skin-accent);color:var(--skin-ink);border-color:var(--skin-accent)}
+body #dialog.pmSettings #musicTools .btn[data-act=removeTrack]{color:#ffb49c;border-color:#a96352}
+#dialog.pmSettings #musicWarn:empty,#dialog.pmSettings #musicWarn:not(:empty)+.musicMuteNote{display:none}
+#dialog.pmSettings #musicWarn:not(:empty),#dialog.pmSettings .musicMuteNote{
+ display:block;overflow-wrap:anywhere;margin:8px 0 0;padding:7px 10px;
+ color:var(--skin-warm);font:13px/1.6 var(--font);border-left:2px solid var(--skin-accent);
+ background:color-mix(in srgb,var(--skin-ink) 67%,transparent);border-radius:1px 5px 5px 1px}
+#dialog.pmSettings .musicMuteNote{color:var(--skin-text,var(--cream))}
+body #dialog.pmSettings .dbody .switchline+.asktext{
+ text-wrap:pretty;line-height:1.65;margin:12px 0;color:color-mix(in srgb,var(--cream) 75%,var(--skin-accent))}
+#dialog.pmSettings .dbody>.actionline{margin-top:15px}
+@media(max-width:365px){
+ #dialog.pmSettings :is(#vol,#musicVol){font-size:14px}
+ #dialog.pmSettings .trackLine{grid-template-columns:4.4em minmax(0,1fr) auto;gap:6px}
+ #dialog.pmSettings #musicTools{gap:5px}
+ #dialog.pmSettings #musicTools>span{font-size:12px}
+ #dialog.pmSettings #musicTools .btn{padding-inline:8px}
+ #dialog.pmSettings #musicTools .btn svg{display:none}
+}
+@media(max-height:740px){
+ body #dialog.pmSettings .dbody .switchline{min-height:42px;padding:5px 0}
+ body #dialog.pmSettings .dbody{padding-block:12px}
+ body #dialog.pmSettings .dbody .switchline+.asktext{margin:8px 0}
+ #dialog.pmSettings .dbody>.actionline{margin-top:8px}
+ #dialog.pmSettings #musicTools{padding-bottom:7px}
+}

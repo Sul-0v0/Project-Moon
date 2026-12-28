@@ -1,0 +1,108 @@
+#兔子队 ee7944 0 R1
+第四集团军·兔子 v2_221.Q.KP1 盔 R Corp. 4th Pack Rabbit
+放牧 v1_121.MdT 枪 Graze the Grass >兔子队弹药
+兔子队弹药 o0~.iP1 弹 Ammo
+集中射击 o2.eX3,X2f 枪 Concentrated Fire
+迅速压制 v4!.Q.ErB 机 Quick Suppression
+跃跃欲试 v2_121.Q.F 牙 Raring to Graze
+兔子队闪避 x1.YtO 翼 R Corp. 4th Pack Rabbit · Evade
+锲而不舍 m3.HsP1.KG 刀 Doggedness
+高速突袭 o2.iQ,P1,M 翼 Haste
+兔子充能 r2.EiK1 电 Charge
+#兔子队长 efbe67 1 RR
+针点射击 r3!.J.KBrD1 靶 Pinpoint Shot
+饥饿兔子 v2_321.MsD1 牙 Starved Rabbit
+灵巧野兔 v3!.Q.MsP1 盔 Nimble Hare
+野性模式 o4*.iF,Q,P2 刀 rr2:Savage Mode
+连绵斩击 m4!.F.WxD1 刃 Rapid Gashes
+兔子队长 v6*.Q.KP2.Y1 旗 rrabbit:Rabbit Team Captain
+兔子小队 r4.KBrD1.EdT 队 Rabbit ×3 >兔子队弹药
+兔子队之书 o2.dD2,P1f 书 rr2:Book of the Rabbit Team
+满腹而归 x2.YxX3 靶 Stuffed Bun
+队长的狩猎 o3!.eD3,D2f 角 rrabbit:Myo's Prowess
+#驯鹿队 73d3cc 1 R2
+第四集团军·驯鹿 r3.KBrS1.WxS1 角 R Corp. 4th Pack Reindeer
+精神冲击 o1.eS2,D1 波 Mind Strike
+剥离浪潮 r4_331.EgS1.WxD1s 电 Flaying Surge
+精神鞭笞 b5!.ErS2.WxD2s 波 Mind Whip
+脑波聚焦 o2.iP2,K1 角 Brainwave Focus
+韧性 m2_141.G.HsR1,H1f 盾 Tenacity
+驯鹿队规避 x1.PxS3 角 R Corp. 4th Pack Reindeer · Evade
+精神粉碎 o5*.gS2,D2 爆 rr2:Mind Crush
+神经紧绷的驯鹿 r2.V.AxS1 人 RR:Nervous Caribou
+疲惫驯鹿 m2_231.DrX1s,S2 角 RR:Tired Reindeer
+#驯鹿队·蓄能 86afed 1 R3
+能量打击 r3.ErD1.KP1 电 Energy Strike
+散乱齐射 o2.rD2.rD1 弹 Unfocused Volley
+专注 m2_131.G.KBrD1 眼 Concentration
+能量凝聚 o2.iA.dT 球 Energy Condensation >蓄积电荷
+蓄积电荷 o0~.dP1,P1c 电 Charge
+脑波聚能角 b4.KP1.EdT 角 Brainwave Charge-focusing Antlers >蓄积电荷
+充能粉碎支援 x2.YxD2.YdT 波 Charged Pulverization Support >蓄积电荷
+驯鹿队长 r6*.EgS2.KBrD2 盔 rdeer:Reindeer Team Captain
+濒危驯鹿 v3.DqP2.KG 角 RR:Endangered Rangifer
+驯鹿队之书 o3!.dD2.rS2 书 rr2:Book of the Reindeer Team
+#节日勤务 f1a7a5 1 R4
+节日班驯鹿 r3.KG.HrS1 角 R Corp. 4th Pack Reindeer · Holiday Shifts
+节日加班 v2.Q.HsP1 钟 Energy Strike · Holiday Shifts
+圣诞彩光 o2.rD1.rS2.dT 星 Concentration · Christmas Colors >蓄积电荷
+驯鹿烟火 b5!.WgD1 星 Mind Whip · Fireworks
+闪耀的能量 o2.fR1.dT 电 Energy Condensation · Sparkling >蓄积电荷
+欢乐鹿角 m3.G.KA1 角 Jolly Antlers
+战友的颂歌 m4.DfP1.DdT 琴 Carol of Dying Comrades >蓄积电荷
+驯鹿小队 m2.KV.KP1 队 RR:Reindeer ×4
+#犀牛队 c7a075 2 R5
+第四集团军·犀牛 m3_141.G.A1.MsP2 甲 R Corp. 4th Pack Rhino
+沉重挥击 m3.WxT3 锤 Weighty Bash
+拆毁 o3.eX4,X2a 靶 Demolish
+犀牛冲撞 v5!.A1.MrX3 角 Rhino Ram
+生物电感应 x2.YtA1.YdT 电 Bioelectricity Induction >蓄积电荷
+四型装甲增压 o3!.iA2,M 甲 Activate rrR-#4 Suit Pressurization
+机动训练 o1.iQ,P1f 旗 Maneuver Training
+犀牛队长 m7*.G.A2.MgX2 盔 rrhino:Rhino Team Captain
+沉重冲击 o3.wX3.wT3 锤 RR:Bulky Impact
+震地 o5*.gX3.gT3.gE 爆 rr2:Ground Crash
+沉重的有蹄类 m4_141.G.A2.MrT2 盾 RR:Bulky Ungulate
+莽撞犀牛 v3.Q.MsD1,A1 角 RR:Brash Rhinoceros
+无畏犀牛 m5!.V.A1.HsP1 盾 RR:Bold Rhino
+犀牛队之书 o2.iP1a,A1 书 rr2:Book of the Rhino Team
+#第四集团军指挥部 c14d36 2 rorg
+第四集团军指挥官 r6*.Y1.EeB 旗 rn:Fourth Pack · Commander
+战斗指挥 o3!.fP1.cH1 旗 RR:Battle Command
+处决令 o4*.eZ 纸 rr2:Disposal
+老练经验 x2.YtP1,A1 盔 RR:Finely Aged Experience
+集团军集结 m4.KG.EdS 队 Fourth Pack >第四集团军克隆体
+克隆 o2.dS 盒 rr2:Clone >第四集团军克隆体
+第四集团军克隆体 m2~_221.KP1 人 Singularity · Clones|★面罩与装甲上的磨痕完全一样。
+孵化场 m5!.G.BdS 管 Singularity · Hatchery >第四集团军克隆体
+克隆淘汰 o2.iZ.dD1,D1c 刃 Singularity · Selection
+时轨加速 o2.dM.dT 钟 T:Relationships · R Corp. >蓄积电荷
+#设施镇压协议 eb9654 0 rb
+协议启动 o3!.dS.dT 纸 Protocol Start >封锁区兔子
+封锁区兔子 v2~_221.Q.MrX1b 盔 Rabbits Info & Behavior
+部门隔离 x2.TxB.TxX1,X1c 闸 Facility Map
+能源支付 o1.dT2 电 Cost >蓄积电荷
+半数损失 x2.YdD.YyP1 队 50% of the Rabbit Units eliminated
+八成损失 m3.Q.DrD2 枪 80% of Rabbit Units eliminated
+全队覆灭 o3.gD1.dD2 盔 All Rabbit Units eliminated
+清扫完成 o2!.wX2.dD 封 Completion
+#第二集团军 b48662 0 R
+第二集团军·鼠 v2_221.J.MdP 盔 Second Pack · Rats
+第二集团军·公羊 v4!_441.MpX1.MsA1 角 Second Pack · Rams
+第二集团军·驯鹿 r3_231.KP1.EoQ 角 Second Pack · Reindeer
+#兔子队 ee7944 0 R
+兔子队短刃 o2.iJ,P1.dT 刀 Fourth Pack · Rabbits · Daggers >兔子队弹药
+无差别扫射 x3.TbX2.TdS 枪 Rabbits · Indiscriminate Fire >封锁区兔子
+#驯鹿队 73d3cc 1 R
+驯鹿队电杖 r2_121.KBrS1.WdT 电 Reindeer · Staves >蓄积电荷
+偏头痛 x1.YxS2.YtP1 波 Reindeer · Migraines
+精神崩溃 o3.bX1.gD2s.dT 角 Reindeer · Nervous Breakdown >蓄积电荷
+#集团军司令部 c14d36 1 R
+最高指挥官 r6*_451.KBrD1.EvK1 旗 Supreme Commander
+渡鸦处置队 b5!_441.WxD2w 羽 Ravens · Disposal Unit
+#犀牛队 d6b873 2 R
+犀牛外骨骼 m3_231.G.HsA1.DdT 甲 Rhinos · Exoskeletal Suits >蓄积电荷
+犀牛队巨锤 m4_341.A1.MrT3.WxE,X1 锤 Rhinos · Massive Hammers
+能量爪 o2!.iP2,M.dT 爪 Rhinos · Energy-based Claws >蓄积电荷
+长期疲劳 x2.YtA1.YxB,U1 甲 Rhinos · Chronic Fatigue
+失控暴走 v5!_551.MbX2.A1 角 Rhinos · Rampages

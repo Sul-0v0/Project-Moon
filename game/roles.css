@@ -1,0 +1,17 @@
+.rolePicture{width:1.1em;height:1.1em;display:inline-block;vertical-align:-.16em;line-height:1;color:inherit;flex:none}
+.rolePicture>svg,.inBattle .unit .nodeStats .rolePicture>svg,.inBattle .hcard .handStats .rolePicture>svg{
+ display:block;fill:currentColor;stroke:none;shape-rendering:crispEdges;width:100%;height:100%;overflow:visible
+}
+.print .battleMark .unitKind{width:19cqw;min-width:19cqw;flex:none}
+.print .unitKind .rolePicture{width:11.75cqw;height:11.75cqw}
+.inBattle .unit .nodeStats .rolePicture{width:clamp(14px,14.3cqw,27px);height:clamp(14px,14.3cqw,27px);color:#fff1cf}
+.inBattle .unit .nodeStats em{flex:none}
+.inBattle .unit .nodeStats .fieldGrade{font-size:clamp(8px,8cqw,13px);line-height:1}
+.inBattle .handUnit .handStats .rolePicture{width:clamp(13px,15cqw,27px);height:clamp(13px,15cqw,27px);color:#fff1cf}
+.roleGuide b,.details h3:has(.rolePicture){display:flex;align-items:center;gap:.4em}
+.rulepage .rdef.roleGuide b{display:flex;align-items:center;gap:.45em}
+.roleGuide .rolePicture{width:1.32em;height:1.32em}
+@media(max-width:830px),(orientation:portrait){
+ .inBattle .unit .nodeStats .rolePicture{width:clamp(11px,17cqw,21px);height:clamp(11px,17cqw,21px)}
+ .inBattle .handUnit .handStats .rolePicture{height:clamp(10px,13.8cqw,17px);width:clamp(10px,13.8cqw,17px)}
+}

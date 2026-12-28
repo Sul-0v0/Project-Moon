@@ -1,0 +1,336 @@
+/* 从书库到战场沿用大厅的黄铜双线、圆形控件和菱形分隔。
+   只覆盖外框与导航，卡牌印刷、阵营色、战斗站位保持原有规则。 */
+body:not([data-screen=lan]){
+ --edging:linear-gradient(90deg,#61492e,#c49d58 14%,#846638 42%,#846638 58%,#bc9655 86%,#61492e);
+ --vellum-dark:linear-gradient(130deg,#28221b 0%,#1a1817 65%,#191715);
+ --brass-shadow:inset 0 1px #fff3c914,inset 0 -1px #0806038c,0 2px 5px #03020447;
+ --dial-face:radial-gradient(ellipse at 45% 18%,#383128,#1c1915 66%,#100f0d);
+ --dial-ring:inset 0 0 0 2px #100f0d,inset 0 0 0 3px #a47f4b56,0 2px 5px #0005;
+}
+:is(.library,.duelChoice,.choose,.album) .head:after,.home>.gilt:before,.home>.gilt:after{background:var(--edging);box-shadow:0 3px #83643533}
+:is(.library,.duelChoice,.choose,.album) .head:before{
+ content:"";position:absolute;bottom:-3px;left:calc(50% - 4px);width:6px;height:6px;
+ transform:rotate(45deg);background:var(--gold);border:1px solid #1c1611;z-index:1;
+ box-shadow:0 0 0 2px #14110e,0 0 0 3px #9f7e46}
+:is(.library,.duelChoice,.choose,.album) .head .context{border-left:1px solid #82694480;letter-spacing:.18em;color:#c4a36a}
+:is(.library,.duelChoice,.choose,.album) .head h2{color:#f8e5b4;text-shadow:1px 2px #090704}
+:is(.library,.duelChoice,.choose,.album) .head .glyph,.home .mast .tools .glyph,
+body:not([data-screen=lan]) .dhead .glyph,.inBattle .battlehead .glyph,#app .rackHead .rackConfig{
+ border:1px solid #bd965cb0;border-radius:50%;color:#edcf96;background:var(--dial-face);box-shadow:var(--dial-ring)}
+:is(.library,.duelChoice,.choose,.album) .head .glyph:hover,.home .mast .tools .glyph:hover,
+body:not([data-screen=lan]) .dhead .glyph:hover,.inBattle .battlehead .glyph:hover,#app .rackHead .rackConfig:hover{
+ color:#fff2c3;border-color:#ffda8f;background:#493923}
+body:not([data-screen=lan]) :is(.library,.duelChoice,.choose,#dialog) .btn:not(.primary,.warn,.active,.inkBtn){
+ background:linear-gradient(#2d271f,#1e1a16);border-color:#8b6e44;color:#ecd4a1;box-shadow:var(--brass-shadow)}
+body:not([data-screen=lan]) :is(.library,.duelChoice,.choose,#dialog) .btn:not(.primary,.warn,.active,.inkBtn):enabled:hover{
+ color:#fff2c9;background:#423421;border-color:#e3b666}
+body:not([data-screen=lan]) :is(.library,.duelChoice,.choose,#dialog) .btn.primary:disabled{
+ opacity:1;color:#ad9b7b;background:#27231e;border-color:#756145;box-shadow:inset 0 0 0 2px #161411,inset 0 0 0 3px #94734440}
+body:not([data-screen=lan]) :is(.libTools,#dialog,#filtersPanel) :is(select,input:not([type])):not(.cardf *){
+ background-color:#100f0e;color:#f4e5c8;border-color:#766044;border-radius:7px;
+ box-shadow:inset 0 2px 6px #08060591,0 1px #e4c18212}
+body:not([data-screen=lan]) :is(.libTools,#dialog,#filtersPanel) :is(input,select):focus-visible{
+ outline:1px solid #ecbd74;outline-offset:1px}
+.home .chosen-deck{border-right-color:#a1804e88}
+.home .chosen-deck small{color:#d5bc8b}
+.home .tile .code{background:#100f0dea;box-shadow:0 1px 6px #07060657;letter-spacing:.115em}
+.home .tile .caption{text-shadow:0 2px 3px #070606,0 0 9px #070605a6}
+.home .tile:not(.tile-online) small{color:#f2d9a2}
+.home .foot .mono{font-variant-numeric:tabular-nums}
+.home .foot button .mono,.library .libTools em{
+ font:600 13px/1.5 var(--digits);letter-spacing:.03em;padding:1px 7px;border:1px solid #947344a6;border-radius:5px;background:#1e1914;color:#ebc884}
+.home .foot button{min-height:26px}
+.home .foot button:hover{color:#ffe6a6}
+@media(min-width:741px){
+ .home .tile small{font-size:clamp(13px,1.02vw,17px)}
+ .home .tile-online .caption{bottom:6.2%}
+}
+
+/* 卡组书架。空书架引导居中；存有卡组后新增入口与书脊等高。 */
+:is(.library,.duelChoice,.choose) .head{margin-bottom:clamp(14px,2.2vh,24px)}
+.library .libTools,.choose .selectHead{margin:5px 0 clamp(14px,2vh,22px)}
+.library .libTools h3,.choose .selectHead h3,.duelChoice .duelLead h2{
+ color:#f4e1b9;font:700 clamp(20px,1.6vw,28px)/1.35 var(--title);letter-spacing:.065em}
+.library .libTools h3{display:flex;align-items:center;gap:12px}
+.library .libTools .searchbox{width:clamp(235px,22vw,365px)}
+.library .libTools .searchbox input{height:37px;font-size:14px}
+.library .libTools .searchbox svg{color:#c69e5f;pointer-events:none}
+.library .libTools .btn{min-height:36px}
+.duelChoice .duelLead{margin:4px 0 18px}
+.duelChoice .duelLead p,.choose .selectHead .sub{color:#d1c1a3;margin-top:5px;font-size:14px}
+:is(.library,.duelChoice) .deckList{gap:clamp(14px,1.55vw,27px);padding:2px 0 18px}
+:is(.library,.duelChoice) .deckList>.frame{
+ min-width:0;position:relative;isolation:isolate;border:1px solid #897049;border-radius:15px;
+ box-shadow:inset 0 0 0 4px #110f0e,0 6px 18px #06050860;transition:border-color .16s,box-shadow .16s}
+:is(.library,.duelChoice) .deckList>.frame:before{
+ inset:4px;width:auto;height:auto;border:1px solid #b3884a4d;border-radius:11px;transform:none;box-shadow:none;background:none;z-index:2}
+:is(.library,.duelChoice) .deckList>.frame:after{display:none}
+:is(.library,.duelChoice) .deckList>.saved{padding:12px 13px 15px;gap:11px;grid-template-columns:minmax(0,1fr);background:var(--vellum-dark)}
+:is(.library,.duelChoice) .deckList>.current{border-color:#f4c46c;box-shadow:inset 0 0 0 4px #17120d,0 5px 26px #21130599}
+:is(.library,.duelChoice) .deckList>.current:before{border-color:#dfb562a6}
+:is(.library,.duelChoice) .deckList>.frame:is(:hover,:focus-within){border-color:#e9bd74;box-shadow:inset 0 0 0 4px #16130e,0 6px 18px #09060380}
+:is(.library,.duelChoice) .deckTop{border-radius:7px;isolation:isolate}
+:is(.library,.duelChoice) .deckart{gap:1px;background:#14100e}
+:is(.library,.duelChoice) .deckart img{object-position:50% 37%;flex:1;min-width:0}
+:is(.library,.duelChoice) .dtitle{
+ align-items:center;background:linear-gradient(transparent,#100e0bdc 61%,#0c0b0af5);padding:35px 12px 10px}
+:is(.library,.duelChoice) .dtitle h3{font-size:clamp(18px,1.38vw,24px);text-shadow:1px 2px #000;letter-spacing:.035em}
+:is(.library,.duelChoice) .dtitle span{color:#efca85;font-size:13px}
+.library .current .dtitle span{background:#e7be74;color:#2d1e0d;padding:2px 7px;border-radius:5px;font-weight:700;font-size:12px}
+:is(.library,.duelChoice) .saved .tags{justify-content:space-between;gap:3px}
+:is(.library,.duelChoice) .saved .deckfi{flex:0 1 auto;gap:5px;min-width:0}
+:is(.library,.duelChoice) .saved .deckfi small{color:#e0ccaa}
+:is(.library,.duelChoice) .saved .f-tag{border-radius:4px 4px 0 0}
+:is(.library,.duelChoice) .saved .curve{padding:0 5px;gap:clamp(6px,.9vw,17px)}
+:is(.library,.duelChoice) .saved .curve b{background:linear-gradient(#dbb976,#84663d);border-radius:1px;min-width:0}
+:is(.library,.duelChoice) .saved .curve span{color:#b3a389}
+:is(.library,.duelChoice) .saved>.row{padding:10px 2px 0;border-top:1px solid #8a704552}
+.library .deckButtons{gap:7px}
+.library .deckButtons .glyph{width:32px;height:32px;min-height:32px;background:#201d19;color:#d8be8b;border-color:#836943}
+.library .deckButtons .glyph:hover{border-color:#f1c875;color:#ffde94}
+.library .deckButtons [data-act=deleteDeck]:hover{border-color:#d68870;color:#ffae93}
+.library .deckButtons [data-act=selectDeck]:disabled{opacity:1;background:none!important;box-shadow:none!important;border-color:transparent!important;color:#beab85!important}
+.library .deckList>.addDeck{
+ gap:12px;background:radial-gradient(ellipse at 50% 42%,#7656283d,transparent 72%),linear-gradient(160deg,#262017e8,#14110ff7 83%);color:#ebc47d}
+.library .addDeck strong{font-size:clamp(20px,1.6vw,26px);color:#f9dfa4;letter-spacing:.09em}
+.library .addDeck small{font-size:14px;color:#cdbc9b}
+.library .addDeck>svg{
+ width:60px;height:60px;border-radius:50%;border:1px solid #aa864e;padding:13px;
+ background:var(--dial-face);box-shadow:var(--dial-ring),0 0 26px #d79d3626;transition:color .18s,transform .18s}
+.library .addDeck:is(:hover,:focus-visible)>svg{color:#ffe5a1;transform:scale(1.06)}
+.library:has(>.hintline) .deckList{display:block;width:min(100%,590px);margin:clamp(16px,10dvh,140px) auto 0;padding:0}
+.library:has(>.hintline) .addDeck{
+ width:100%;min-height:clamp(255px,39dvh,380px);
+ background:radial-gradient(ellipse at 50% 37%,#7a57212e,transparent 65%),linear-gradient(180deg,#231e17f2,#16130ff5)}
+.library:has(>.hintline) .addDeck>svg{width:83px;height:87px;padding:20px 18px;border:none;box-shadow:none;background:transparent;color:#f4cc80}
+.library:has(>.hintline) .addDeck:after{
+ display:block;content:"";position:absolute;top:calc(50% - 86px);bottom:auto;left:calc(50% - 33px);z-index:-1;
+ width:64px;height:83px;transform:none;border:1px solid #c9a25c;border-radius:6px;
+ background:radial-gradient(#59492a,#241e15);box-shadow:inset 0 0 0 4px #211b11,inset 0 0 0 5px #957338,
+ -15px 2px #282219,-15px 2px 0 1px #9b7844,15px 2px #282219,15px 2px 0 1px #9b7844,0 8px 20px #0d0c09}
+.library:has(>.hintline) .addDeck strong{margin-top:9px}
+.library .hintline{width:min(100%,590px);margin:0 auto;justify-content:center;font-size:14px;line-height:1.8;color:#cebc9b}
+.library .hintline svg{color:#c4a16b}
+
+/* 阵营页与图书馆。槽位只给下一个待选项描金。 */
+.choose .alliances{gap:clamp(8px,1.1vw,18px);margin-bottom:clamp(12px,2dvh,22px)}
+.choose .ally{
+ height:clamp(51px,6.55dvh,68px);gap:clamp(9px,1.2vw,23px);border:1px solid #705a39;
+ border-radius:10px;background:linear-gradient(100deg,#231f19,#1c1916);box-shadow:inset 0 0 0 3px #14120f}
+.choose .ally small{font-size:14px;color:#ead4aa;letter-spacing:.08em}
+.choose .ally .f-tag{border-radius:4px 4px 0 0}
+.choose .ally svg{width:16px;color:#b4a688}
+.choose .ally:hover:enabled{border-color:#c8a366}
+.choose .ally:disabled{opacity:1;border-color:#56462e;background:#191715cd;box-shadow:none}
+.choose .ally:disabled small,.choose .ally:disabled b{color:#af9e80}
+.choose .ally:disabled:first-child,.choose .ally:enabled+.ally:disabled{
+ border-color:#c8a05c;box-shadow:inset 0 0 0 3px #19140d,inset 0 0 0 4px #bc944052;
+ background:linear-gradient(100deg,#33291b,#231e16)}
+.choose .ally:disabled:first-child :is(small,b),.choose .ally:enabled+.ally:disabled :is(small,b){color:#f2d492}
+.choose .teamGrid{padding:0 0 16px;gap:clamp(11px,1vw,18px)}
+.choose .team{
+ min-height:clamp(163px,20dvh,217px);gap:6px;padding:clamp(48px,6.8dvh,82px) clamp(12px,.96vw,18px) 13px;
+ background:#191715;border:1px solid #796444;box-shadow:0 4px 12px #08070578;
+ transition:border-color .16s,transform .16s,box-shadow .16s}
+.choose .team img{height:64%;object-position:50% 35%;transition:filter .16s}
+.choose .team:is([data-val="0"],[data-val="2"],[data-val="8"],[data-val="13"]) img{object-position:50% 15%}
+.choose .team:before{background:linear-gradient(180deg,transparent 14%,#100e0dc2 42%,#191715 64%)}
+.choose .team span{gap:2px}
+.choose .team strong{font-size:clamp(19px,1.55vw,25px);color:color-mix(in srgb,var(--light) 92%,#ffedcf);text-shadow:0 2px 2px #070606,0 0 7px #070606}
+.choose .team em{font:600 13px/1.5 var(--digits);padding:1px 6px;letter-spacing:.025em;border-radius:4px;background:#131211dc}
+.choose .team p{color:#f5dfb7;font-size:clamp(12px,.92vw,16px);line-height:1.5;text-wrap:balance}
+.choose .team small{font-size:clamp(12px,.865vw,15px);line-height:1.52;color:#c4b8a2;text-wrap:pretty}
+.choose .team:is(:hover,:focus-visible,.picked){
+ border-color:var(--light);box-shadow:0 0 0 1px var(--light),0 5px 14px #040506a6;transform:translateY(-1px)}
+.choose .team:focus-visible{outline:2px solid #fbe7b4;outline-offset:4px}
+.choose .team.picked{background:color-mix(in srgb,var(--fi) 9%,#191715)}
+.choose .team.picked:before{background:linear-gradient(transparent 10%,#110f0dd4 44%,color-mix(in srgb,var(--fi) 9%,#191715) 64%)}
+.choose .team.picked em{background:var(--light);color:#111210;font:700 12px/1.6 var(--font)}
+.choose .team:is(:hover,.picked) img{filter:brightness(1.1)}
+@media(min-width:1121px) and (max-width:1280px){
+ .choose .teamGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(min-width:1121px) and (max-height:815px){
+ .choose .head{padding-bottom:10px;margin-bottom:10px}
+ .choose .selectHead{margin:0 0 12px}
+ .choose .selectHead .sub{margin-top:1px;font-size:13px}
+ .choose .alliances{margin-bottom:12px}
+ .choose .ally{height:48px}
+ .choose .team{min-height:148px;padding:42px 11px 10px;gap:4px}
+ .choose .teamGrid{gap:11px}
+ .choose .team small{font-size:12px}
+}
+
+/* 弹窗沿用大厅徽记下的菱形，标题和正文之间留一条铜边。 */
+body:not([data-screen=lan]) #dialog{
+ color:#f2e8d1;background:linear-gradient(122deg,#1e1b17,#161514 54%,#161513);
+ border:1px solid #be9959;border-radius:15px;
+ box-shadow:0 0 0 4px #110e0c,0 0 0 5px #937143,0 24px 64px #000b;
+ scrollbar-color:#866c43 #151411}
+body:not([data-screen=lan]) #dialog::backdrop{background:#060606bc;backdrop-filter:blur(4px)}
+body:not([data-screen=lan]) .dhead{
+ background:linear-gradient(155deg,#30271d,#1f1b16 74%);border-color:#82663b;
+ box-shadow:inset 0 -3px #0c0a0842,0 2px 7px #05040134;gap:13px}
+body:not([data-screen=lan]) .dhead h2{color:#f6e0af;letter-spacing:.08em;overflow-wrap:anywhere}
+body:not([data-screen=lan]) .dhead .mono:not(:empty){color:#d6b475;border-left:1px solid #936e3d99;line-height:1.35;padding-left:13px}
+body:not([data-screen=lan]) .dhead .glyph{width:32px;height:32px}
+body:not([data-screen=lan]) #dialog .actionline{gap:10px}
+body:not([data-screen=lan]) #dialog.small .actionline .btn{min-width:92px}
+body:not([data-screen=lan]) #dialog.small .asktext{margin:0 0 20px;color:#ede1c7}
+body:not([data-screen=lan]) #dialog .switchline{
+ padding:14px 0;min-height:59px;border-bottom:1px solid #66513380;color:#efdfbe}
+body:not([data-screen=lan]) #dialog .switchline:first-child{padding-top:0;min-height:43px}
+body:not([data-screen=lan]) #dialog .switchline+.asktext{color:#c2b398;font-size:13px;line-height:1.8;margin:17px 0}
+#dialog #battleSpeed{height:35px;font-size:14px;cursor:pointer}
+#dialog #vol{color:#f1ce8a;font:700 16px var(--digits);width:4ch;text-align:right}
+#dialog #volume{width:53%;margin-left:auto;cursor:pointer}
+#dialog #reduce{
+ appearance:none;cursor:pointer;position:relative;flex:none;width:43px;height:24px;margin:0;padding:0;
+ border:1px solid #806947;border-radius:14px;background:#100e0c;box-shadow:inset 0 1px 3px #070503}
+#dialog #reduce:before{
+ content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;
+ background:#ab9b7f;box-shadow:0 1px 3px #0006;transition:transform .15s}
+#dialog #reduce:checked{background:#5b4525;border-color:#d3a654}
+#dialog #reduce:checked:before{background:#f7cf81;transform:translateX(19px)}
+body:not([data-screen=lan]) #dialog .tabs:has([data-act=rules]){
+ gap:7px;border-bottom:1px solid #80664470;padding-bottom:14px}
+body:not([data-screen=lan]) #dialog .tabs .btn[data-act=rules]{
+ min-height:36px;padding-inline:14px;letter-spacing:.065em;font-weight:500;font-size:14px;border-radius:8px}
+body:not([data-screen=lan]) #dialog .tabs .btn.active[data-act=rules]{font-weight:700;color:#211607}
+#dialog .rulepage{padding:17px 1px 2px;line-height:1.76}
+#dialog .rulepage h3{display:flex;align-items:center;gap:11px;margin:19px 0 6px;font-size:18px;color:#eecd8d}
+#dialog .rulepage h3:before{
+ content:"";display:block;flex:none;width:6px;height:6px;transform:rotate(45deg);margin:0 2px;
+ background:#eabc6d;border:1px solid #211a10;box-shadow:0 0 0 1px #a3834d}
+#dialog .rulepage p{color:#e2d6c2}
+#dialog .rulepage h3:first-child,#dialog .rulepage:first-child{margin-top:0;padding-top:0}
+#dialog .rdef{
+ background:linear-gradient(95deg,#2c251c99,#201d18aa);border:1px solid #53422c;
+ border-left:2px solid #b88e4c;border-radius:2px 7px 7px 2px;color:#e0d4be;line-height:1.75}
+#dialog .rdef b{color:#efcd8b;margin-bottom:3px}
+#dialog .rulepage a{color:#e7c486;font-size:14px;text-decoration-color:#a18449}
+#dialog .rulepage a:hover{color:#fff1c8}
+#dialog .conclusion{--result-ink:#e3b296;gap:8px;padding:6px 0 0}
+#dialog .conclusion.victory{--result-ink:#f5d38b}
+#dialog .conclusion>.crest{height:clamp(54px,8dvh,76px);margin-bottom:3px}
+#dialog .conclusion h1{
+ display:flex;align-items:center;justify-content:center;gap:20px;color:var(--result-ink);
+ font-size:clamp(30px,4.7dvh,45px);text-shadow:0 2px 3px #06030188;letter-spacing:.16em;padding-left:.16em;overflow-wrap:anywhere;max-width:100%}
+#dialog .conclusion h1:before,#dialog .conclusion h1:after{content:"";width:clamp(24px,4vw,65px);height:1px;background:linear-gradient(90deg,transparent,#bf9757)}
+#dialog .conclusion h1:after{transform:rotate(180deg)}
+#dialog .conclusion>p{font-size:14px;color:#d3c3a5}
+#dialog .conclusion>.row{
+ width:100%;display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);
+ gap:4px;align-items:center;border-block:1px solid #70593391;margin:14px 0 1px;padding:15px 0}
+#dialog .conclusion>.row>span{font:700 17px var(--digits);letter-spacing:.08em;color:#b59863}
+#dialog .conclusion>.row>div{min-width:0;display:block;text-align:center;font-size:13px;color:#d8c7a9}
+#dialog .conclusion>.row>div .f-tag{border-radius:4px 4px 0 0;font-size:14px;padding:3px 10px}
+#dialog .conclusion>.row p{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#ece0c6;margin:5px auto 3px}
+#dialog .conclusion>.row strong{font-size:26px;color:#ebc17c;vertical-align:-1px}
+#dialog.finish .actionline{justify-content:center;gap:clamp(5px,1vw,13px)}
+#dialog.finish .actionline .btn{flex:1 1 0}
+#dialog #fullLog{line-height:1.75}
+
+
+/* 桌面仍采用原来的织纹，工具条换成与弹窗相同的深褐与黄铜。 */
+#app.editor .rack{
+ --mould:linear-gradient(166deg,#6c533235,transparent 66%),var(--grain),linear-gradient(#28241f,#1b1917)}
+#app .rack .filters,#app .rack .rackHead{
+ box-shadow:inset 0 1px #ffe6b61f,inset 0 -1px #bb965e99,inset 0 -4px #a6884914,0 3px 10px #06050378}
+#app .rack .filters .searchbox input{border-color:#816945;background:#110f0ef2;color:#ede0c5}
+#app .rack .filters .searchbox svg{color:#c4a876}
+#app .rack .costRail button:not(.picked):not(:hover){
+ background:linear-gradient(#28231d,#171511);border-color:#91774d;color:#f3dfb7;
+ box-shadow:inset 0 0 0 2px #16130f,inset 0 0 0 3px #ac8a5138,0 1px 3px #0d090751}
+#app .rack .costRail button.picked{background:linear-gradient(#f6d799,#d1a45c);border-color:#f9d99c;box-shadow:inset 0 0 0 2px #f4cf88,inset 0 0 0 3px #8c6334}
+#app .rack .bookmarks button:not(.active):not(:hover){opacity:.82}
+#app .rack .refineToggle{color:#eac887}
+#app .rack .refineToggle:is(.set,:hover){color:#ffeca8}
+#app .rack #filtersPanel,#app.album #filtersPanel{
+ background:linear-gradient(145deg,#241f1a,#181613);border:1px solid #b18c52;border-radius:12px;
+ box-shadow:0 7px 28px #020102b3,inset 0 0 0 3px #15110e}
+#app .rack .rackTools{background:#1b1917;border-top-color:#8c72488a}
+#app .rack .rackTools .rackCurve i{background:#c2a16c}
+#app .rack .rackTools #autoFill:disabled{opacity:.65}
+#app .rack .rackFoot{border-top-color:#846a43}
+#app .rack .rackHead label:focus-within{color:#efc778}
+#app .rack .rackHead #deckName:focus{box-shadow:0 1px #d7ae63}
+.inBattle .battlehead h2{color:#f5dfb0;text-shadow:0 2px 2px #0008}
+.inBattle .battlehead .context{color:#c7ad78;border-left-color:#9573448a}
+.inBattle .battlehead .glyph[data-act=quitBattle]:hover{border-color:#d7906d;color:#fdbaa4;background:#39211a}
+
+@media(max-width:740px){
+ :is(.library,.duelChoice,.choose,.album) .head{gap:8px;flex-wrap:nowrap;margin-bottom:14px;padding-bottom:12px}
+ :is(.library,.duelChoice,.choose,.album) .head h2{font-size:clamp(17px,4.8vw,21px);letter-spacing:.04em}
+ :is(.library,.duelChoice,.choose,.album) .head:before{display:none}
+ .library .libTools,.choose .selectHead{margin:0 0 12px;gap:9px}
+ .library .libTools h3,.choose .selectHead h3,.duelChoice .duelLead h2{font-size:19px;gap:8px}
+ .library .libTools .searchbox{width:100%}
+ .library .libTools .btn{min-height:34px}
+ .library .deckList,.duelChoice .deckList{gap:14px}
+ .library .deckList:has(.saved) .addDeck,.library .deckList:has(.empty) .addDeck{
+  display:grid;grid-template-columns:auto 1fr;column-gap:15px;row-gap:3px;min-height:85px;
+  justify-content:start;padding:12px 20px;text-align:left}
+ .library .deckList:has(.saved,.empty) .addDeck>svg{grid-row:1/3;width:43px;height:43px;padding:9px}
+ .library .deckList:has(.saved,.empty) .addDeck strong{font-size:18px;align-self:end}
+ .library .deckList:has(.saved,.empty) .addDeck small{font-size:12px;align-self:start}
+ .library:has(>.hintline) .deckList{margin-top:clamp(12px,5.5dvh,56px)}
+ .library .hintline{font-size:13px;padding:16px 7px}
+ :is(.library,.duelChoice) .deckList>.saved{padding:11px 12px 13px;gap:9px}
+ :is(.library,.duelChoice) .saved .deckfi{gap:4px;font-size:12px}
+ :is(.library,.duelChoice) .saved .f-tag{padding:3px 4px}
+ :is(.library,.duelChoice) .saved .curve{gap:9px}
+ :is(.library,.duelChoice) .deckTop{height:106px}
+ .library .deckButtons{gap:5px}
+ .library .deckButtons .glyph{width:34px;height:34px;min-height:34px}
+ .duelChoice .duelLead{margin:0 0 12px}
+ .choose .selectHead .sub,.duelChoice .duelLead p{font-size:13px;line-height:1.65;text-wrap:pretty}
+ .choose .selectHead .btn{flex:1 0 42%}
+ .choose .alliances{gap:6px;margin-bottom:11px;top:0;padding:4px 0;background:#100e0df5;box-shadow:0 3px 9px #08060670}
+ .choose .ally{height:59px;padding:5px 2px;gap:2px;border-radius:8px}
+ .choose .ally small{font-size:11px}
+ .choose .ally .f-tag{padding:1px 4px}
+ .choose .teamGrid{gap:10px 9px;padding:1px}
+ .choose .team{gap:5px;padding:clamp(51px,14.3vw,78px) 9px 9px;min-height:133px}
+ .choose .team img{height:78%}
+ .choose .team strong{font-size:clamp(16px,4.35vw,20px)}
+ .choose .team em,.choose .team.picked em{font-size:11px;letter-spacing:0;padding-inline:4px}
+ .choose .team p{font-size:12px;line-height:1.55;letter-spacing:.015em;word-break:keep-all;text-wrap:balance}
+ .choose .team:before{background:linear-gradient(transparent 24%,#120f0dba 49%,#191715 78%)}
+ .choose .team.picked:before{background:linear-gradient(transparent 24%,#120f0dba 49%,color-mix(in srgb,var(--fi) 9%,#191715) 78%)}
+ body:not([data-screen=lan]) #dialog{max-width:92vw;max-height:91dvh}
+ body:not([data-screen=lan]) #dialog .dhead{gap:6px;padding:10px 13px}
+ body:not([data-screen=lan]) #dialog .dbody:not(:has(.detailgrid)){padding:15px}
+ body:not([data-screen=lan]) #dialog .tabs:has([data-act=rules]){gap:6px;padding-bottom:11px}
+ body:not([data-screen=lan]) #dialog .tabs .btn[data-act=rules]{flex:1 1 auto;padding:4px 7px;letter-spacing:0;font-size:13px;min-height:34px}
+ #dialog .rulepage{font-size:14px;line-height:1.82;padding-top:13px}
+ #dialog .rulepage h3{font-size:17px;margin-top:17px}
+ #dialog .rdef{font-size:14px;padding:10px 12px}
+ #dialog .conclusion h1{font-size:34px;gap:16px}
+ #dialog .conclusion>.row{grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr)}
+ body:not([data-screen=lan]) #dialog.finish .actionline{gap:6px}
+ #dialog.finish .actionline .btn{padding:6px 7px;font-size:13px;letter-spacing:0}
+}
+@media(max-width:530px){
+ body:not([data-screen=lan]) #dialog .tabs:has([data-act=rules]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ body:not([data-screen=lan]) #dialog .tabs .btn[data-act=rules]{grid-column:span 2;padding-inline:2px}
+ body:not([data-screen=lan]) #dialog .tabs .btn[data-act=rules]:nth-child(n+4){grid-column:span 3}
+}
+@media(max-width:365px){
+ :is(.library,.duelChoice) .saved .deckfi{font-size:11px;gap:3px}
+ :is(.library,.duelChoice) .saved .deckfi small{font-size:11px}
+ .library .deckButtons{gap:4px}
+ .library .deckButtons .glyph{width:30px;height:30px;min-height:30px}
+ .library .deckButtons .btn{padding-inline:6px;font-size:12px}
+ .choose .team{padding-inline:7px}
+ .choose .team strong{font-size:15px}
+ .choose .team.picked em{font-size:10px}
+ #dialog.finish .actionline .btn svg{display:none}
+}
+@media(max-height:520px) and (min-width:741px){
+ #dialog .conclusion>.crest{display:none}
+ #dialog .conclusion{gap:3px;padding-top:0}
+ #dialog .conclusion>.row{margin-top:3px;padding:7px 0}
+ #dialog.finish .dbody{padding-block:12px}
+ #dialog.finish .actionline{margin-top:12px}
+}

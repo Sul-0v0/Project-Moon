@@ -1,0 +1,47 @@
+westIS|b|LCCB Assistant Manager Ishmael
+westRY|b|LCCB Assistant Manager Ryōshū
+westLA|b|LCE E.G.O::Lantern Yi Sang
+westMA|b|LCB Sinner Meursault
+westOU|b|LCB Sinner Outis
+westRO|b|LCB Sinner Rodion
+westSI|b|LCB Sinner Sinclair
+westDU|b|Durante
+westBY|b|Edgar Family Chief Butler Ryōshū
+westED|b|Edgar Family Butler Ishmael
+westWB|b|Dead Rabbits Boss Meursault
+westVW|b|Veteran Edgar Family Butler (Male)
+westSW|b|Swift Edgar Family Butler
+westWF|b|Hefty Dead Rabbits Henchman
+westWS|b|Sharp Dead Rabbits Henchman
+westWV|b|Veiled Dead Rabbits Henchman
+westWR|b|The Wild Hunt
+westHG|b|Heathcliff, The Heartbroken
+westBB|b|Budding Bloodfiend
+westBF|b|Blossomed Bloodfiend
+westBL|b|Bloomed Bloodfiend
+westDB|b|Disgraced Bloodbag
+westBE|b|Eerie Bloodbag
+westBM|b|Mad Fashionista Bloodfiend
+westBS|b|Sinister Bloodbag
+westRA|r|Rats (reception)
+westBR|r|Brotherhood of Iron (reception)
+westHO|r|Hook Office (reception)
+westSO|r|Streetlight Office (reception)
+westSD|r|Stray Dogs (reception)
+westFO|r|Full-Stop Office (reception)
+westDO|r|Dawn Office (reception)
+westWO|r|Wedge Office (reception)
+westSU|r|Sweepers (reception)
+westSH|r|Shi Association (reception)
+westHA|r|Hana Association (reception)
+westC|b|Casino Security Chief
+westCR|b|Rigid Casino Security
+westCC|b|Confident Casino Security
+westCO|b|Collected Casino Security
+westGO|b|Old G Corp. Head Manager/Enemy
+westGH|b|G Corp. Head Manager Outis
+westGM|b|G Corp. Manager Corporal Gregor
+westGF|b|Fiery Veteran
+westGN|b|Hardened Veteran
+westVC|b|Vulgar Veteran
+westVT|b|Razor-sharp Veteran

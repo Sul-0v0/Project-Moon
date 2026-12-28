@@ -1,0 +1,106 @@
+#时间征收局 dba645 1 T
+时间税征收员 m2_231.MrB.KP1 钟 T Corp. Time Collections Agency
+二级征收员 m2_231.G.WxT3 棒 T1:Class 2 Collection Staff
+三级征收员 v4!_441.Q.MrT3,E 盔 T1:Class 3 Collectors
+四级征收员 r5*_441.Y1.ErB 旗 Class 4 Collector
+征收局怀表 o0~.dP.dDm 钟 T Corp. · Issued watch
+追缴时间税 o2.eB.dT 沙 Time Tax >征收局怀表
+没收未登记发明 o2.eC.dT 齿 Unregistered Inventions >征收局怀表
+缴纳罚金 x1.CdT.CdD 卡 Time Collections Agency · Fines >征收局怀表
+逮捕逃税者 o3.eB,D1,L 链 Tax Evaders
+征收局出勤 v2_221.KP1.MdT 门 T Corp. Collectors >征收局怀表
+#二级征收科 c69554 0 T5
+征收准备 m1_121.ErT3 棒 Prepare to Collect
+武力压制 m3_331.EeT3,E 拳 T Corp. Martial Suppression
+执行征收 o2.eD2t,Et,Bt.dT 卷 Execute Collections >征收局怀表
+借用时间 o1.dP2.hD1 钟 Borrow Time
+黄金时刻·对峙 m4!_341.G.V.HrT3 沙 Golden Time - Standoff
+征收局格斗术 v3_231.F.WxT2 拳 T Corp. Martial Arts
+暂缓时间 o2!.eB,T3 钟 Time Moratorium
+时间债务 x2.TxT3,E,D1 链 Time Moratorium · Tremor Burst
+锁定时刻 x1.PxB 锁 Lock
+借来的时速 o1.iQ,M 翼 Borrowed Time · Haste
+#三级征收科 f7d884 1 T4
+加速切断器 v4.Q.WxB 斧 T Corp. Accelerated Amputator
+勒令停止 o3.wB.wT3.wD2 手 I Command Thee Halt
+召来时间 m3.G.HdT 钟 I Shall Summon the Time >征收局怀表
+黄金时刻·提取 r4!_341.BrT3.EdT 滴 Golden Time - Extracting >征收局怀表
+物理扭曲场 m5*.G.A1.BrB 环 T Corp. Physics Distortion Field
+振幅转换 o2.eT3,E,D1.dD 波 Amplitude Conversion
+链式震颤 o3!.gD1.gT3.gE 链 Tremor - Chain
+征收前夜 r2_221.ErT3.KG 灯 Let Us Prepare to Collect
+三级·无力化 m4_341.G.EeB,T3 棒 T1:Class 3 Collector - Neutralize
+三级·镇压 v4_431.MrT3,E 盔 T1:Class 3 Collector - Suppress
+#暴力征收科 d28142 0 T3
+暴力征收人员 v4!_441.MrT3.WxE,D2t 人 T Corp. Class 3 VDCU Staff
+微腔模块 r3_331.ErT4.KBrD1 齿 T Corp. Microcavity Module
+T-3征收锤 m4_341.A1.WxT3,E 锤 T-3 Collector Mace
+征收锤·全功率 o4!.eT6,E,D3 锤 T-3 Collector Mace Max Activation
+暴力征收 o3.eD3,D3t.dT 拳 Violent Collections >征收局怀表
+微腔借时 m3.V.AxT3 沙 Borrowed Time - Microcavity
+黄金时刻·微腔 b5*_442.EgT3.WgD1t.WgE 波 Golden Time - Microcavity
+从速执行公务 o2.iQ,P1.iM 羽 Expeditious Execution of Official Duties
+振幅纠缠 o2.eT4.eT4 环 Amplitude Entanglement
+振幅爆发 o2.gD2t.gE.dD 爆 Tremor Burst
+#时间轨道 ffe289 2 T
+时轨公司钟楼 m6*_562.G.BdM.BdDm 钟 District 20 · TimeTrack
+时间存储装置 m2_141.DdT 盒 Singularity · Time Storage >征收局怀表
+时间工资 o2.dM 电 Workers · Time Salary
+时间交易 o2!.dM,P.dT 秤 Singularity · Time >征收局怀表
+延长一天 o4*.dM2.dD 钟 Singularity · Hours
+压缩工时 o1.dT2 沙 Time Compression >征收局怀表
+抽取时间 b4_341.ErB.LdT 管 Singularity · Collection >征收局怀表
+TT2协议 o4*.iL.iL.dD2 环 T:TT2 Protocol · Lobotomy Corporation
+时间加速 o2.iF,M 翼 TimeTrack · Time Acceleration
+时间流速差 x3.TxB.TxT3,E 钟 Singularity · Flow of Time
+#二十区 9f997f 2 T
+二十区工人 m1_121.DdT.DrT1 人 District 20 · Workers >征收局怀表
+二十区发明家 r2_121.DdD1,P1m 齿 District 20 · Inventions
+蒸汽机 v3_331.A1.KMqM 机 District 20 · Steam Technology
+蒸汽运输机 b6!_552.A1.WrT3,E 车 Steam Transport Machine
+褪色街巷 m3.G.ErS2 街 District 20 · Colour
+色彩征收 o2.gS1.dT 滴 Singularity · Colour >征收局怀表
+街头的时钟 m2.V.AxB 钟 District 20 · Time
+工厂烟囱 r3.DwS2 楼 District 20 · Factories
+发明审查 x2.PxC 纸 Unregistered Inventions
+蒸汽都市 o4!.dD2.dMm 楼 TimeTrack · District 20
+#技术合作 80bbc6 2 T
+时间采集器 r3_331.EdT.R1 管 W Corp. · Time Collection >征收局怀表
+列车时空封存 m4.G.A1.DdT 车 W Corp. · WARP >征收局怀表
+克隆舱加速 v5!.Q.KP1.MdS 盒 R Corp. · Singularity >短时克隆体
+短时克隆体 v2~_221.Q 人 R Corp. · Cloning
+脑叶时间循环 o3.iL.dM 钟 Lobotomy Corporation
+九人会的镜子 m4!_341.DdD1.DrT3,E 镜 League of Nine Littérateurs · Mirror
+镜中征收员 v2~_321.MrT3 人 T1:Imagined T Corp. Class 3 Collector
+九人会旧忆 o3!.dS.dD 书 T1:Reminisced League of Nine >镜中征收员
+折射的征收队 v5_451.EgT3.WxE,D2t 队 T1:Refracted
+技术回收局 m5*.G.EeC.EdT 门 T1:Technology Recollection Agency >征收局怀表
+#时间杀人事件 9e7da6 1 T2
+被夺走的时间 o2.eD2b,B.dT 钟 Time Manipulation >征收局怀表
+失时现场 m2.G.DrB 街 TimeKilling
+杀时事件 o4!.gB.gD2t.gS1 刀 Intervallo IV · Timekilling Time
+收集怀表 r3_331.EdT.DdT 钟 timetoll:Pocket Watches >征收局怀表
+时间操纵 b5!_451.ErB.WxT3 波 Time Manipulation
+时间谋杀案卷 o2.dD1,D1m.rT2 卷 Intervallo IV · Observation Logs
+时间杀人现场调查 r4_341.EdD.KG 靶 Intervallo IV · LCB
+时间连环案 x3*.XhI.XxB 沙 TimeKilling
+调查过期税款 v3_331.MdD.KP1 纸 T:Time Collections Agency · Time Tax
+时间终止 o6*.gB.gT3.gE.gD2 钟 Time Manipulation
+#时间征收局·查验 c69855 0 TE
+征收临检 m2_221.EeT2.WxT1,E 纸 Collection Stop-and-search
+时刻咬合 v3_331.ErT2.WxT1,E 齿 TR:Interlocking Moment
+黄金时刻Ⅰ m3_241.G.HrT2.DgE 钟 Golden Time I
+时序互锁 o2.eT2.eT2.gE 链 Interlocking Time
+时间反冲Ⅰ x2.YxT3,E.YtH1 沙 Time Recoil I
+#时间征收局·镇压 f7d884 1 TT
+时间捕网 r3_231.ErB.BrT1 网 T Corp. Time Snare
+交出怀表 o2.eU2,B.dT 钟 TN:Your Timepiece If You Will >征收局怀表
+原地不动 x2.TxB,U2.TxT2 手 Stand Still
+时间迟滞 m4!_341.V.AxBt,T3 沙 Time Delay
+黄金时刻Ⅱ b5!_442.ErB.WxD2b 钟 Golden Time II
+#回忆中的征收局 82b6bd 2 TR
+借时预备 m1_111.DdT.KG 钟 TE:Ready to Borrow Time >征收局怀表
+时间虹吸 r4!_331.WxU1.WdT 管 Siphon Time >征收局怀表
+瞬时加速 v3_321.Q.MdP.DrB 齿 Accelerating Moment
+时间逆转反作用 o3!.iL.dS.dP 镜 Time Reversion Retroaction >镜中征收员
+时间反冲Ⅱ x3*.TxL.TdT 钟 TT:Time Recoil II >征收局怀表

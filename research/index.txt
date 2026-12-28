@@ -1,0 +1,30 @@
+L|l|首页
+lE|g|Equipment
+lD|g|Departments
+lO|g|Ordeals
+K|b|K Corp.
+T|b|T Corp.
+R|b|R Corp.
+W|b|W Corp.
+H|b|H Corp.
+N|b|N Corp.
+Lib|r|The Library
+Rr|r|R Corp. (reception)
+Wr|r|WARP Cleanup Crew (reception)
+F|b|The Fingers
+LC|b|Limbus Company
+WH|b|Wuthering Heights
+LM|b|La Manchaland
+BS|b|Backstreets
+Nest|b|Nests
+city|b|The City
+ID|b|List of Identities
+enemy|b|Enemies
+Rpage|r|List of Combat Pages
+Lpage|r|Abnormality Pages
+canto4|b|Canto IV: The Unchanging
+canto6|b|Canto VI: The Heartbreaking
+canto7|b|Canto VII: The Dream Ending
+canto8|b|Canto VIII: The Surrendered Witnessing
+timetoll|b|Timekilling Time
+warpt|b|Murder on the WARP Express

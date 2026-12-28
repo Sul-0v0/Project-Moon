@@ -1,0 +1,117 @@
+#都市·巢 87a8c4 1 Nest
+巢内居民 m1_121.EhH1m.DqH1 人 Nest citizens
+羽毛 m2_231.EdP1m.DdD1 羽 Wings · Feathers
+巢区通行证 o1.iQ.dP1 卡 city:Nest access · Visas
+翼间技术合作 o3.dM1,D1m 卷 nest1:Singularities · Partnership
+奇点专利 r4!_331.EdM1,D1m 纸 nest1:Singularities · Patents
+专利战争 x2.CdD2 旗 nest1:Patent Wars
+#A公司·首脑 d8b54f 2 nhead
+调律者 b9*_652.EgC,D1.DdT 面 Arbiters >瞬间传送
+禁忌裁决 o5!.eCw,Z 斧 Taboos of the Head
+瞬间传送 o0~.iL 门 Arbiters · Teleportation
+#B公司·眼 6ba9c5 2 nhead
+凝视者 r5!.G.EeC 眼 Beholders
+全城监视网 x2.PxC.PdD1m 网 e87:B Corp. · Surveillance network
+#C公司·爪 98999e 2 nhead
+处刑者 v7*_552.Q.EdT 爪 Claws · Executioners >瞬间传送
+逃税追责 x2!.TxD3 秤 e87:C Corp. · Tax evasion
+K型血清 o1.iH2w,R2 针 Serum K
+R型血清 o2.iP2,J,Mm 针 Serum R
+W型血清 o3!.eL 针 Serum W
+#F公司·妖灵 9cb4d8 2 nest8
+万能开锁妖灵 m2_221.EnJ.MsJ 锁 All-purpose Unlocker Fairy
+妖灵充能 o2.iJ,M1.dD1 电 Fairies · Recharging
+#G公司·重力球 76ad8e 0 nest5
+重力控制球 r3.EoM 球 Gravity Spheres
+纳米尔工坊拳套 m4!.A1.WxX2 拳 Namir Workshop · Sphere
+重力下坠 o3.eX3,T3,E 锤 Namir Workshop · Crush down
+#M公司·月光石 e0c46f 0 nest7
+月光石 o2.iC,A1 晶 Moonlight Stones
+深渊创伤矫正所 m4_162.G.BqR1 楼 Abyss Trauma Correctional Facility
+月貌骑士团 m5!.G.A1.AqH1 剑 Order of the Lunar Visage
+骑士团远征 v4.A1.MsP1 旗 Order of the Lunar Visage · Expeditions
+#P公司·空间技术 a891cb 0 nest3
+档案部调查员 r3_231.EdD1m.DdD1l 书 Archival Department · Investigation
+武力部职员 m3_141.G.EnA1 盾 Martial Department
+压缩部职员 r3_231.ErU1,Bm 机 Compression Department
+伸缩建筑 m4_161.A1.HsH1 楼 Singularity · Elastic buildings
+空间扩张 o2.dM1,P1l 门 Singularity · Space expansion
+签约收尾人 v3_331.Q.MdD1m 信 Contracted Fixers
+第一眷属回收 x2!.CdD1.ChH3 棺 Archival Department · First Kindred
+#J公司·赌博之巢 c59554 1 nest2
+命运转轮 o2.dD1.zD2 轮 Fortune Wheels
+赌局监察员 r3!.EdT 眼 Observers >牌面追踪器
+十一协会下属事务所 m4!_351.G.HdD1l 秤 Öufi Association · Affiliated Offices
+监控值班员 m2_131.DdT 机 Camera monitoring >牌面追踪器
+蓝钻赌客 v3_331.LdD1 晶 Blue Diamond
+牌面追踪器 o0~.eS1,T1b 眼 Trackers on cards
+#J公司·锁 cc996a 2 nest2
+概念封锁 o2.eB,U1 锁 Singularity · Locks
+半透明帷幕 o2!.iJ,I 卷 nest1:Veil
+揭穿出千 x2.TxC,B 手 Observers · Cheating
+#十区·赌场 9e804e 2 nest2
+赌场安保队长 m4!.G.ErB 旗 Casino Security Chief
+古板的赌场安保 m2_131.G.AxU1 棒 Rigid Casino Security
+自信的赌场安保 v3_331.MrB 棒 e97:Confident Casino Security
+沉着的赌场安保 m3_231.V.AxC 棒 e97:Collected Casino Security
+入侵警报 x1.PxT3.PyG 灯 Rigid Casino Security · Intruder Alert!
+赌场地下矿场 m3_141.DdM1 镐 Casino Mine B1
+赌场升降梯 o2.iL.dD1m 闸 Casino Elevator
+#S公司·王庭 e3b565 1 nest6
+王庭 m6*_262.G.SdD1 楼 Royal Court
+敕令官 v4!.EdM1 剑 Ordinants
+肉派稻谷 m3_141.G.DdT 盒 Sal Circle · Grain >稻米
+稻米 o0~.hH1.yH1 碗 Sal Circle · Rice
+血派工程师 r3_231.EoA1 齿 Pi Circle · Engineers
+血派科学家 r4_241.EdM1.ErD2m 手 Pi Circle · Scientists
+骨派牲畜 m3_141.BhH1 角 Ppyeo Circle · Livestock
+三派制衡 o3!.dD2.dP1m 秤 Three Circles
+#S公司·禁忌猎人 87b7b1 2 nest6
+暗行御史 v5!.V.EeC 剑 Royal Censors
+奴婢烙印 o2.eCb,U2,D1 封 Brand of Nobi
+推奴人·束缚 m2_221.EeB,S1m 链 e97:Ch'unokkun - Bind
+推奴人·制伏 v3_231.EeD1,D2b 刀 e97:Ch'unokkun - Incapacitate
+搜猎眼带 o2.iJ.eB 眼 Scouring Hunterband
+锯齿砍刀 m3_331.AxD1 刀 Ch'unokkun · Serrated cleavers
+赤绳 x2.YxB,S2 链 Ohra · Scarlet Bonds
+禁忌追捕 x3!.PxS2,D3 靶 Ch'unokkun · Taboo hunting
+#U公司·保鲜技术 76b4cd 1 nest4
+静滞保鲜包装 o2.iO,R1 盒 Stasis Preservation Packaging
+保鲜箱 m2_131.DdT 盒 Stasis Preservation Packaging · Boxes >密封罐头
+密封罐头 o0~.iH1,A1m 瓶 Stasis Preservation Packaging · Canned food
+#U公司·共振技术 6b9eaf 0 nest4
+共振音叉 r4!.EoA1,H1 叉 Resonance Tuning Fork
+船坞接合 o3!.iA1.iA1 轨 Resonance Tuning Fork · Docking
+#二十一区·大湖 69a2bf 1 nest4
+五大港口 b6!.EdD1.DdT 旗 Five Great Ports >密封罐头
+马林港船 m5_262.G.A1.EnH1 车 Marlin Portship
+港口会所贵客 m2_221.EdP1m.EnH1 杯 Marlin Port Club Guest
+巨型魟鱼港船 b7*_452.A1.BdD1 翼 Giant Stingray Portship
+#臼齿船厂 a1b981 0 nest4
+臼齿船厂收尾人 v3_331.MnA1 锤 e98:Molar Boatworks Fixer
+滩涂废料场 r3_231.DqA1 齿 Mudflats Scrapyard
+垃圾蟹 m2_131.A1.AxT1 爪 Trash Crabs
+巴士船体改装 o3.iA1,M.dD1 机 Molar Boatworks · Mephistopheles
+#二十一区·捕鲸船 5484a6 0 e98
+裴廓德号大副 r4!.G.EnP1 旗 The Pequod First Mate
+裴廓德号鱼叉手 m5!.A1.HsP1 矛 The Pequod Harpooneer
+裴廓德号船长 b7*.Y1.EfH1 旗 The Pequod Captain
+#旧G公司·烟霾战争 8f9967 0 westGO
+旧G公司管理下士 m3_241.A1.MsG 盾 e98:G Corp. Manager Corporal
+旧G公司总经理 r5!_341.G.AnA1 旗 Old G Corp. Head Manager
+强化躯体 o2.iA1,H2w.dP1m 甲 Augmented Body
+强攻指令 o3!.fP2a.dD1 旗 Onslaught Command
+硬化 x2.YtA1,H1.YxT1 甲 Harden
+#都市·巢 87a8c4 1 Nest
+奇点之卵 m3_141.G.AnH1.DdD1l 盒 eggs
+白夜黑昼 o4*.dM1,D2.hD2 月 White Nights and Dark Days
+失陷的巢 m4_251.DdM1,D1m 楼 fallen Nest
+#十区·赌场 c59554 1 nest2
+赌场奴工 m2_131.EdP1m.DdD1l 镐 Casino Slaves
+铁球帮 v3_321.MdP1.MsA1m 球 Tieqiu Crew
+#十区·赌场 9e804e 2 westC
+发现闯入者 x2.PxU1,B.PyA1m 眼 Interloper Spotted
+谨慎行动 v3_231.V.AxB.AsH1m 手 Wary Move
+大范围逮捕 o4!.gU1b.gB 网 Wide Arrest
+原地别动 x2!.TxB,D1.TdD1m 棒 westCR:Freeze!
+休想得逞 o2.eCb,U2 手 Not a Chance
