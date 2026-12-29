@@ -26,11 +26,13 @@ function cardFace(card,extra={}){
  let attack=t?t.atk:card.attack,defense=u?u.hp:card.defense,fee=t?t.fee:card.opCost
  const stat=(v,base)=>v>base?'up':v<base?'loss':''
  const name=`<h3 class="cardName ${title.length>9?'extra':title.length>7?'tight':title.length>6?'less':''}">${esc(title)}</h3>`
+ const foil=Skins.isFoil(card)
  const long=body.length+traits.join('　').length
- return `<article class="cardf leafCard print ${card.unit?'fighter':'edict'} ${mode} rank${card.rank} ${forbid?'forbid':''}" style="${tones(card)}" ${action?actAttr(action,value)+' role="button" tabindex="0"':''} data-card="${card.id}" aria-label="${esc(title)} ${card.unit?'部署 '+card.cost+' 行动 '+fee:card.type+' '+card.cost}">
+ return `<article class="cardf leafCard print ${foil?'isFoil':''} ${card.unit?'fighter':'edict'} ${mode} rank${card.rank} ${forbid?'forbid':''}" style="${tones(card)}" ${action?actAttr(action,value)+' role="button" tabindex="0"':''} data-card="${card.id}" aria-label="${esc(title)} ${card.unit?'部署 '+card.cost+' 行动 '+fee:card.type+' '+card.cost}">
  <div class="printArt">
+ ${foil?`<span class="foilFrame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`:''}
  <img alt="${esc(card.ref)}" draggable="false" src="${illustration(card)}">
- <div class="printTop">${payLabel(card,t?fee:null)}${card.unit?name:''}${sigil(card.fi)}</div>
+ <div class="printTop">${payLabel(card,t?fee:null)}${card.unit?name:''}${card.expedition==='status'?'<span class="sigil">!</span>':sigil(card.fi)}</div>
  ${action&&mode!=='inspect'?`<button class="magnify" title="放大与出处" ${actAttr('inspect',card.id)} aria-label="查看${esc(title)}的详情">${ico('search',16)}</button>`:''}
  ${count?`<span class="inDeck">已选 ${count} / ${card.limit}</span>`:''}
  </div>
@@ -58,17 +60,17 @@ function liveTraits(s,u){
 }
 function inspect(id,s=null,u=null){
  const card=cards[id];if(!card)return
- const src=refs[card.refKey],hint=card.unit?roleDesc[card.role]:card.type==='反制'?'支付费用激活，留在手牌中。再次点击可以取消。':'打出后立即执行牌面效果。'
+ const src=WarCards.enemies[card.foe]?.wiki||refs[card.refKey],hint=card.unit?roleDesc[card.role]:card.type==='反制'?'支付费用激活，留在手牌中。再次点击可以取消。':'打出后立即执行牌面效果。'
  const terms=[...new Set([...card.keywords,...(u?liveTraits(s,u).join(' ').match(termsRE)||[]:[])])]
  let links=card.tokenId?[card.tokenId]:card.bornFrom||[]
  let context=card.unit?`部署 ${card.cost}　行动 ${card.opCost}　攻击 ${card.attack}　血量 ${card.defense}`:card.type+'费用 '+card.cost
- modal(esc(card.name),`<div class="detailgrid"><div>${cardFace(card,{mode:'inspect',s,u})}</div><div class="details"><div class="row">${badge(card.fi)}${grade(card)}<span>${card.group}</span></div><h3>${card.unit?rolePicture(card.role):""}${card.role||card.type}　·　${card.way}</h3><p>${hint}</p>
+ modal(esc(card.name),`<div class="detailgrid"><div>${cardFace(card,{mode:'inspect',s,u})}</div><div class="details"><div class="row">${card.expedition==='status'?'无阵营':badge(card.fi)}${grade(card)}<span>${card.group}</span></div><h3>${card.unit?rolePicture(card.role):""}${card.role||card.type}　·　${card.way}</h3><p>${hint}</p>
  ${card.unit&&u?`<p class="statstrip">当前　行动 ${stats(s,u).fee}　攻击 ${stats(s,u).atk}　血量 ${u.hp}</p>`:''}<p class="statstrip">印刷数值　${context}</p>${card.unit&&u?statusArt.list(marker(s,u)):''}
  ${card.unit?'<p class="priceNote"><span>部署</span> 从手牌上场时支付一次。<br><span>行动</span> 每次移动或攻击各支付一次。</p>':''}
- ${card.rank?`<p>同名上限 ${card.limit} 张${card.rank===3?'，仅主阵营可携带':''}。</p>`:'<p>衍生牌只能由卡牌效果获得。</p>'}
+ ${card.expedition==='status'?'<p>难度 5 的战斗状态牌。换牌后加入 1 张，另有 2 张洗入牌库。战斗结束后移除。</p>':card.foe>=0?`<p>${esc(WarCards.enemies[card.foe].name)} 专属，仅敌方可装备。</p>`:card.expedition?`<p>战役限定 · 同名上限 ${card.limit} 张，收入备选区后可换入。</p>`:card.rank?`<p>同名上限 ${card.limit} 张${card.rank===3?'，仅主阵营可携带':''}。</p>`:'<p>衍生牌只能由卡牌效果获得。</p>'}
  ${links.length?`<div class="relations">${card.tokenId?'生成':'来源'}　${links.map(k=>btn(esc(cards[k].name),'inspect',k,'right','sm')).join('')}</div>`:''}
  ${terms.map(k=>`<p><strong>${k}</strong>　${keyword[k]}</p>`).join('')}
- <div class="reference"><h3>原作依据</h3><p>${esc(card.ref)}</p><a href="${esc(src[0])}" rel="noreferrer noopener" target="_blank">${esc(src[1])} ↗</a>${card.flavor?`<blockquote>${esc(card.flavor)}</blockquote>`:''}</div></div></div>`,card.id,null,'cardDetail')
+ ${card.expedition==='status'?`<blockquote>${card.flavor}</blockquote>`:`<div class="reference"><h3>${card.foe>=0?"战役设定 · 敌方原型":card.expedition?"战役设定 · 阵营参考":"原作依据"}</h3><p>${esc(card.ref)}</p><a href="${esc(src[0])}" rel="noreferrer noopener" target="_blank">${esc(src[1])} ↗</a>${card.flavor?`<blockquote>${esc(card.flavor)}</blockquote>`:''}</div>`}</div></div>`,card.id,null,'cardDetail')
 }
 const lens=document.createElement('aside'),tip=document.createElement('div')
 lens.className='lens';tip.className='tip';lens.hidden=tip.hidden=true
@@ -224,7 +226,7 @@ Object.assign(actMap,{
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.filters')&&$('#filtersPanel'))$('#filtersPanel').hidden=true})
 function filterCards(){
  const val=id=>$('#'+id)?.value??'',query=val('q').trim().toLowerCase(),f=val('ff'),cost=val('fc'),r=val('fr'),l=val('fl'),k=val('fk')
- const allCards=desk.fs?pool.filter(c=>desk.fs.includes(c.fi)&&(c.fi===desk.fs[0]||c.rank<3)):all
+ const allCards=desk.fs?pool.filter(c=>desk.fs.includes(c.fi)&&(c.fi===desk.fs[0]||c.rank<3)):albumList()
  const terms=query.split(/\s+/).filter(Boolean)
  const matches=(c,w)=>w==='新卡'||w==='新增'?c.isNew:roles.includes(w)?w===c.role:c.search.includes(w)
  let list=allCards.filter(c=>terms.every(w=>matches(c,w))&&(!f||c.fi===+f)&&(!cost||(cost.endsWith('+')?c.cost>=parseInt(cost):c.cost===+cost))&&(!r||[c.type,c.role].includes(r))&&(!l||l===c.rarity)&&(!k||c.keywords.includes(k)))
@@ -233,32 +235,62 @@ function filterCards(){
  if(sort!=='order')list.sort((a,b)=>(sort==='grade'?b.rank-a.rank:sort==='atk'?b.attack-a.attack:sort==='hp'?b.defense-a.defense:0)||compareCards(a,b))
  return list
 }
-let pageSize=4
+const shelves={base:'基础卡',player:'战役卡',elite:'精英',boss:'首领',hidden:'隐藏首领',relic:'饰品'}
+function albumList(){
+ const p=Campaign.profile,scope=desk.shelf||'base'
+ if(scope==='base')return all
+ return WarCards.extra.filter(c=>c.expedition===scope&&Voyage.unlocked(p,c)&&(c.foe<0||!$('#foeFilter')?.value||c.foe===+$('#foeFilter').value))
+}
+function albumScope(scope){
+ if(!Object.hasOwn(shelves,scope)||screen!=='album')return
+ desk.shelf=scope
+ $('#q').value=''
+ for(const el of $$('.filters select'))el.value=''
+ $$('.albumTabs button').forEach(b=>b.setAttribute('aria-pressed',String(scope===b.dataset.val)))
+ const enemy=$('#foeFilter'),foes=WarCards.enemies.filter(e=>e.tier===scope&&Campaign.profile.defeated.includes(e.root))
+ enemy.innerHTML='<option value="">全部敌人</option>'+foes.map(e=>`<option value="${e.i}">${e.name}</option>`).join('')
+ enemy.hidden=!foes.length
+ $('#ff').hidden=scope==='relic'||foes.length>0
+ $('.refineToggle').hidden=$('#sort').hidden=scope==='relic'
+ $('#filtersPanel').hidden=true
+ $('#q').placeholder=scope==='relic'?'搜索饰品或效果':'卡名 / 关键词'
+ paintCatalog(true)
+}
+actMap.albumScope=albumScope
 function paintCatalog(scroll=false){
  if(desk.fs)return paintRack(scroll)
- const list=filterCards(),pages=Math.max(1,Math.ceil(list.length/pageSize))
- desk.page=clamp(desk.page,1,pages)
- const start=(desk.page-1)*pageSize
- $('#total').textContent=list.length+' 张'
+ const relic=desk.shelf==='relic',q=$('#q').value.trim(),p=Campaign.profile
+ const list=relic?ExpeditionFight.relics.filter(t=>p.seen.includes(t.id)&&(t.name+t.text+t.rarity).includes(q)):filterCards()
+ const scroller=$('#cardscroll'),grid=$('#grid')
+ grid.classList.toggle('relicAlbum',relic)
+ $('#total').textContent=list.length+(relic?' 件':' 张')
  $('#matches').textContent='共 '+list.length+' 张'
+ $('#albumHint').textContent=({base:'点击查看详情',player:'按主战阵营解锁',relic:'只收录已发现的饰品'})[desk.shelf]||'只展示已击败的敌人'
  updateTabs()
- $('#pages').innerHTML=`${glyph('left','page','上一页',Math.max(1,desk.page-1))}<button data-act="jumpPage" title="跳转页码" class="mono">${desk.page} / ${pages}</button>${glyph('right','page','下一页',Math.min(pages,desk.page+1))}`
- $$('.costRail button').forEach(b=>b.classList.toggle('picked',b.dataset.val===$('#fc').value))
- $('#grid').innerHTML=list.slice(start,start+pageSize).map(c=>cardFace(c,{mode:'collect',action:'inspect'})).join('')||'<p class="empty">没有符合条件的卡牌，试试重置筛选。</p>'
- if(scroll)$('#cardscroll').scrollTop=0
- 
- $('#bottomPages').hidden=true
+ grid.innerHTML=''
+ if(scroll)scroller.scrollTop=0
+ let n=0
+ const append=()=>{
+  if(n>=list.length)return
+  const batch=list.slice(n,n+24)
+  n+=batch.length
+  grid.insertAdjacentHTML('beforeend',batch.map(c=>relic?Campaign.relicBox(c):cardFace(c,{mode:'collect',action:'inspect'})).join(''))
+ }
+ if(!list.length)grid.innerHTML='<p class="empty">'+(relic?'战役中发现饰品后即可在此查看。':desk.shelf!=='base'&&!albumList().length?'击败对应的敌人后，即可在此查阅整套专属牌。':'没有符合条件的卡牌。')+'</p>'
+ else append()
+ scroller.onscroll=()=>{if(scroller.scrollTop+scroller.clientHeight+800>=scroller.scrollHeight)append()}
+ scroller.onkeydown=e=>{if(e.key==='End'&&n<list.length){e.preventDefault();append();scroller.scrollTop=scroller.scrollHeight}}
 }
 let albumBack='home'
 function openDesk(data=null){
- pageSize=8
+
  desk=data?{...data,fs:[...data.fs],ids:[...data.ids],page:1,style:data.style||0,dirty:false}:{ids:[],page:1}
  setPage(data?'editor':'album')
  if(data)return openRack()
  app.innerHTML=pageHeader('卡牌收录册','CARD CATALOGUE',albumBack,btn('资料出处','sources','','book','sm'))+
- `<div class="desk"><section class="catalog">${packFilter()}
- <div class="row gridHead"><b id="total"></b><small>点击卡牌查看详情</small><div class="row" id="pages"></div><span class="spacer"></span><select id="sort" aria-label="排序"><option value="">默认顺序</option><option value="cost">费用升序</option><option value="grade">等级优先</option><option value="atk">攻击力</option><option value="hp">血量</option><option value="order">收录顺序</option></select></div>
- <div id="cardscroll"><div id="grid"></div><div id="bottomPages" class="row" hidden></div></div></section></div>`
+ `<nav class="albumTabs" aria-label="收录范围">${Object.entries(shelves).map(([k,label])=>`<button aria-pressed="${k==='base'}" ${actAttr('albumScope',k)}>${label}</button>`).join('')}<span class="spacer"></span>${btn('解锁进度','jProgress','','star','sm')}</nav><div class="desk"><section class="catalog">${packFilter().replace('<span class="spacer">','<select id="foeFilter" aria-label="已击败的敌人" hidden></select><span class="spacer">')}
+ <div class="row gridHead"><b id="total"></b><small id="albumHint">点击卡牌查看详情</small><span class="spacer"></span><select id="sort" aria-label="排序"><option value="">默认顺序</option><option value="cost">费用升序</option><option value="grade">等级优先</option><option value="atk">攻击力</option><option value="hp">血量</option><option value="order">收录顺序</option></select></div>
+ <div id="cardscroll" tabindex="0"><div id="grid"></div></div></section></div>`
  const filter=()=>{desk.page=1;paintCatalog(true)}
  $('#q').oninput=filter
  for(let t of $$('.filters select,#sort'))t.onchange=filter
@@ -346,7 +378,7 @@ Object.assign(actMap,{
  },
  editFi:()=>startSelect(desk),
  resetFilter(){for(let el of $$('.filters input,.filters select:not(#sort)'))el.value='';desk.page=1;paintCatalog(true)},
- page(n){desk.page=+n;paintCatalog(true)},next(){actMap.page(desk.page+1)},prev(){actMap.page(desk.page-1)},
+
  cardAdd:id=>adjust(id,1),deckPlus:id=>adjust(id,1),deckMinus:id=>adjust(id,-1),
  tray(){
   const panel=$('.deckbar');if(!panel)return

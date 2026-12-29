@@ -178,6 +178,116 @@ function actor(g,fi,variant,x,y,size,base,light,accessory='人'){
  if(accessory==='旗')poly(base,-13,13,-26,16,-44,9,-57,11,-42,12,-26,21,-12,18)
  c.restore()
 }
+// 专属牌画采用方幅像素画布。透视地面、城市剪影、战术符号和人物按卡牌种子分别布置。
+function expeditionPrint(card,seed){
+ const g=pixels(152,152,seed),{c,rnd,rand,one,glow,star,poly,rect,path,line,pt,oval,diamond,cog,ring,wash,mist}=g
+ const fi=card.fi,theme=card.accent,team=factions[fi].color
+ const warm=['#fac46d','#faf1b3','#f58c70','#b1e6ff','#ffbc9a','#9d92ff','#96f3c6']
+ const accent=hue(theme,one(warm),.09+rand()*.24),brass=one(warm),paper=hue(accent,'#fff8ce',.72)
+ const tint=hue(team,accent,card.foe>=0?.82:.48)
+ const dark=hue('#070817',tint,.06),night=hue(dark,tint,.2),stone=hue(night,tint,.3),lit=hue(tint,'#fff0be',.25)
+ const peak=card.rank===3,x=rnd(26,126),y=rnd(26,49),phase=rand()*6,mark=({人:'眼',队:'旗',盔:'面',甲:'盾'})[card.emblem]||card.emblem
+ const kind=card.foe>=0?WarCards.enemies[card.foe].id.split('2')[0]:null
+ const bg=({dawn:5,shi:12,town:4,ahab:4,lei:8,ricardo:12,hana:13,yan:7,xiao:5,kromer:6,dong:1,hunt:10,valen:8,matthias:12,callisto:7,bird:10,white:6,priest:11,librarian:7,ensemble:11,silence:12,head:13})[kind]??fi
+ wash(0,152,dark,stone,night,dark)
+ glow(x,y,75,lit,.8,'lighter');mist(130,0,0,151,96,[accent+'aa',lit+'88',paper+'56'])
+ // 月轮、钟盘、浮灯、折跃环。
+ const lunar=one([0,1,2,3])
+ const q=peak?25:rnd(12,22)
+ if(lunar===0||bg===10){
+  oval(x,y,q,q,paper);oval(x+5,y-6,q-1,q-1,night);glow(x,y,39,lit,.21,'lighter')
+ }else if(lunar===1||bg===2){
+  cog(x,y,q,16,night,lit,phase);ring(x,y,q-5,accent)
+  for(let i=0;i<12;i++){let t=i*TAU/12;line(x+cs(t)*(q-4),y+sn(t)*(q-4),x+cs(t)*(q-7),y+sn(t)*(q-7),paper)}
+  line(x,y,x+q*.45,y-q*.3,paper,2);line(x,y,x-4,y-q*.82,accent)
+ }else{
+  glow(x,y,45,brass,.55,'lighter');ring(x,y,q,paper);ring(x,y,q+3,lit)
+  star(x,y,paper,q*.32);for(let i of [-1,1])diamond(x+i*q,y,2,6,paper)
+ }
+ for(let i=0;i<23;i++)rect(rnd(-24,143),rnd(1,76),rnd(15,39),rnd(1,3),one([night,stone,lit])+'4a')
+ for(let i=-4;i<152;){
+  const w=rnd(6,17),h=rnd(27,73),top=100-h
+  rect(i,top,w,h,night);rect(i+1,top+1,w-2,h,stone)
+  if(bg===5||bg===6||bg===10)poly(night,i-3,top+3,i+w*.5,top-11,i+w+3,top+3)
+  else line(i+2,top,i+2,top-rnd(1,10),night)
+  for(let a=i+2;a<i+w-1;a+=4)for(let b=top+4;b<89;b+=6)rect(a,b,2,3,one([dark,night,night,accent,brass])+'bb')
+  i+=w+1
+ }
+ const backdrop=pixels(128,70,seed+35)
+ setting(backdrop,bg,dark,night,stone,lit,paper,accent,mark)
+ c.globalAlpha=.8;c.drawImage(backdrop.canvas,-8,20,168,92);c.globalAlpha=1
+ wash(82,152,dark+'00',night,dark)
+ for(let i=-6;i<=6;i++)line(76+i*5,91,76+i*33,151,stone+'94')
+ for(let v of [94,98,104,113,126,144])rect(0,v,152,1,stone+'80')
+ for(let i=0;i<75;i++)rect(rnd(-12,151),rnd(90,151),rnd(3,14),1,one([brass,accent,paper,stone])+'41')
+ const facing=seed%2?1:-1,cx=76+facing*rnd(-4,5),cy=card.unit?64:74
+ const flash=peak?brass:accent
+ glow(cx,cy,69,flash,.52,'lighter')
+ // 环形刻印。同色命令与反制通过不同的边缘轮廓区分。
+ if(!card.unit||peak){
+  const sp=peak?12:8,rad=rnd(45,55)
+  for(let i=0;i<sp;i++){
+   const a=phase+i*TAU/sp,r=rad+rnd(-4,7),u=cx+cs(a)*r,v=cy+sn(a)*r
+   line(cx+cs(a)*(r*.84),cy+sn(a)*(r*.84),u,v,lit+'ae')
+   if(card.type==='反制')diamond(u,v,2,5,paper)
+   else star(u,v,peak?paper:lit,1)
+  }
+  for(let j=0;j<5;j++){
+   const a=phase+j*TAU/5
+   ring(cx,cy,rad,lit+'dd',rad,a,a+.78);ring(cx,cy,rad+2,paper+'9d',rad+2,a+.19,a+.73)
+  }
+ }
+ for(let i=0;i<10;i++){
+  const u=rnd(4,151),v=rnd(14,143)
+  line(u,v,u+facing*rnd(10,32),v-rnd(5,21),one([brass,lit,accent])+'5c')
+ }
+ c.save()
+ if(facing<0){c.translate(152,0);c.scale(-1,1)}
+ if(card.unit){
+  const squad=card.art==='队'||card.rank===3||seed%6===0,backTint=hue(stone,brass,.13)
+  if(squad){
+   actor(g,bg,seed^33,17,76,1.2,backTint,lit,'盔')
+   actor(g,bg,seed^8,133,70,1.4,backTint,lit,'人')
+  }
+  const held=!'人队盔甲'.includes(card.art)
+  const px=held?rnd(39,59):rnd(64,88),py=rnd(43,59)
+  if(!squad||peak)symbol(g,mark,116,36,.77,stone,lit,paper,seed)
+  glow(px,py,41,dark,.5)
+  c.save();c.translate(px,py);c.rotate((rand()-.5)*.25)
+  actor(g,bg,seed-(seed%2),0,0,held?2.14:2.62,accent,paper,card.art);c.restore()
+  const k=held?card.art:mark
+  glow(105,90,50,dark,.73)
+  symbol(g,k,held?100:111,rnd(76,94),held?1.74:1.1,flash,lit,paper,seed)
+  if(card.role==='机动')for(let j=0;j<5;j++){const a=rnd(97,133);line(1,a,80,a-28,lit+'7c',1)}
+ }else{
+  if(card.type==='反制'){
+   for(let i of [-1,1])for(let j=0;j<3;j++){
+    const a=18+j*11
+    path(flash+'c2',76+i*(57-j*3),a,76+i*(67-j*4),76,76+i*(57-j*3),152-a)
+   }
+  }else{
+   for(let i=0;i<5;i++){const a=rnd(9,121);poly(peak?brass+'48':lit+'40',0,a+15,80,a-4,15,a+26)}
+  }
+  oval(76,121,47,6,dark+'88')
+  glow(76,74,62,dark,.72)
+  c.save();c.translate(76,75);c.rotate((rand()-.5)*.37)
+  symbol(g,mark,0,0,1.92,accent,lit,paper,seed);c.restore()
+ }
+ c.restore()
+ wash(111,152,dark+'00',dark+'60',dark+'df')
+ const flare=rnd(20,130)
+ glow(flare,107,29,flash,.46,'lighter')
+ for(let i=0;i<(peak?54:24);i++){
+  const u=rnd(0,152),v=rnd(34,147),s=one([1,2,3]),tone=one([brass,accent,paper,lit])
+  line(u,v,u+facing*s,v-s,tone+'b7')
+ }
+ for(let j=0;j<card.rank+1;j++){
+  const a=rnd(8,143),b=rnd(34,137)
+  star(a,b,paper,one([1,2]));glow(a,b,12,lit,.62,'lighter')
+ }
+ return g.canvas.toDataURL()
+}
+
 function illustration(card){
  const alt=Skins.cardArt(card);if(alt)return alt
  if(artMemo.has(card.id))return artMemo.get(card.id)
@@ -186,7 +296,13 @@ function illustration(card){
   const url=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}))
   printedArt[card.id]='';artMemo.set(card.id,url);return url
  }
- const seed=hash(card.id+card.name),g=pixels(128,70,seed)
+ const seed=hash(card.id+card.name)
+ if(card.expedition){
+  const url=expeditionPrint(card,seed)
+  if(artMemo.size>325){for(let [id,src] of artMemo)if(!src.startsWith('blob:')){artMemo.delete(id);break}}
+  artMemo.set(card.id,url);return url
+ }
+ const g=pixels(128,70,seed)
  const {c,w,h,rnd,one,rand,poly,rect,pt,path,line,ring,diamond,cog,glow,wash,mist,oval,star}=g
  const fi=card.fi,art=card.art,team=factions[fi].color,acc=card.accent
  const color=hue(team,acc,.34),dark=hue('#080711',color,.105),mid=hue('#080b17',color,.38),base=hue('#111523',color,.79)

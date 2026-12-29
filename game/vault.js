@@ -52,7 +52,7 @@ const Vault=(()=>{
   return true
  }
  function door(){
-  return `<div class="vDoor"><button ${actAttr('vault','shop')}>${ico('shop')}商店</button><button ${actAttr('vault','draw')}>${ico('spark')}抽奖</button><button class="vShelfLink" ${actAttr('vault','owned')}>${ico('cards')}我的收藏</button><button title="我的金币 · 闯关获取" ${actAttr('goldHelp')}>${money(db.coins)}</button></div>`
+  return `<div class="vDoor"><button ${actAttr('vault','shop')}>${ico('shop')}商店</button><button ${actAttr('vault','draw')}>${ico('spark')}抽奖</button><button class="vShelfLink" ${actAttr('vault','owned')}>${ico('cards')}我的收藏</button><button title="我的金币 · 战役获取" ${actAttr('goldHelp')}>${money(db.coins)}</button></div>`
  }
  Object.assign(icons,{
   shop:'M3 10v11h18V10M2 10l2-7h16l2 7M2 10q2 5 5 0 2 5 5 0 3 5 5 0 2 5 5 0M7 10l1-7m9 7-1-7M9 21v-6h6v6',
@@ -62,13 +62,14 @@ const Vault=(()=>{
  })
  function radio(i){
   const cover=Skins.items.find(x=>x.id===(i.id==='furnace'?'rail':i.id==='silent'?'table':i.local?'signal':'library'))
-  return `<span class="skinPreview vRecord ${i.id==='furnace'?'redVinyl':i.local?'blueVinyl':''}">${Skins.preview(cover)}<span class="vDisc"><i>${ico(i.id==='silent'?'mute':'note')}</i></span><small>${i.duration?esc(i.duration):'OFF'}</small></span>`
+  const slug=i.id.slice(5),scene=i.id.startsWith('road-')?(WarCards.enemyById[slug]?CityArt.hq(WarCards.enemyById[slug].i):CityArt.floor(Number(slug.slice(-1)))):''
+  return `<span class="skinPreview vRecord ${i.id==='furnace'?'redVinyl':i.local?'blueVinyl':''}">${scene?`<span class="skinPreview"><img alt="" src="${scene}"></span>`:Skins.preview(cover)}<span class="vDisc"><i>${ico(i.id==='silent'?'mute':'note')}</i></span><small>${i.duration?esc(i.duration):'OFF'}</small></span>`
  }
  const preview=i=>i.kind==='music'?radio(i):Skins.preview(i)
  const iconFor={all:'cards',ui:'uniform',card:'decks',hq:'shield',field:'image',music:'note'}
  function label(i){
   if(equipped(i))return `<em>${ico('check')}已装备</em>`
-  if(owned(i))return `<span>${i.local?'本地':i.source==='draw'?'限定':'已拥有'}</span>`
+  if(owned(i))return `<span>${i.local?'本地':i.source==='draw'?'限定':i.source==='pass'?'通行证':'已拥有'}</span>`
   return i.source==='draw'?'抽奖限定':money(i.price)
  }
  function deck(){
@@ -83,7 +84,7 @@ const Vault=(()=>{
   paint()
  }
  function paint(){
-  const cost=btn(money(db.coins),'goldHelp','','','sm vBalance','title="金币来自闯关胜利"')
+  const cost=btn(money(db.coins),'goldHelp','','','sm vBalance','title="金币来自战役胜利"')
   const names={shop:'商店',draw:'抽奖',owned:'我的收藏'}
   app.innerHTML=pageHeader(titles[mode],mode==='shop'?'BOUTIQUE':mode==='draw'?'ASTROLABE':'COLLECTION',returnTo,cost)+
   `<nav class="vTabs" aria-label="藏品菜单">${Object.entries(names).map(([k,v])=>`<button ${actAttr('vault',k)} aria-pressed="${mode===k}">${ico(k==='owned'?'cards':k==='shop'?'shop':'spark')}${v}</button>`).join('')}<span class="spacer"></span>${btn('导入音乐','addTrack','','upload','sm vUpload')}</nav><div id="vBody"></div>`
@@ -107,16 +108,16 @@ const Vault=(()=>{
    if(equipped(i))return btn('已装备','vWear',i.id,'check','vOn','disabled')
    return btn('装备','vWear',i.id,'check','primary')
   }
-  if(i.source==='draw')return ''
-  if(db.coins<i.price)return btn('去闯关','vEarn','','flag','primary')
+  if(i.source==='draw'||i.source==='pass')return ''
+  if(db.coins<i.price)return btn('去战役','vEarn','','flag','primary')
   return btn(detail?'购买并装备':'购买','vBuy',i.id,'shop','primary')
  }
  function hero(i){
   return `<div class="vImage">
    <button title="放大查看" aria-label="查看${esc(i.name)}详情" ${actAttr('vMore',i.id)}>${preview(i)}<span class="vZoom">${ico('expand')}</span></button></div>
-   <div class="vCaption"><div class="vKicker">${kinds[i.kind]}<i></i>${i.local?'本地导入':i.source==='draw'?'抽奖限定':i.source==='free'?'初始收藏':'商店藏品'}</div>
+   <div class="vCaption"><div class="vKicker">${kinds[i.kind]}<i></i>${i.local?'本地导入':i.source==='draw'?'抽奖限定':i.source==='free'?'初始收藏':i.source==='pass'?'战役通行证':'商店藏品'}</div>
     <h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p>
-    ${i.cards?.length?'<small>含 14 张异画，可与其他套装同时装备。</small>':''}
+    ${i.cards?.length?'<small>已解锁 '+Skins.visible(i).length+' / '+i.cards.length+' 张，可同时装备多套。</small>':''}
     ${!owned(i)?`<div class="vPrice">${money(i.price)}${db.coins<i.price?`<small>还差 ${i.price-db.coins} 金币</small>`:''}</div>`:''}
     <div class="vCtas">${i.kind==='music'&&i.id!=='silent'?btn('试听','audition',i.id,'audio'):btn(i.cards?.length||i.kind==='hq'?'查看全套':'查看详情','vMore',i.id,'eye')}${action(i)}${i.local?glyph('trash','removeTrack','移除本地音乐',i.id):''}</div>
    </div>`
@@ -130,21 +131,24 @@ const Vault=(()=>{
   $('#vHero').innerHTML=hero(itemFor(id))
  }
  function gallery(i){
-  const cardsIncluded=i.cards?.length
-  if(!cardsIncluded&&i.kind!=='hq')return `<div class="vCover">${preview(i)}</div>`
-  const title=j=>cardsIncluded?cards[i.cards[j]]?.name:registry[j][1]
+  const isCard=!!i.cards?.length
+  if(!isCard&&i.kind!=='hq')return `<div class="vCover">${preview(i)}</div>`
+  const keys=isCard?Skins.visible(i):factions.map(f=>f.idx)
+  if(!keys.length)return `<div class="vCover vUnseen">${preview(i)}<b>击败对应敌人后，在这里查看异画。</b></div>`
+  const title=j=>isCard?cards[keys[j]].name:registry[j][1]
+  const label=j=>isCard?(WarCards.enemies[cards[keys[j]].foe]?.name||cards[keys[j]].faction):factions[j].name
   const one=j=>Skins.artFor(i,j)
-  const fi=artIndex
+  const fi=artIndex<keys.length?artIndex:0
   return `<div class="vAtlas">
-   <div class="vLargeArt ${cardsIncluded?'vCardIll':'vHqIll'}">
+   <div class="vLargeArt ${isCard?'vCardIll':'vHqIll'}">
     <img src="${one(fi)}" alt="${esc(title(fi))}">${glyph('left','vArtPrev','上一张',i.id)}${glyph('right','vArtNext','下一张',i.id)}
-    <span>${esc(factions[fi].name)} · ${esc(title(fi))} <b>${fi+1} / 14</b></span>
+    <span>${esc(label(fi))} · ${esc(title(fi))} <b>${fi+1} / ${keys.length}</b></span>
    </div>
-   <div class="vThumbs">${factions.map((f,j)=>`<button ${actAttr('vArt',i.id+'|'+j)} title="${esc(f.name+' · '+title(j))}" aria-pressed="${fi===j}"><img loading="lazy" src="${one(j)}" alt="${esc(title(j))}"></button>`).join('')}</div></div>`
+   <div class="vThumbs">${keys.map((k,j)=>`<button ${actAttr('vArt',i.id+'|'+j)} title="${esc(label(j)+' · '+title(j))}" aria-pressed="${fi===j}"><img loading="lazy" src="${one(j)}" alt="${esc(title(j))}"></button>`).join('')}</div></div>`
  }
  function details(id){
   const i=itemFor(id)
-  if(!i||revealing)return
+  if(!i||revealing||i.source==='pass'&&!owned(i))return
   Music.stopPreview()
   artIndex=0
   const canBuy=!owned(i)&&i.source==='shop'
@@ -158,7 +162,9 @@ const Vault=(()=>{
  function art(id,n){
   const i=itemFor(id),box=$('#vGallery')
   if(!box||!i)return
-  artIndex=(n+14)%14;box.innerHTML=gallery(i)
+  const size=i.kind==='hq'?factions.length:Skins.visible(i).length
+  if(!size||!Number.isInteger(n))return
+  artIndex=(n%size+size)%size;box.innerHTML=gallery(i)
  }
  function spend(id){
   const i=itemFor(id)
@@ -182,7 +188,7 @@ const Vault=(()=>{
   actMap.campaign()
  }
  function goldHelp(){
-  modal('闯关金币',`<div class="vBalanceView">${money(db.coins)}</div><p class="asktext">在「AI 对决 → 闯关模式」里，每次过关都能获得金币。首通奖励更高，已通过的关卡也能反复挑战。</p><p class="sub">金币只用于购买或抽取外观和音乐。金币、进度与藏品保存在当前浏览器。</p><div class="actionline">${btn('返回','dismiss')}${btn('去闯关','vEarn','','flag','primary')}</div>`,'COINS',null,'small')
+  modal('战役金币',`<div class="vBalanceView">${money(db.coins)}</div><p class="asktext">在「AI 对决 → 战役模式」里，战役结束时会按照战绩获得金币。经验可提升通行证等级，领取额外金币和藏品。</p><p class="sub">金币只用于购买或抽取外观和音乐。金币、进度与藏品保存在当前浏览器。</p><div class="actionline">${btn('返回','dismiss')}${btn('去战役','vEarn','','flag','primary')}</div>`,'COINS',null,'small')
  }
 
  const probability=n=>n?(100/n).toFixed(2).replace(/\.?0+$/,'')+'%':'已集齐'
@@ -194,7 +200,7 @@ const Vault=(()=>{
    <div class="vMachine">
     <figure><img src="${machine}" alt="金色书签在黄铜星盘中飘动"><i></i><b></b></figure>
     <div class="vRoll">
-     ${left?`<div class="vRollButtons">${roll(1)}${left>=3?roll(3):''}</div>${db.coins<price?`<p>还差 ${price-db.coins} 金币 <button class="textbtn" data-act="vEarn">去闯关 ${ico('go')}</button></p>`:'<p>只用闯关金币，每次必得一件未拥有的限定藏品。</p>'}`:`<h3>本期限定藏品已全部集齐</h3>${btn('查看收藏','vault','owned','cards','primary')}`}
+     ${left?`<div class="vRollButtons">${roll(1)}${left>=3?roll(3):''}</div>${db.coins<price?`<p>还差 ${price-db.coins} 金币 <button class="textbtn" data-act="vEarn">去战役 ${ico('go')}</button></p>`:'<p>只用战役金币，每次必得一件未拥有的限定藏品。</p>'}`:`<h3>本期限定藏品已全部集齐</h3>${btn('查看收藏','vault','owned','cards','primary')}`}
     </div>
    </div>
    <aside class="vPool">

@@ -190,7 +190,10 @@ function register(c){
  c.search=[c.name,c.faction,c.type,c.role,c.group,c.way,c.desc,c.ref].join(' ').toLowerCase()
  c.play=c.abilities.filter(a=>a.when==='E'||a.when==='O')
  c.picks=c.play.filter(a=>pick.includes(a.mode)).map(a=>a.mode)
- cards[c.id]=c;all.push(c)
+ cards[c.id]=c
+ // 战役图鉴另存。联机、普通构筑与旧版图集的顺序始终只取基础卡。
+ if(c.expedition)return c
+ all.push(c)
  origin[c.name]=c
 }
 
@@ -239,6 +242,7 @@ function deckProblem(deck,strict=false){
  for(const key of deck.ids){
   const c=typeof key==='string'&&cards[key]
   if(!c)return '含有未知卡牌'
+  if(c.expedition)return '战役专属牌不能用于普通构筑'
   if(!c.limit)return '衍生牌只能由效果获得'
   if(!deck.fs.includes(c.fi))return c.name+' 不属于所选阵营'
   if(c.fi!==deck.fs[0]){
@@ -279,7 +283,7 @@ function headquarters(s,p){return {p,id:nextId(s),key:'HQ',hp:20,hq:true,immune:
 function stats(s,u){
  if(!u)return null
  const imm=u.immune>0&&u.immune>=s.turn
- if(u.hq)return {atk:0,baseHp:20,fee:0,guard:false,armor:0,imm,hq:true,role:'总部',flags:{}}
+ if(u.hq)return {atk:0,baseHp:u.baseHp||20,fee:0,guard:false,armor:0,imm,hq:true,role:'总部',flags:{}}
  const friends=units(s,u.p),c=cards[u.key],aura=friends.reduce((t,o)=>t+(o.muted?0:cards[o.key].aura),0)
  const coop=u.coop.length>0&&friends.some(o=>o!==u&&o.coop.length)
  let f={...u.flags}
@@ -375,6 +379,7 @@ function finish(s,winner,reason){
 }
 function check(s){
  if(s.phase==='over')return true
+ if(s.journey)ExpeditionFight.survive(s)
  const a=hq(s,0).hp<=0,b=hq(s,1).hp<=0
  if(a||b){finish(s,a&&b?-1:a?1:0,a&&b?'双方总部同时陷落':'总部陷落');return true}
  return false
@@ -401,12 +406,13 @@ function newGame(ds,opt={}){
  const s={phase:'swap',winner:null,reason:'',turn:0,serial:0,hiddenSequence:0,seed,log:[],front:[],p:[],version:0,queue:[]}
  s.first=s.active=opt.first??(random(s)<.5?0:1)
  ds.forEach((d,p)=>{
-  const err=validate(d)
+  const err=opt.journey?ExpeditionFight.problem(d,p,opt.journey):validate(d)
   if(err)throw Error(err)
   s.p[p]={fs:[...d.fs],back:[headquarters(s,p)],hand:[],deck:shuffle(d.ids,()=>random(s)),fatigue:0,round:0,ready:false,ap:1,cap:1,reserved:0}
  })
  draw(s,0,s.first===0?4:5);draw(s,1,s.first===1?4:5);s.log=[]
  say(s,-1,who(s.first)+'先手 · 每方可换牌一次','start')
+ if(opt.journey)ExpeditionFight.prepare(s,opt.journey)
  return s
 }
 function replace(s,p,ids){
@@ -420,6 +426,7 @@ function replace(s,p,ids){
  say(s,p,'完成起手换牌 · '+tossed.length+' 张','swap')
  if(s.p.every(pl=>pl.ready)){
   s.phase='play'
+  if(s.journey?.difficulty>=5)ExpeditionFight.panic(s)
   begin(s,s.first)
  }
  return true
@@ -432,7 +439,9 @@ function captureWhen(s,u,when,pairedActive=stats(s,u).coop){
  return normal.length||paired.length?{normal,paired}:null
 }
 function hit(s,u,amount,useArmor,source,headquartersAttack=false){
- const a=stats(s,u),n=a.imm?0:max(0,amount-(useArmor?a.armor:0))
+ const a=stats(s,u)
+ let n=a.imm?0:max(0,amount-(useArmor?a.armor:0))
+ if(n&&u.hq&&s.journey)n=ExpeditionFight.shield(s,u,n)
  if(n){
   u.hp-=n
   say(s,u.p,label(u)+' −'+n+' 血量'+(useArmor&&a.armor?'（重甲抵消 '+min(a.armor,amount)+'）':''),'hurt',u.id,n,u.key,source?.id,{hp:u.hp,armor:useArmor?min(a.armor,amount):0})
@@ -446,6 +455,8 @@ function hit(s,u,amount,useArmor,source,headquartersAttack=false){
 }
 function health(s,u,n,via=''){
  const before=u.hp
+ if(s.journey&&u.hq)n=max(0,min(n,(u.baseHp||20)-before))
+ if(!n)return
  u.hp+=n
  say(s,u.p,label(u)+' +'+n+' 血量（'+before+' → '+u.hp+'）','heal',u.id,n,u.key,0,{hp:u.hp,via})
 }
@@ -457,6 +468,7 @@ function retreat(s,u){
  else{say(s,u.p,label(u)+' 返回手牌','retreat',u.id,0,u.key);give(s,u.p,u.key,true)}
 }
 function suppress(s,u){
+ if(u.hq)return
  const c=cards[u.key]
  u.buff=u.immune=u.until=u.sink=u.trem=u.burst=u.cheap=0
  u.muted=true;u.flags={};u.coop=[];u.hp=min(u.hp,c.defense)
@@ -500,7 +512,12 @@ function applyOp(s,p,c,source,u,op,aid=null){
  if(u.hq&&!'DXHIO'.includes(k))return
  const f=u.flags
  switch(k){
-  case 'D':case 'X':hit(s,u,n,k==='X',source);return
+  case 'D':case 'X':
+   if(c.expedition==='status'&&u.hq&&u.p===p){
+    u.hp-=n
+    say(s,p,'恐慌 · 总部 −'+n+' 血量','hurt',u.id,n,u.key,0,{hp:u.hp,armor:0})
+   }else hit(s,u,n,k==='X',source)
+   return
   case 'P':u.buff+=n;break
   case 'U':u.buff-=n;break
   case 'H':health(s,u,n,c.type==='反制'?c.id:'');return
@@ -575,6 +592,7 @@ function counters(s,p,when,ctx){
   const recipient=matched.some(a=>a.mode==='t')?ctx.t:null
   say(s,p,'反制触发 · '+c.name+(recipient?' → '+label(recipient):''),'counter',recipient?.id??ctx.x?.id,0,item.key,recipient?ctx.x?.id:0)
   resolve(s,p,c,matched[0].when,null,ctx)
+  if(s.journey)ExpeditionFight.pulse(s,p,'counter',null,c)
   // 同一击可有多张安瓿，按激活顺序一次结完，再统一判定阵亡和亡语。
   if(!ctx.pending)settle(s)
   if(s.phase==='over')break
@@ -594,7 +612,10 @@ function settle(s){
  let guard=0
  while(s.queue.length&&guard++<500){
   const item=s.queue.shift(),x=item.x?find(s,item.x):null
-  if(item.type==='D')trigger(s,item.u,'D',{near:item.near})
+  if(item.type==='D'){
+   trigger(s,item.u,'D',{near:item.near})
+   if(s.journey)ExpeditionFight.pulse(s,item.u.p,'death',item.u)
+  }
   else if(item.type==='H')resolve(s,item.u.p,cards[item.u.key],'H',item.u,{x,near:item.near,capture:item.capture})
   else if(item.type==='Z'||item.type==='XZ')counters(s,item.p,item.type,{x,t:hq(s,item.p)})
   else trigger(s,find(s,item.id),item.type,{x})
@@ -610,6 +631,7 @@ function begin(s,p){
  me.ap=me.cap;me.reserved=0
  for(const u of units(s,p)){u.moves=u.hits=0}
  say(s,p,'第 '+me.round+' 回合 · 行动点 '+me.ap+'/'+me.cap,'turn',0,0,'',0,{round:me.round,cap:me.cap})
+ if(s.journey)ExpeditionFight.pulse(s,p,'turn')
  draw(s,p);settle(s)
  for(const u of units(s,p)){if(s.phase==='over')break;trigger(s,u,'S');settle(s)}
 }
@@ -645,6 +667,7 @@ function fight(s,u,v){
  if(fc.can&&!fc.ambush)hit(s,u,b.atk,true,v)
  const emergency=!v.hq&&dealt>0&&v.hp<=0&&s.p[v.p].hand.some(i=>i.armed&&cards[i.key].abilities.some(onHitHeal))
  if(emergency)counters(s,v.p,'Y',{x:u,t:v,pending:v})
+ if(s.journey&&dealt)ExpeditionFight.pulse(s,u.p,v.hq?'breach':v.hp<=0?'kill':'strike',u)
  settle(s)
  if(s.phase==='over')return
  // 同次总部受击、失血的反制已合并按激活顺序结算。免疫时只有受击条件。
@@ -670,6 +693,7 @@ function play(s,p,a){
   const u=soldier(s,p,c.id)
   me.back.splice(a.at,0,u)
   say(s,p,'部署「'+c.name+'」','deploy',u.id,c.cost,c.id,0,{at:a.at,actor:fieldRecord(u),targets:[...a.targets]})
+  if(s.journey)ExpeditionFight.pulse(s,p,'deploy',u,c)
   trigger(s,u,'E',a);settle(s)
   if(s.phase==='over')return
   for(let other of units(s,p)){
@@ -680,7 +704,10 @@ function play(s,p,a){
  }else{
   say(s,p,'使用「'+c.name+'」','order',a.targets?.[0],c.cost,c.id,0,{targets:[...a.targets]})
   counters(s,1-p,'C',{})
-  if(s.phase!=='over')resolve(s,p,c,'O',null,a)
+  if(s.phase!=='over'){
+   resolve(s,p,c,'O',null,a)
+   if(s.journey)ExpeditionFight.pulse(s,p,'order',null,c)
+  }
  }
  settle(s)
 }
@@ -691,6 +718,7 @@ function execute(s,p,a){
   let u=find(s,a.id),me=s.p[p],fee=stats(s,u).fee
   me.ap-=fee;u.moves++;me.back.splice(me.back.indexOf(u),1);s.front.splice(a.at,0,u)
   say(s,p,label(u)+' 进入前线','move',u.id,fee,u.key,0,{line:'front',at:a.at})
+  if(s.journey)ExpeditionFight.pulse(s,p,'move',u)
   trigger(s,u,'M');settle(s)
   if(s.phase!=='over')counters(s,1-p,'T',{x:u})
  }else play(s,p,a)
@@ -715,6 +743,7 @@ function act(s,p,a){
 function view(s,seat,from=0){
  const copy=x=>JSON.parse(JSON.stringify(x))
  return {phase:s.phase,winner:s.winner,reason:s.reason,turn:s.turn,first:s.first,active:s.active,version:s.version,
+  ...(s.journey?{journey:copy(s.journey)}:{}),
   front:copy(s.front),log:copy(s.log.slice(from)),p:s.p.map((m,p)=>{
    const own=p===seat,hand=own?copy(m.hand):[]
    // 在自己的视图中仅保留手中反制的激活顺序，隔离对局内部的序号。
@@ -808,7 +837,7 @@ function searchState(v){
 }
 function copyForSearch(s){
  const clone=u=>({...u,coop:[...u.coop],flags:{...u.flags}})
- return {...s,queue:[],front:s.front.map(clone),p:s.p.map(m=>({...m,deck:m.deck.slice(),back:m.back.map(clone),hand:m.hand.map(i=>({...i}))}))}
+ return {...s,...(s.journey?{journey:{...s.journey,uses:{...s.journey.uses}}}:{}),queue:[],front:s.front.map(clone),p:s.p.map(m=>({...m,deck:m.deck.slice(),back:m.back.map(clone),hand:m.hand.map(i=>({...i}))}))}
 }
 function estimate(s,p){
  if(s.phase==='over')return s.winner===p?100000:s.winner<0?0:-100000
@@ -941,7 +970,1017 @@ function think(v,p,depth=1){
  }
  return bestA
 }
-return {factions,keyword,keys,roleNames,roleDesc,gameName,attr,timing,targetNames,statText,coopText,coopLines,cards,all,origin,pool,roles,refs,rng,shuffle,deckProblem,validate,addProblem,countBy,compareCards,who,units,entities,find,hq,row,occupied,near,label,stats,guards,attackTargets,preview,candidates,assignments,moves,blocked,newGame,act,view,expireTurn,features,build,think,swapAI}
+// 战役卡在基础牌全部登记后才编译。每组十个意象、两套战术、独有终招。
+// 名称、规则、插画索引和解锁组都由固定编号决定，随机种子只控制局内抽取。
+const WarCards=(()=>{
+ const player=[
+ ['深层收容','收容部 黄昏 白箱 黑潮 逆时 告解 破舱 暗室 无光 熔芯','笼钟眼锁柱翼书门灯爆','contain','sorrow','终夜熔断','gD3.dD.hH2','下班铃响过三次，最底层的门仍然亮着。'],
+ ['白塔急救','无菌 镜池 翠滴 切除科 增殖 回生 绿室 移植 舱外 原液','药眼滴针瓶心镜管盾叶','medic','wall','整城灌注','fN2.hH4','急救箱上写着一个陌生人的姓名。'],
+ ['黄金账本','分针 赊时 停摆 税局 锈钟 倒数 夜漏 典当 时砂 迟刻','钟沙秤轮齿锁纸石链楼','clock','tax','日落之前','gT3,E.dM,P2,D','所有欠条都在同一分钟到期。'],
+ ['零号兽群','荒原 冲锋 猎场 犄角 角笛 赤砂 兔穴 兽栏 鹿群 犀阵','枪旗靶角弓弹门甲电盾','rush','chorus','整编突围','fQ,P2.cF','孵化室里，新的号码正穿上旧的制服。'],
+ ['蓝线余波','零站 断轨 蓝缝 清扫组 穿梭 归位 裂口 尾厢 折跃 越界','车轨刃门闸轮镜电刀网','warp','rush','末车不停靠','pL.dD2','站台时钟还没有走完第一秒。'],
+ ['深宅暗局','朱门 黑兽 玉玺 竹影 分家 墨契 花楼 鳞甲 龙庭 绣幕','门爪石刀灯卷花甲剑叶','ambush','chorus','庭前问罪','iV,F,N2.eB','后院的梅树比族谱还要年长。'],
+ ['无垢教区','纯血 巡礼 白铁 熏香 戒律 审判 钉痕 殉道 圣坛 焚书','滴旗锤烛书秤钉心柱焰','nail','wall','最后的告解','gC,D2.kD2','他们把没有响应的机械也记入了罪册。'],
+ ['密藏书层','尘封 残页 禁阅 索引 接待室 卷首 墨迹 余光 编目 闭馆','书纸锁笔门卷瓶灯卡钟','page','sorrow','未装订的明天','dD3,P2.rS3','有一页没有页码，也不肯被装订。'],
+ ['五指夜会','拇印 指令 复仇簿 环形 黑市 缄默 弹匣 家纹 画框 血契','枪信书环街锁弹旗框滴','ammo','revenge','五席表决','eC,Z.fP','五枚封蜡，只有四种颜色。'],
+ ['沿线追索','车窗 罪痕 黄枝 巴士 钟面 燃料 远征 镜廊 先遣 回程','车链树轨钟焰旗镜枪门','chorus','clock','引擎全开','dM2,P3.fM','车票背面，铅笔圈出了从未抵达的终点。'],
+ ['雷雨荒丘','雾谷 墓园 风暴 管家 灰鬃 血亲 斜窗 碎镜 雷云 空棺','月棺电烛刀信框镜波锁','sorrow','hunt','山庄永不安眠','gS3,D2.dD','门已经落锁，走廊上却又传来马蹄声。'],
+ ['猩红长夜','巡游 月宴 面具 血亲 玫瑰 轮舞 红帐 盛装 棘冠 终场','旗杯面滴花轮门甲刺月','blood','medic','红月返场','fN2,R2.kD2','太阳升起之前，最后一场游行必须出发。'],
+ ['夜路同盟','巷尾 拾荒 雇佣 雨棚 旧街 铁皮 刀铺 夜市 霓虹 晨班','街镐信灯楼盾刃碗电钟','rush','ambush','全街熄灯','fV,Q.dD2','灯一盏接一盏地熄灭，正好为他们让路。'],
+ ['高墙内外','翼下 公证 庭审 环港 金库 访客 检疫 工坊 巡塔 边界','翼纸秤车锁卡针齿楼闸','wall','tax','普遍豁免','hO,H3.fA','审批通过的那天，街道已经被整片移走。']
+ ]
+ // 资料页仅在玩家主动点击卡牌详情中的链接时打开。编号按 9 名精英、9 名首领和隐藏首领两阶段排列。
+ const wiki={R:'libraryofruina',B:'limbuscompany',C:'lobotomycorporation'}
+ const enemyRefs=[
+  ["R","Dawn_Office","黎明事务所"],
+  ["R","Shi_Association","四协会"],
+  ["B","Tomerry","汤玛利"],
+  ["B","Ahab","亚哈"],
+  ["B","Lei_Heng","雷横"],
+  ["B","Canto_V%3A_The_Evil_Defining/Story_Episodes/Part_II","里卡多与理发券"],
+  ["R","Hana_Association","一协会"],
+  ["R","Yan","阳"],
+  ["R","Xiao","邵"],
+  ["B","Kromer/Enemy","克罗莫"],
+  ["B","Farmwatch","东朗与空穗"],
+  ["B","The_Wild_Hunt","狂猎"],
+  ["B","Valencina","瓦伦希娜"],
+  ["B","Matthias","马蒂亚斯"],
+  ["B","Callisto","卡利斯托"],
+  ["C","Apocalypse_Bird","天启鸟"],
+  ["C","WhiteNight/Apostles","白夜与使徒"],
+  ["B","The_Priest","神父"],
+  ["R","Angela","安吉拉"],
+  ["R","Reverb_Ensemble","残响乐团"],
+  ["R","The_Black_Silence","漆黑噤默"],
+  ["R","The_Final_Reception","最终接待"],
+  ["R","Angela","安吉拉"],
+  ["R","The_Reverb_Ensemble_Distorted","扭曲残响乐团"],
+  ["R","The_Black_Silence_%28Reception%29","漆黑噤默接待"],
+  ["R","The_Final_Reception","最终接待"]
+ ].map(([game,path,title])=>['https://'+wiki[game]+'.wiki.gg/wiki/'+path,title+' · Wiki'])
+ // 代号 / 名称 / 总部 / 阵营 / 主色 / 战斗特性 / 两种牌系 / 插画题材 / 终招
+ const enemies=[
+ ['dawn','黎明与楔子事务所','双灯事务所',12,'ffae56','每回合第二次部署时，两名最先到场的单位各获得 1 攻击。','chorus','ambush','曙色 侧翼 炉火 双茶 银楔 枪阵 姐妹所 坠羽 余烬 拂晓','灯矛焰碗剑盾信羽火星','双所会猎','fP2.cA'],
+ ['shi','四协会','无声钟楼',12,'ff594b','首次降至半血时抽 1 张牌，所有己方单位获得迅捷。','ambush','rush','夜幕 绝息 红线 末班 影步 假寐 薄刃 断灯 极限 暗杀','月刀滴钟爪面刃灯链剑','最后一口气','eD4,D3w.dD'],
+ ['town','汤玛利','爱之镇站台',4,'e689ae','每回合首次有己方单位阵亡，另一名友军获得 1 血量。','blood','warp','重逢 齿列 紧握 婚纱 旅客 终点 缝线 合声 血肉 永昼','心牙手花车轨针环滴钟','直到下一站','fH3,R2'],
+ ['ahab','亚哈','裴廓德号',13,'58d9d9','每回合第一名登场的船员获得守护，若场上已有船员，再获得 1 攻击。','chorus','hunt','白浪 舷灯 甲板 断桅 航海 捕鲸 浮标 鱼叉 罗盘 白鲸','波灯甲柱卷矛球枪针眼','全速向前','fQ,P2.mJ'],
+ ['lei','拇指指挥官·雷横','鸣雷军帐',8,'ff9944','每打出两张指令，下次部署的单位获得 1 攻击和迅捷。','ammo','clock','火铳 青锋 叩首 酒盏 雷管 斩马 硝烟 赤弹 敬礼 军令','枪刀旗杯管刃焰弹甲卷','刀炮齐鸣','eD4.gX2'],
+ ['ricardo','里卡多','紫灯理发店',8,'bd79ff','每回合总部第一次失血后，下次部署的单位获得 1 攻击与伏击。','revenge','rush','紫焰 兄弟 家法 刻印 拳痕 理发券 清算 恩怨 街口 血债','焰队书纸拳卡秤链街滴','加倍奉还','jD4.hH2'],
+ ['hana','一协会','四方裁断厅',12,'edf0fc','每回合轮换乾、坤、坎、离。依次全军 +1 攻击、全军 +1 重甲、抽 1 张、随机对敌军造成 2 点伤害。','wall','chorus','天衡 地轴 坎水 离火 乾象 坤仪 正心 评定 四方 八卦','秤柱波焰翼盾心纸旗环','四象归一','fN,A.dD'],
+ ['yan','食指·扭曲·阳','指令织机',8,'89c1fa','每个己方回合轮换指令。依次抽 1 张、随机束缚 1 名敌军、全军攻击 +1。','page','nail','缄封 左手 右手 虚纸 隐线 织机 传令 信封 代行 悖论','封手拳纸网齿卷信链书','无人署名','gB.rD3'],
+ ['xiao','龙生九子·邵','逆鳞焚城',12,'ff6749','每回合第一名己方单位阵亡时，随机一名敌方单位受到 1 点伤害。','flame','wall','赤鳞 龙脊 火翼 逆鳞 天火 离恨 金甲 胡琴 长虹 焚城','甲剑翼刃火心盾琴矛焰','九重燎原','gD3.kD'],
+ ['kromer','克罗莫','钉锤大教堂',6,'ef766b','每打出 2 张指令，随机抑制一名敌军。','nail','flame','尖钉 铁锤 血戒 纯净 白衣 祭台 圣焰 钟声 敬畏 完人','钉锤滴针甲柱焰钟眼翼','纯白审判','gC,D2.jD2'],
+ ['dong','东朗','空穗农场',1,'b6d665','己方回合开始时，若场上至少有两名己方单位，总部恢复 1 血量。','medic','tax','青苗 麦田 空腹 水井 农场 丰收 黄牛 旱季 镀金 稻草','叶镰碗滴树镐角沙秤旗','颗粒归仓','gU2.fN2'],
+ ['hunt','魔王·希斯克列夫','狂猎山庄',10,'b299f9','每有三名己方单位阵亡，抽 1 张牌，下一名登场者获得迅捷。','hunt','sorrow','风雨 荒原 无主 枯枝 墓碑 号角 棺木 倒影 狼群 狂猎','电月刃树石角棺镜爪旗','踏碎镜界','gS2.mN2.dD'],
+ ['valen','拇指父辈·瓦伦希娜','绯红谒见厅',8,'fe9b61','每回合第一名进入前线的己方单位获得 1 攻击。','ammo','ambush','觐见 勋章 刃背 席位 血统 红缨 枪口 高桌 教习 礼法','门星刀柱滴矛枪杯剑书','越礼者斩','eZ.kD3'],
+ ['matthias','中指父辈·马蒂亚斯','家族刑堂',8,'bb82fb','每回合第一名阵亡的己方单位记下一笔仇，下回合开始时每笔仇对敌方总部造成 1 点伤害。','revenge','blood','父辈 拳印 刻骨 家规 复仇 同胞 拷问 旧伤 铁链 血亲','书拳针卷刀队锤滴链心','世代追讨','gD2.hH3.kD2'],
+ ['callisto','环指父辈·卡利斯托','未完展厅',8,'fe729e','每部署 3 名单位，随机一名敌方单位获得 1 层沉沦与 3 层震颤并引爆。','clock','page','调色 无框 雕塑 展台 颜料 评审 拓片 习作 解构 杰作','瓶框石柱滴秤纸笔刃眼','终稿落款','gT3,E,S2.dD2'],
+ ['bird','天启鸟','黑森林之门',0,'f3cc5b','三枚卵各抵消 1 点总部伤害。每次有己方单位阵亡，也会破坏一枚卵。','contain','nail','长臂 大眼 小喙 审判 天平 提灯 黄昏 林冠 黑羽 终末','手眼牙锤秤灯月树羽翼','三鸟合鸣','gD3,B.kD2'],
+ ['white','白夜','第十二座钟',0,'f8e4c3','每次部署推进刻度，逢 3 的倍数全军加 1 血量，逢 6 的倍数总部再恢复 1 点。','medic','contain','天环 使徒 羽翼 报时 白昼 赐福 祷文 忏悔 救赎 降临','环镰翼钟灯滴卷心剑眼','第十二声','fN2,R2.hH3'],
+ ['priest','西西弗斯·神父','无尽山阶',11,'e07486','每个己方回合开始积累 1 层重负。满 3 层时对全部敌方单位造成 1 点伤害，层数归零。','blood','wall','石阶 血潮 礼拜 忏悔 长袍 祝祷 山顶 坠落 循环 苦行','石波书烛甲杯柱锤轮链','石滚千回','gD3.hH4'],
+ ['librarian','图书馆司书安吉拉','万卷中庭',7,'77c7f5','每回合首次使用指令，抽 1 张牌。','page','tax','总类 层门 书架 接待 索引 书签 光种 邀请 编纂 终卷','书门楼卡纸笔树信卷灯','万卷同开','dD3.fN'],
+ ['ensemble','残响乐团','蓝调剧场',12,'7caff8','每回合第二次部署时，所有友军获得 1 攻击。','chorus','sorrow','提琴 法号 木偶 齿轮 狼群 幕布 铜管 低音 指挥 残响','琴角针齿爪旗管钟棒波','十席齐奏','fN2.gS2'],
+ ['silence','罗兰与安洁莉卡','双人工作室',12,'e8d5b2','每回合第二次部署时，新单位和最早的另一名友军攻击和血量各 +1。','ambush','chorus','旧巷 手套 双刃 工坊 午后 委托 指环 并肩 默契 归家','街手剑锤杯信环盾刀门','合刃归鞘','eD6.dD2'],
+ ['head','首脑、眼线与爪牙','都市中枢',13,'ecc368','每回合第一名登场单位获得 1 层重甲。每三回合额外抽 1 张。','wall','nail','禁忌 公文 监视 权限 都市 审核 清除 驱逐 巡查 首脑','锁纸眼卡楼秤刀门灯环','驱逐议案','gL.dM'],
+ ['librarian2','苍白司书·安吉拉·安吉罗斯','苍白书海',7,'a6fbff','每回合首张指令抽 1 张，随机一名敌方单位受到 2 点伤害。','page','sorrow','无字 光海 苍白 蝶群 泪石 残稿 断章 高塔 咏叹 归零','纸波书蝶石笔卷楼琴钟','空白的结局','gD3.dD2,P2'],
+ ['ensemble2','残响乐团（扭曲）','失谐终场',12,'9e85ff','每回合第二次部署时，全军攻血各 +1，并对敌方总部造成 1 点伤害。','chorus','flame','狂弦 逆吹 悬丝 失序 兽性 幕后 破音 沸腾 舞步 返场','琴角链齿爪面管焰轮波','不协和终曲','fN2.gD3'],
+ ['silence2','漆黑噤默·罗兰','无声废墟',12,'b4bfd0','每回合首位登场者获得迅捷。每次前线突破使下一名登场者获得 2 攻击。','hunt','ambush','寂巷 无声 断刃 残枪 灰烬 遗愿 缺环 独行 丧钟 空屋','街手刃枪焰信环刀钟门','一切归于寂静','eZ.kD3.dD'],
+ ['head2','调律者、监视者与处刑者','三席裁决庭',13,'ffce72','每个己方回合开始轮换执行封锁、洞察、处刑，依次随机束缚一名敌军、抽 1 张牌、随机对敌军造成 3 点伤害。','tax','ammo','奇点 金锁 柱击 凝视 追迹 血清 处刑 黑墙 调律 清算','星锁柱眼靶针爪闸秤剑','禁忌即决','gC,D3.kD2']
+ ].map(([id,name,hall,fi,color,rule,a,b,words,icons,last,spell],i)=>({id,name,hall,fi,color:'#'+color,rule,a,b,words,icons,last,spell,i,
+  wiki:enemyRefs[i],tier:i<9?'elite':i<18?'boss':'hidden',floor:i<18?1+Math.floor((i%9)/3):4,phase:i>=22?2:1,root:i>=22?i-4:i}))
+ // 每个战术包有六种单位、四种指令、三种反制；句法同基础包。组合上限与收益由费用预算约束。
+ const tactics={
+  contain:['收容','隔离员 守夜人 镇压组 看守 封存者 逆行者 抢修队','G DdD A.DhH2 DrD2 HsA G.DgD BqH','再封存 越限 回收 逆压','eC,B dD2.hH2 fA gD2','收网 后备 锁闭','PxB XhH3 YxS2'],
+  medic:['再生','急救员 巡诊医 护士 调配师 护工 采集者 救护队','R2 EyH2 G.HsR EhH2 DfH UyH ShH','原液 疗程 输送 复苏','iN2,R2 lH4.dD fR2,H2 hH4.dD','缝合 再植 抢救','YtH3 ZfR2 XhH4'],
+  clock:['震颤','催缴员 计时员 守钟人 拨针手 发条兵 送钟人 征时队','ErT3 WrT2 ErS2 BrT2 HxT3 ErT3,E','鸣响 冲摆 超频 引爆','eT3,E,D2 gT2 eB,T3 gT3,E','误点 追缴 时限','TxT3,E PxB YxT2,D2'],
+  rush:['速攻','突击手 侦骑 游击兵 掠阵者 追风者 尖兵 冲锋队','Q MsP2 Q.KP LdD MsA Q.J MnP','奇袭 疾行 先发 突围','iQ,N2 mN2 iF,J fP,Q','紧逼 伏兵 连击','TxD3 YtP2,H2 XxD3'],
+  chorus:['协力','旗手 联络员 领队 合奏者 援军 射手 先遣队','KP KG KA KBrD KP2.KM KMsN2 KQ.KP','会师 集结 齐步 合击','iK2,N2 cN2 fK.dD mN2.cJ','掩护 轮换 协防','YtH2,K2 PcA XrD3'],
+  warp:['折跃','乘务员 领航员 切割手 清扫员 列车长 引路人 清障队','Q DdD ErS MsI ErL LsM G.DrL','错轨 切线 断层 返程','eL.dD iN2,Q wL rL.dD2','返票 断电 拦截','TxL PxS3 YxL'],
+  ambush:['伏击','斥候 暗哨 密探 猎手 巡夜人 锋刃 伏兵','V ArD2 HsP J V.KP AxS2 Q.V','设伏 暗算 断尾 偷袭','iV,N2 eD3,D2w eB,U2 iF,P2','反扑 破绽 阴影','TxB,D2 YxD3 XxC,B'],
+  nail:['裁决','持钉者 审讯官 净化者 执刑人 宣判者 司锤人 苦修队','ErS ErB WrD ErC MrD3 ErC,D2 A.WrB','问讯 压制 惩戒 处刑','eC,D3 rB.dD2 eD3,Zb gC,D','定罪 冷锻 审判','PxC,B YxC,D2 TxD3'],
+  page:['书页','抄写员 夜读者 归档员 司书 借阅者 装订师 编纂组','DdD LdD EdD SsP MdD2 HdD BqN','借阅 续写 索引 翻页','dD2,P eS2.dD2 iN2.dD dD3','勘误 截稿 注脚','CdD2 TdD ZrS3'],
+  ammo:['弹药','铳手 警卫 督战官 射手 追猎手 火炮兵 近卫队','ErX2 MrD2 WrX2 A.ErX BrX2 LrD3 ErD3','点射 弹幕 校准 清场','jX3 eD2,D2 iP3,J gX3','走火 还击 鸣枪','PxX3 YxD2,D XxD3'],
+  revenge:['复仇','护卫 追债人 执行者 斗士 清算人 复仇者 铁拳帮','HsP DrD2 HxD2 V.AkD A.HsP ArD3 G.HrD','算账 通缉 记恨 索偿','eD4,D2w iP2,V eC,B.dD kD2.hH3','翻倍 反咬 还债','YxD4 XxD3,B ZkD2'],
+  sorrow:['沉沦','悼念者 唤雨人 守墓人 执灯者 逐影者 溺客 送葬队','ErS2 DrS3 WrS2 ErS3 BrS EsA.ErS2 DgS2','落幕 寂静 悲歌 溺亡','eS3,D3 gS2 eD3,Zs zD3.dD','静默 低语 回望','PxS3 TxS2,B YxS3,D'],
+  hunt:['亡语','引魂者 侍从 猎犬 骑士 夜行者 挽歌者 仪仗队','DrD2 DqN DdD DkD2 DrB.DhH Q.DrD2 DvP2','出猎 冲阵 号令 沸腾','iQ,F mN2.dD iN3 eD3.rD2','追猎 埋伏 招魂','ZrD3 YxB XdD2'],
+  blood:['血宴','采血员 执杯人 随从 司祭 宴主 裁缝 巡演团','HsP R2 HhH HsN AkD2 HsP2.R DhH3','鲜酿 仪式 共饮 返场','jD2.hH2 fR2.dD iN3,R hH3.gD2','赴宴 血誓 饥渴','YtH2,N XhH3 ZkD2'],
+  wall:['守护','卫兵 盾手 看门人 禁卫 监察官 重装兵 筑垒队','G A G.DhH A.KG G.R2 A.V G.A2','固守 结阵 增援 护城','iA,H3 fH2 mA,P2 hH3.dD','格挡 戒严 铁壁','YtH2,A TxB ZfH2'],
+  tax:['储蓄','审计员 储备员 工程师 税官 评估师 监督官 执法队','DdP EdP MdM LdP2 EdM SdD1l G.EdP','拨款 周转 预支 透支','dM,D dP2,D eB.dD dM2','征税 留置 查扣','CdM TxB PxU2'],
+  flame:['燎原','执火者 传薪人 司炉 燃灯者 炎骑 焚风卫 火枪队','DrD2 ErX2 HxD MrD3 WrD2 BrD2 Q.DgD','焚烧 燃尽 熔穿 赤雨','eD5 gD2 rD4.kD eD3.rD3','复燃 引火 余热','TxD3 YxD2 ZgD']
+ }
+ const tacticsFor=Object.fromEntries(Object.entries(tactics).map(([k,[way,...a]])=>[k,{way,parts:a.map(v=>v.split(' '))}]))
+ const lineup=[],armies=[],extra=[],names=new Set(all.map(c=>c.name))
+ const rarities=[7,17,27,37,39,44,48,49],fees=[1,2,2,3,4,1,3,6,4,5,2,1,3,2,5,4,2,7,3,1,1,2,3,4,3,5,6,5,2,1]
+ const roleGrid='mvmrvmmbrvvmrvmrmbvrmmvrrmbvmm'
+ // 精英与首领的前期爆发和单卡连续伤害降一档，避免先手直接封死低费单位。
+ const softened={MrD3:'MrD2',ErD3:'ErD2',ErX2:'ErX',ErC:'ErU', 'ErC,D2':'ErC,D',
+  ErB:'ErS2',DrD2:'DrD',ArD3:'ArD2',HxD2:'HxD',WrD2:'WrD',
+  eD5:'eD4','eC,D3':'eC,D2','eD3,Zb':'eD2,Zb','gC,D2':'gC,D','gD2':'gD',
+  XxD3:'XxD2',TxD3:'TxD2',YxD4:'YxD3',PxX3:'PxX2',PxB:'PxS2', 'TxB,D2':'TxB,D'}
+ function compileSet(fi,team,enemy=null){
+  const [group,wordList,icons,a,b,last,signature,flavor]=team,f=factions[fi]
+  const setIndex=enemy?14+enemy.i:fi,tag=enemy?'E'+String(enemy.i+1).padStart(2,'0'):'C'+String(fi+1).padStart(2,'0')
+  const words=wordList.split(' '),art=[...icons],power=!enemy?1.55:enemy.tier==='elite'?0.8:enemy.phase===2?2.7:enemy.tier==='hidden'?1.85:1.68
+  if(words.length!==10||art.length!==10)throw Error('战役牌组缺少意象 '+group)
+  const source=all.find(c=>c.fi===fi).refKey,distinct=new Set()
+  return Array.from({length:50},(_,i)=>{
+   const n=i+1,id=tag+'-'+String(n).padStart(2,'0'),row=Math.floor(i/10),col=i%10,unit=i<30,counter=i>=40&&i<=45
+   const type=unit?'单位':counter?'反制':'指令',rank=rarities.includes(i)?3:(i*7+setIndex)%10<4?2:1
+   const r=rng(27645+setIndex*673+i*439),pickOne=arr=>arr[Math.floor(r()*arr.length)]
+   const t=tacticsFor[(counter?(i%2===0):(col+row+setIndex)%3===0)?b:a],j=unit?0:counter?4:2
+   const word=words[(col+3*row)%10],slot=(setIndex+col+5*row)%t.parts[j].length
+   let title=i===49?last:word+'·'+t.parts[j][slot]
+   if(names.has(title))for(const suffix of t.parts[j]){
+    if(!names.has(word+'·'+suffix)){title=word+'·'+suffix;break}
+   }
+   if(names.has(title))title=group.slice(0,2)+'·'+title.replace('·','')
+   if(names.has(title))title=group+'·'+word+'·'+t.parts[j][slot]
+   if(names.has(title))throw Error('重名 '+id+' '+title)
+   names.add(title)
+   let skill=i===49?signature:t.parts[j+1][(col+row*3+setIndex)%t.parts[j+1].length],kind=roleGrid[(i+setIndex*3)%30]
+   if(unit&&i<5)kind=['m','v','m','r','v'][(i+setIndex)%5]
+   let cost=unit?fees[i]:counter?1+i%3:[2,3,3,4,2,4,3,5,2,3][col]
+   if(i===49)cost=6
+   let list=skill.split('.')
+   const add=op=>{if(op&&!list.includes(op))list.push(op)}
+   if(enemy&&enemy.floor<=2)list=list.map(k=>softened[k]||k)
+   if(unit){
+    if(rank===3||cost>=5)add(pickOne(['Q','G','KP','V','J','A','R2','MsN','DdD','LdD','ErD2']))
+    else if(cost>=2&&r()<.5)add(pickOne(['KP','G','R','MsP','DrD','ErS','EhH','KM']))
+    if(enemy?.phase===2&&cost>=4)add('ErD')
+   }else if(i!==49){
+    const w=counter?list[0][0]:''
+    if(cost>=3||rank===3)add(w+pickOne(counter?['rS2','hH2','dD','rD2','yH2']:['rS2','hH2','dD','rD2','yH2','rT2','yP2']))
+    if(rank===3)add(w+(enemy&&enemy.tier!=='elite'?'rD':enemy?'hH':'hH2'))
+   }
+   let parsed=parseSpell(list,type)
+   // 同一套牌不收录完全相同的动作。补足不同战术后再按新的技能预算计费。
+   const key=()=>[type,unit?kind+cost:'',parsed.traits,parsed.effect].join('/')
+   for(let attempt=0;distinct.has(key());attempt++){
+    const tail=unit?['EhH','DrS2','MsP','KP','R','G','ErT2','A','DdD','J','Q']:['rT2','yH','hH','rD','yP','rS2','dD','yR2','rU','yA']
+    add((counter?list[0][0]:'')+tail[(i+setIndex+attempt)%tail.length])
+    if(attempt>tail.length)throw Error('动作重复 '+id)
+    parsed=parseSpell(list,type)
+   }
+   distinct.add(key())
+   if(!unit)cost=i===49?6:clip(Math.round((parsed.power-(power-1)*.84-(rank-1)*.18)/(counter?1.74:1.45)),1,counter?4:6)
+   const role=unit?roleNames[kind]:''
+   const budget=max(2,Math.round(1.74*cost+2.2+(rank-1)*.48+power-parsed.power*.86-({b:1.6,r:1.25,v:.45,m:0}[kind])))
+   const attack=unit?clip(Math.round(budget*({b:.54,r:.44,v:.48,m:.45}[kind]+(r()-.5)*.14)-(parsed.flags.G?.75:0)-(parsed.flags.F?.6:0)),1,kind==='b'?6:8):null
+   const defense=unit?max(1,budget-attack):null,opCost=unit?cost>=6||kind==='b'&&cost>3?2:1:null
+   const c=register({id,fi,name:title,group,accent:enemy?.color||f.color,way:t.way,type,rarity:'0'.repeat(rank),role,cost,attack,defense,opCost,
+    art:unit?pickOne(['枪','刃','矛','人','队','剑','锤','拳','刀','斧','盔','甲','爪','弓','镰']):art[(col+row*3)%10],emblem:art[(col+row*3)%10],
+    refKey:source,ref:(enemy?.name||f.name)+' · '+group,flavor,expedition:enemy?.tier||'player',foe:enemy?.i??-1,
+    index:i,unlock:!enemy&&i>=38?Math.floor((i-38)/3):-1,isNew:true,...parsed})
+   extra.push(c)
+   return c
+  })
+ }
+ player.forEach((t,fi)=>lineup.push(compileSet(fi,t)))
+ enemies.forEach(e=>armies.push(compileSet(e.fi,[e.hall,e.words,e.icons,e.a,e.b,e.last,e.spell,e.rule],e)))
+ // 总部能力不挂在可抑制单位上。每个首领阶段拥有第二个独立的触发器。
+ // 以己方回合、部署次数、阵亡次数或指令数计数。阶段切换后重新计数。
+ const traits=['双灯会猎','极限作战','同心缝合','猎鲸号令','铳刃齐鸣','记恨','四象轮转','指令织机','逆鳞',
+  '净化','丰收','狂猎','高桌礼法','血债','构图','三枚卵','报时','负石','接待','合奏','同行','禁令','重编','失谐','独奏','三席轮值']
+ const secondary=[
+  ['钉痕','deploy',3,'rT','每部署 3 名单位，随机一个敌军获得 1 层震颤。'],
+  ['灌溉','turn',3,'yH2','每 3 个己方回合，随机一名友军恢复 2 血量。'],
+  ['送葬','death',3,'rS','每有 3 名己方单位阵亡，随机一个敌军获得 1 层沉沦。'],
+  ['整备','order',3,'dD','每打出 3 张指令，抽 1 张牌。'],
+  ['家族印记','deploy',3,'xA','每部署 3 名单位，第三名获得 1 层重甲。'],
+  ['上色','turn',3,'yP','每 3 个己方回合，随机一名友军获得 1 攻击。'],
+  ['禁林灯火','turn',3,'rS','每 3 个己方回合，随机一个敌军获得 1 层沉沦。'],
+  ['赦免','death',3,'yR','每有 3 名己方单位阵亡，随机一名友军获得再生 1。'],
+  ['再登山','death',2,'yH2','每有 2 名己方单位阵亡，随机一名友军恢复 2 血量。'],
+  ['编目','deploy',3,'xH2','每部署 3 名单位，第三名获得 2 血量。'],
+  ['和声','order',2,'yN','每打出 2 张指令，随机一名友军攻血各 +1。'],
+  ['戒指','death',2,'dD','每有 2 名己方单位阵亡，抽 1 张牌。'],
+  ['审查','order',2,'rU','每打出 2 张指令，随机一名敌军攻击 −1。'],
+  ['删节','deploy',3,'rB','每部署 3 名单位，随机束缚 1 名敌军。'],
+  ['破音','death',2,'rD2','每有 2 名己方单位阵亡，随机一名敌军受到 2 点伤害。'],
+  ['绝响','order',2,'yP2','每打出 2 张指令，随机一名友军攻击 +2。'],
+  ['权限覆盖','deploy',3,'xG,A','每部署 3 名单位，第三名获得守护和 1 层重甲。']
+ ]
+ for(const e of enemies){
+  e.skills=[{name:traits[e.i],text:e.rule}]
+  if(e.i>=9){
+   const [name,event,interval,spell,text]=secondary[e.i-9]
+   e.skills.push({name,event,interval,spell,text})
+  }
+ }
+ const panic=register({id:'STATUS-PANIC',name:'恐慌',fi:0,group:'难度 5',accent:'#ff395b',way:'负面状态',type:'指令',rarity:'衍生',role:'',
+  cost:3,attack:null,defense:null,opCost:null,art:'眼',emblem:'眼',expedition:'status',foe:-1,refKey:all[0].refKey,ref:'战役 · 恐慌',flavor:'你听见背后有人一遍遍数着你的呼吸。',
+  ...parseSpell(['dD','hD'],'指令'),effect:'抽 1 张牌，己方总部失去 1 点血量。'})
+ panic.faction='无阵营'
+ const enemyById=Object.fromEntries(enemies.map(e=>[e.id,e]))
+ return {lineup,armies,extra,enemies,enemyById,panic}
+})()
+// 独立于 DOM 的单机战役规则。默认牌局没有 journey，房间不能在卡组里开启特例。
+const ExpeditionFight=(()=>{
+ const {enemies,armies}=WarCards
+ // 触发点 / 每场或每回合限制 / 规则脚本。x 为触发的友军，角色只供战役结算。
+ const base=[
+  ['便携药盒','药','开战时总部 +3 血量。','start','hH3'],
+  ['锈齿轮','齿','开战时行动点上限 +1。','start','dM'],
+  ['烫金票根','卡','第一回合额外抽 1 张。','first','dD'],
+  ['旧胸针','针','每回合首名登场单位血量 +1。','deploy','xH'],
+  ['黑面包','碗','每回合首次进入前线的单位获得再生 1。','move','xR'],
+  ['风向旗','旗','每回合首名登场的机动单位攻击 +1。','mobile','xP'],
+  ['火柴盒','盒','每回合首次使用指令，随机敌方单位受到 1 点伤害。','order','rD'],
+  ['应急灯','灯','每回合首次反制触发时，总部 +2 血量。','counter','hH2'],
+  ['不倒杯','杯','每回合首名友军阵亡时，总部 +1 血量。','death','hH'],
+  ['瞄准镜','靶','每回合首次攻击击杀敌军，随机友军攻击 +1。','kill','yP'],
+  ['橡胶印章','封','每回合首次攻击使敌方总部失血，攻击者获得 1 血量。','breach','xH'],
+  ['旧铅块','石','每场首次受到的总部伤害减少 3 点。','shield','3'],
+  ['重装弹匣','弹','每回合首名登场单位获得 1 层重甲。','deploy','xA'],
+  ['缠线轮','轮','每回合首次反制触发时，抽 1 张并随机束缚敌军。','counter','dD.rB'],
+  ['玻璃花房','花','每个偶数回合开始时，全军血量 +1。','even','fH'],
+  ['来路车票','车','每场首次有友军阵亡时，抽 2 张牌。','onceDeath','dD2'],
+  ['铜怀表','钟','第三回合开始时，行动点上限和可用点数各 +2。','third','dM2,P2'],
+  ['震源仪','波','每回合首张指令，随机敌军获得 3 震颤并引爆。','order','rT3,E'],
+  ['破门锤','锤','每回合首次进入前线的单位攻击 +2。','move','xP2'],
+  ['蓝墨水','瓶','每回合首张指令抽 1 张牌。','order','dD'],
+  ['尖牙坠','牙','每回合首次攻击击杀敌军，总部 +2 血量。','kill','hH2'],
+  ['翼徽','翼','每回合首名登场的近战单位获得迅捷和守护。','melee','xQ,G'],
+  ['渡鸦哨','羽','每个己方回合开始时，随机一个敌军获得 1 层沉沦。','each','rS'],
+  ['铁壁图纸','纸','每个敌方回合总部的首次受伤减少 1 点。','guard','1'],
+  ['黎明电池','电','开战时行动点上限 +2，第一回合额外抽 1 张。','first','dM2,P2,D'],
+  ['不死鸟书签','书','每场首次总部陷落时，改为恢复至 6 血量。','life','6'],
+  ['月下号角','角','每回合第一名登场者获得迅捷与 1 攻击。','deploy','xQ,P'],
+  ['永动机芯','齿','每个己方回合开始时，全军行动费用 −1。','each','fM'],
+  ['棱镜协议','镜','每回合首次使用指令，随机敌方单位受到 3 点伤害。','order','rD3'],
+  ['黄昏长弓','弓','每回合首次进入前线，随机一个敌方单位受到 3 点伤害。','move','rD3'],
+  ['破晓之盾','盾','每回合首名登场单位获得重甲 1、守护与 1 血量。','deploy','xA,G,H'],
+  ['逆行沙漏','沙','每个奇数回合开始时，抽 1 张牌，总部 +1 血量。','odd','dD.hH'],
+  ['最后一页','卷','每回合首次攻击使敌方总部失血，抽 1 张牌，回复 1 行动点。','breach','dD,P'],
+  ['封箱仪式','锁','每回合第一次反制触发后，对全部敌方单位造成 2 点伤害。','counter','gD2']
+ ]
+ const trophies=[
+  ['忏悔长钉','钉','每回合首次使用指令使随机敌军被抑制并受到 2 点伤害。','order','rC,D2'],
+  ['空穗奖章','叶','每回合首次攻击击杀敌军，全军攻血各 +1。','kill','fN'],
+  ['碎镜缰绳','链','每回合首名友军阵亡时抽 1 张，随机敌方目标受 2 点伤害。','death','dD.zD2'],
+  ['礼法勋章','剑','每回合首次进入前线的单位获得 2 攻击、伏击和重甲 1。','move','xP2,V,A'],
+  ['血亲墨迹','滴','每个敌方回合总部首次受到伤害时，减少 2 点并对敌方总部造成 1 点伤害。','guard','2'],
+  ['展品编号零','框','每个偶数回合开始时，敌军全体获得 3 震颤并引爆。','even','gT3,E'],
+  ['三枚卵壳','眼','每场前三次总部受到的伤害各减少 4 点。','eggs','4'],
+  ['第十二刻','钟','每三个己方回合开始时，全军攻血各 +1，总部 +3 血量。','tri','fN.hH3'],
+  ['滚石经文','石','每第三个己方回合开始时，敌方单位全体受到 3 点伤害。','tri','gD3'],
+  ['苍白索引','书','每回合首张指令抽 2 张牌，并回复 2 点行动点。','order','dD2,P2'],
+  ['残响总谱','琴','每回合第二名单位登场时，全军攻血各 +1，随机敌方目标受 2 伤害。','second','fN.zD2'],
+  ['无声指环','环','每回合首位登场者获得迅捷、奋战，行动费用 −1。','deploy','xQ,F,M'],
+  ['三席密钥','锁','每个己方回合开始时，抽 1 张牌，随机敌方单位被束缚并受到 2 点伤害。','each','dD.rB,D2']
+ ]
+ const relics=base.concat(trophies).map(([name,icon,text,when,spell],i)=>{
+  const owner=i<base.length?-1:9+i-base.length
+  const rank=i<12?1:i<24?2:3,id='r'+i
+  return {id,name,icon,text,when,spell,owner,rank,hidden:owner>=18,rarity:'0'.repeat(rank)}
+ })
+ const relicIndex=Object.fromEntries(relics.map(r=>[r.id,r]))
+ const isEnemy=c=>!!c&&c.foe>=0
+ function problem(d,p,j){
+  if(!Array.isArray(d?.ids)||d.ids.length!==50||!Array.isArray(d.fs)||d.fs.length!==3||new Set(d.fs).size!==3||!d.fs.every(i=>Number.isInteger(i)&&factions[i]))return '战役出战需要 50 张牌和三个阵营'
+  if(p===1&&j.enemy>=0){
+   const pack=armies[j.enemy]
+   if(!pack||j.enemy>=22||new Set(d.ids).size!==50||!d.ids.every(k=>cards[k]?.foe===j.enemy))return '专属牌组不匹配'
+   return ''
+  }
+  const count=countBy(d.ids)
+  for(const key of d.ids){
+   const c=cards[key]
+   if(!c?.rank||isEnemy(c)||!d.fs.includes(c.fi)&&!(p===0&&j.foreign?.includes(key)))return '战役牌组含有不可用的牌'
+   if(p===0&&count[key]>c.limit)return c.name+' 同名上限 '+c.limit+' 张'
+  }
+  return ''
+ }
+ function prepare(s,opt){
+  const enemy=opt.enemy??-1
+  const j=s.journey={enemy,difficulty:opt.difficulty||0,phase:1,relics:[...new Set(opt.relics||[])].filter(id=>relicIndex[id]).slice(0,6),uses:{},eggs:enemy===15?3:0,charge:0,vengeance:0,deployments:0,revived:false}
+  const player=hq(s,0),rival=hq(s,1)
+  player.baseHp=opt.maxHp||80;player.hp=clip(opt.hp||player.baseHp,1,player.baseHp)
+  rival.hp=rival.baseHp=opt.enemyHp||20
+  if(enemy>=0)say(s,1,enemies[enemy].hall+' · '+enemies[enemy].skills.map(a=>a.name+'　'+a.text).join(' ' ),'note')
+  const foe=enemies[enemy]
+  if(foe?.floor===1){
+   s.p[0].cap+=2
+   say(s,0,'雾港支援 · 初始行动点上限 +2','note')
+  }
+  rewards(s,'start')
+ }
+ function panic(s){
+  const me=s.p[0],id=WarCards.panic.id
+  if(s.journey.panicApplied)return
+  s.journey.panicApplied=true
+  const item={id:nextId(s),key:id,armed:0}
+  me.hand.push(item)
+  me.deck=shuffle(me.deck.concat(id,id),()=>random(s))
+  say(s,0,'难度 5 · 恐慌 1 张加入手牌，2 张洗入牌库','panic',item.id,2,id)
+ }
+ // 复用基础牌脚本，所有饰品与专属效果进入同一条公开日志，模拟搜索不会写入实战。
+ const cached=new Map()
+ function cast(s,p,name,spell,u=null){
+  if(!cached.has(spell))cached.set(spell,{type:'单位',id:'',...parseSpell(spell.split('.'),'单位')})
+  const c=cached.get(spell)
+  if(!c.abilities.some(a=>a.mode==='d'||candidates(s,p,a.mode,c.type,null,{x:u}).length))return
+  say(s,p,name,'note',u?.id||0)
+  resolve(s,p,c,'E',null,{x:u})
+ }
+ function rewards(s,event,u=null){
+  const j=s.journey,round=s.p[0].round
+  const time=event==='turn'?['each',round%2?'odd':'even',round===1?'first':'',round===3?'third':'',round%3===0?'tri':'']:event==='death'?['death','onceDeath']:event==='deploy'?['deploy',j.playerDrops===2?'second':'',cards[u.key].role==='近战'?'melee':cards[u.key].role==='机动'?'mobile':'']:[event]
+  for(const id of j.relics){
+   const r=relicIndex[id]
+   if(!r||!time.includes(r.when))continue
+   const stamp=r.when==='onceDeath'?1:s.turn+1
+   if(j.uses[id]===stamp)continue
+   j.uses[id]=stamp
+   cast(s,0,'饰品 · '+r.name,r.spell,u)
+  }
+ }
+ function shield(s,u,n){
+  const j=s.journey
+  if(u.p===1){
+   if(j.eggs>0){j.eggs--;say(s,1,'黑森林 · 卵壳抵消 1 点，剩余 '+j.eggs+' 枚','note');return max(0,n-1)}
+   if(j.enemy===5&&j.uses.grudge!==s.turn){j.uses.grudge=s.turn;j.grudge=true}
+   return n
+  }
+  for(const id of j.relics){
+   const r=relicIndex[id],k=r?.when
+   if(!n||!['shield','eggs','guard'].includes(k))continue
+   if(k==='guard'){
+    if(s.active!==1||j.uses[id]===s.turn)continue
+    j.uses[id]=s.turn
+   }else if((j.uses[id]||0)<(k==='eggs'?3:1))j.uses[id]=(j.uses[id]||0)+1
+   else continue
+   say(s,0,'饰品 · '+r.name+' 抵消 '+min(n,+r.spell)+' 点','note')
+   n=max(0,n-(+r.spell))
+   if(r.owner===13)hit(s,hq(s,1),1,false,null)
+  }
+  return n
+ }
+ function pulse(s,p,event,u,c){
+  const j=s.journey
+  if(p===0){
+   if(event==='turn')j.playerDrops=0
+   if(event==='deploy')j.playerDrops++
+   rewards(s,event,u)
+   return
+  }
+  const e=enemies[j.enemy]
+  if(!e)return
+  const round=s.p[1].round
+  const use=(spell,target=u)=>cast(s,1,e.hall+' · '+e.name,spell,target)
+  const once=()=>{const k=e.id+event;if(j.uses[k]===s.turn)return false;j.uses[k]=s.turn;return true}
+  if(event==='turn')j.drops=0
+  if(event==='deploy'){j.drops++;j.deployments++}
+  const first=event==='deploy'&&j.drops===1,second=event==='deploy'&&j.drops===2,dead=event==='death',turn=event==='turn'
+  const extra=e.skills[1]
+  if(extra&&extra.event===event){
+   j.count=(j.count||0)+1
+   if(j.count>=extra.interval){
+    j.count=0
+    cast(s,1,e.hall+' · '+extra.name,extra.spell,u)
+   }
+  }
+  switch(e.id){
+   case 'dawn':if(second)for(const ally of units(s,1).sort((a,b)=>a.id-b.id).slice(0,2))use('xP',ally);break
+   case 'town':if(dead&&once())use('yH');break
+   case 'ahab':if(first)use(units(s,1).length>1?'xG,P':'xG');break
+   case 'lei':
+    if(event==='order')j.charge++
+    if(event==='deploy'&&j.charge>=2){j.charge-=2;use('xP,Q')}break
+   case 'ricardo':if(event==='deploy'&&j.grudge){j.grudge=false;use('xP,V')}break
+   case 'hana':if(turn)use(['fP','fA','dD','rD2'][(round-1)%4]);break
+   case 'yan':if(turn)use(['dD','rB','fP'][(round-1)%3]);break
+   case 'xiao':if(dead&&once())use('rD');break
+   case 'kromer':if(event==='order'&&++j.charge%2===0)use('rC');break
+   case 'dong':if(turn&&units(s,1).length>=2)use('hH');break
+   case 'hunt':
+    if(dead&&++j.charge%3===0){j.quick=true;use('dD')}
+    if(event==='deploy'&&j.quick){j.quick=false;use('xQ')}break
+   case 'valen':if(event==='move'&&once())use('xP');break
+   case 'matthias':
+    if(dead&&once())j.vengeance++
+    if(turn&&j.vengeance){use('kD'+j.vengeance);j.vengeance=0}break
+   case 'callisto':if(event==='deploy'&&j.deployments%3===0)use('rS,T3,E');break
+   case 'bird':if(dead&&j.eggs){j.eggs--;say(s,1,'一枚卵破裂 · 尚余 '+j.eggs+' 枚','note')}break
+   case 'white':if(event==='deploy'&&j.deployments%3===0)use(j.deployments%6?'fH':'fH.hH');break
+   case 'priest':if(turn&&++j.charge===3){j.charge=0;use('gD')}break
+   case 'librarian':case 'librarian2':if(event==='order'&&once())use(e.phase===2?'dD.rD2':'dD');break
+   case 'ensemble':case 'ensemble2':if(second)use(e.phase===2?'fN.kD':'fP');break
+   case 'silence':
+    if(second){use('xN');const other=units(s,1).filter(v=>v!==u).sort((a,b)=>a.id-b.id)[0];if(other)use('xN',other)}break
+   case 'silence2':
+    if(first)use('xQ')
+    if(event==='breach')j.rage=true
+    if(event==='deploy'&&j.rage){use('xP2');j.rage=false}break
+   case 'head':if(first)use('xA');if(turn&&round%3===0)use('dD');break
+   case 'head2':if(turn)use(['rB','dD','rD3'][(round-1)%3]);break
+  }
+ }
+ function survive(s){
+  const j=s.journey,us=hq(s,0),them=hq(s,1)
+  if(us.hp<=0&&!j.revived){
+   const life=j.relics.map(id=>relicIndex[id]).find(r=>r?.when==='life')
+   if(life){j.revived=true;health(s,us,+life.spell-us.hp);say(s,0,'饰品 · '+life.name+' 已消耗','note')}
+  }
+  if(j.enemy===1&&them.hp>0&&them.hp*2<=them.baseHp&&!j.lastStand){
+   j.lastStand=true;cast(s,1,'无声钟楼 · 极限作战','dD.fQ')
+  }
+  if(them.hp>0||us.hp<=0||j.enemy<18||j.enemy>=22)return
+  // 同一场对决，保留玩家的所有资源与阵线。旧敌方单位撤场，不再触发亡语。
+  const next=enemies[j.enemy+4],me=s.p[1]
+  j.enemy=next.i;j.phase=2;j.drops=0;j.deployments=0;j.charge=0;j.count=0;j.rage=false
+  s.front=s.front.filter(u=>u.p===0)
+  me.back=[them];them.hp=them.baseHp=30;them.immune=s.active===0?s.turn:0
+  me.hand=[];me.deck=shuffle(armies[next.i].map(c=>c.id),()=>random(s))
+  me.ap=min(me.cap,me.ap+me.reserved);me.reserved=0;me.fatigue=0
+  say(s,1,'第二阶段 · '+next.name+'，总部完全恢复，弃置第一阶段所有卡牌。'+(them.immune?'本回合内总部免疫伤害。':''),'phase',them.id,them.hp,'',0,{enemy:next.i,immune:them.immune})
+  draw(s,1,5)
+  say(s,1,next.hall+' · '+next.skills.map(a=>a.name+'　'+a.text).join(' '),'note')
+ }
+ return {relics,relicIndex,problem,prepare,panic,pulse,shield,survive}
+})()
+// 可重放的战役状态机。生成在节点首次进入时完成，返回商店、打开卡册、刷新页面均不重掷。
+const Voyage=(()=>{
+ const {lineup,armies,enemies}=WarCards,{relics,relicIndex}=ExpeditionFight
+ const floors=['雾港拾荒','赤色环线','白夜高塔','门后的都市']
+ const types={normal:'普通战斗',elite:'精英战斗',event:'随机事件',shop:'商店',rest:'休息处',boss:'首领战',hidden:'隐藏首领'}
+ const challenges=[
+  ['标准','初始总部 80 血，完成第三层即可解锁下一档。'],
+  ['猎场','前三层各增加两处精英战。'],
+  ['紧缩','战绩金币减少 25%，不影响眼和通行证固定奖励。'],
+  ['缺货','饰品、卡包和单卡各少 1 个固定货位，两个随机货位保留。每店最多出售 1 次。'],
+  ['残阵','出发时总部血量和上限降至 50。'],
+  ['恐慌','每场换牌后获得 1 张恐慌，另有 2 张洗入牌组。使用恐慌需 3 点，抽 1 张并失去 1 点总部血量。']
+ ]
+ const treasureCost=45
+ const milestones=['通过第二层','通过第三层','击败 3 名精英','击败 3 名首领']
+ const whole=n=>Number.isSafeInteger(n)&&n>=0?n:0
+ const emptyStats=()=>({floor:0,elite:0,boss:0})
+ function validReceipt(t){
+  return !!t&&typeof t.id==='string'&&!!factions[t.fi]&&!!floors[t.floor-1]&&!!challenges[t.difficulty||0]&&
+   (!t.unlocked||!!challenges[t.unlocked])&&typeof t.why==='string'&&!!t.stats&&[t.xp,t.oldXp,t.coins].every(n=>whole(n)===n)&&
+   Array.isArray(t.journal)&&(!t.rewards||Array.isArray(t.rewards))
+ }
+ function profile(old={}){
+  const p={version:2,by:factions.map((f,i)=>{let t=old?.by?.[i];return {floor:whole(t?.floor),elite:whole(t?.elite),boss:whole(t?.boss)}}),
+   wins:whole(old?.wins),hidden:whole(old?.hidden),xp:whole(old?.xp),defeated:[...new Set((Array.isArray(old?.defeated)?old.defeated:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<22))],
+   seen:[...new Set((Array.isArray(old?.seen)?old.seen:[]).filter(id=>relicIndex[id]))],last:validReceipt(old?.last)?old.last:null,run:null}
+  p.ascent=min(5,max(p.wins>0?1:0,whole(old?.ascent)))
+  p.difficulty=min(p.ascent,whole(old?.difficulty))
+  if(old?.version===2&&old.run&&valid(old.run,p)){
+   p.run=old.run
+   p.run.difficulty=min(p.ascent,whole(old.run.difficulty))
+  }
+  return p
+ }
+ function unlocked(p,c){
+  if(!c.expedition)return true
+  if(c.expedition==='status')return false
+  if(c.foe>=0)return p.defeated.includes(enemies[c.foe].root)
+  const t=p.by[c.fi]||emptyStats()
+  return c.unlock<0||[t.floor>=2,t.floor>=3,t.elite>=3,t.boss>=3][c.unlock]
+ }
+ function valid(r,p){
+  try{
+   if(!r.id||typeof r.id!=='string'||!Number.isInteger(r.floor)||r.floor<1||r.floor>4||!r.map?.rows?.length)return false
+   const {nodes,rows,boss}=r.map
+   if(!enemies[boss]||!nodes.length||!rows.every(row=>Array.isArray(row)&&row.length&&row.every(k=>nodes[k])))return false
+   if(!nodes.every((n,k)=>n.k===k&&Object.hasOwn(types,n.type)&&Array.isArray(n.next)&&n.next.every(i=>nodes[i])&&Number.isFinite(n.x))||!r.path.every(k=>nodes[k]))return false
+   if(r.state==='map'&&!choices(r).length)return false
+   if(!r.stats||!Array.isArray(r.journal)||!Array.isArray(r.seenEvents)||!Array.isArray(r.fourth)||!Array.isArray(r.foreign))return false
+   if(!Number.isInteger(r.maxHp)||r.maxHp<r.hp||!Number.isInteger(r.slots)||r.slots<3||r.slots>6||r.equipped.length>r.slots)return false
+   if(r.state==='event'&&!events[r.event]||r.state==='gate'&&!(r.key>=18&&r.key<=21))return false
+   if(r.state==='rest'&&r.camp&&!['heal','sell','treasure'].includes(r.camp))return false
+   if(r.state==='shop'&&!r.stock.every(x=>x.kind==='card'?!!cards[x.id]:x.kind==='pack'?x.keys.length===5&&x.keys.every(k=>cards[k]):x.kind==='relic'&&(!x.id&&x.sold||relicIndex[x.id])))return false
+   if(r.state==='reward'){
+    const b=r.reward
+    if(!['map','stairs','finish','gate'].includes(b.next)||!Array.isArray(b.messages)||!b.offer.every(k=>cards[k])||!b.items.every(k=>cards[k]))return false
+   }
+   if(!['map','shop','rest','event','battle','reward','gate'].includes(r.state)||!r.inventory.every(k=>cards[k]?.rank&&!(cards[k].foe>=0)&&unlocked(p,cards[k])))return false
+   if(!r.relics.every(id=>relicIndex[id])||!r.equipped.every(id=>r.relics.includes(id))||!Number.isInteger(r.hp)||r.hp<=0||!Number.isInteger(r.eyes)||r.eyes<0)return false
+   if(deckError(r,r.deck.ids))return false
+   if(r.state==='battle'){
+    const s=r.battle.truth
+    if(!s.journey||s.p.length!==2||!Array.isArray(s.log)||!Array.isArray(r.battle.history))return false
+    const e=enemies[s.journey.enemy]
+    if(s.journey.enemy!==-1&&(!e||e.phase!==s.journey.phase||e.root!==r.battle.enemy))return false
+    if(!['swap','play'].includes(s.phase)||s.queue.length||!s.p.every((pl,i)=>hq(s,i)&&pl.hand.every(x=>cards[x.key])&&pl.deck.every(k=>cards[k])&&units(s,i).every(u=>cards[u.key])))return false
+   }
+   return true
+  }catch{return false}
+ }
+ function rand(r){r.seed=(Math.imul(1664525,r.seed)+1013904223)>>>0;return r.seed/4294967296}
+ const roll=(r,n)=>Math.floor(rand(r)*n)
+ const pick=(r,list)=>list[roll(r,list.length)]
+ const mix=(r,list)=>shuffle(list,()=>rand(r))
+ const once=(array,value)=>{if(!array.includes(value))array.push(value)}
+ // 用本地搜索比较候选路线。分别模拟保守补给、狩猎精英、找商人与调查事件的走法。
+ // 只取地图已知信息，不读取未来随机事件，不改变战斗的随机数序列。
+ function mapFor(r){
+  if(r.floor===4)return layout(r)
+  const spare=Math.max(0,r.slots-r.equipped.length),market=r.eyes>=105
+  const missing=r.hp<r.maxHp*.75,lowCards=r.deck.ids.filter(k=>cards[k].expedition).length<r.floor*4
+  const weights=[
+   {normal:2,elite:-24,shop:market?6:2,event:2,rest:missing?7:3},
+   {normal:3,elite:10+spare,shop:2,event:2,rest:5},
+   {normal:4,elite:-2,shop:market?8:lowCards?5:3,event:1,rest:0},
+   {normal:1,elite:-3,shop:1,event:r.key<0?7:5,rest:1}
+  ]
+  const score=({nodes,rows})=>{
+   let value=0
+   const plans=[]
+   for(const w of weights){
+    const dp=Array(nodes.length),child=Array(nodes.length)
+    for(let k=nodes.length-1;k>=0;k--){
+     const n=nodes[k]
+     let next=n.next[0]
+     for(const t of n.next)if(dp[t]>dp[next])next=t
+     dp[k]=(w[n.type]||0)+(dp[next]||0)
+     child[k]=next
+    }
+    const routes=rows[0].map(k=>{
+     const path=[]
+     for(let pos=k;pos!=null;pos=child[pos])path.push(nodes[pos].type)
+     return {k,path,cost:dp[k]}
+    }).sort((a,b)=>b.cost-a.cost)
+    plans.push(routes[0].path)
+    value+=routes[0].cost*.2-(routes[0].cost-routes.at(-1).cost)*.09
+    if(w.elite===-24){
+     value+=routes.filter(t=>!t.path.includes('elite')).length*5
+     if(routes[0].path.includes('elite'))value-=100
+    }
+   }
+   if(plans[1].filter(x=>x==='elite').length>=2)value+=9
+   if(!plans[2].includes('shop'))value-=12
+   if(!plans[3].includes('event'))value-=12
+   for(const n of nodes){
+    if(n.next.length>=2){
+     value+=new Set(n.next.map(k=>nodes[k].type)).size>1?1.3:-.2
+     if(n.next.length>3)value-=1.8
+    }
+    for(const k of n.next){
+     const dest=nodes[k]
+     if(dest.type===n.type)value-=n.type==='normal'?.55:2.5
+     if(Math.abs(dest.x-n.x)>.42)value-=1.5
+    }
+   }
+   return value
+  }
+  let best=layout(r),top=score(best)
+  const sample={...r}
+  for(let i=1;i<18;i++){
+   const candidate=layout(sample),cost=score(candidate)
+   if(cost>top){best=candidate;top=cost}
+  }
+  return best
+ }
+ function layout(r){
+  const floor=r.floor,final=floor===4,rows=[],nodes=[]
+  let elites=final?mix(r,[6,7,8]):mix(r,[0,1,2].map(i=>i+3*(floor-1)))
+  const boss=final?r.key:9+(floor-1)*3+roll(r,3)
+  function add(types){
+   const depth=rows.length,width=types.length
+   const line=types.map((type,x)=>{
+    const foe=type==='elite'?elites.shift():['boss','hidden'].includes(type)?boss:-1
+    if(type==='elite'&&!elites.length&&!final)elites=mix(r,[0,1,2].map(i=>i+3*(floor-1)))
+    const n={k:nodes.length,x:width>1?(x+1)/(width+1)+(rand(r)-.5)*.066:.5,depth,type,foe,next:[]}
+    nodes.push(n);return n.k
+   })
+   if(depth){
+    const prev=rows.at(-1),link=(i,j)=>once(nodes[prev[i]].next,line[j])
+    // 单调折线生成相邻层的无交叉分支。每节点都有入边、出边，起点终点除外。
+    let i=0,j=0
+    link(0,0)
+    while(i<prev.length-1||j<width-1){
+     const a=i<prev.length-1,b=j<width-1
+     if(a&&b&&rand(r)<.29){i++;j++}
+     else if(!b||a&&(i+1)/prev.length<(j+1)/width+(rand(r)-.5)*.39)i++
+     else j++
+     link(i,j)
+    }
+   }
+   rows.push(line)
+  }
+  if(final){
+   add(['shop']);for(let i=0;i<3;i++)add(['elite'])
+   add(['rest']);add(['hidden'])
+  }else{
+   // 低血量或高消费后增加恢复与补给的权重，保留危险的主动挑战路线。
+   const mercy=r.hp<r.maxHp*.55,wealth=r.eyes>=110
+   const slots=[
+    ['normal','event','normal'],
+    ['event','normal',mercy?'rest':'shop','normal'],
+    ['shop','elite','event'],
+    ['normal','rest','event',wealth?'shop':'normal'],
+    ['elite','normal','shop'],
+    ['event','normal','rest','elite'],
+    ['normal','event',pick(r,['elite','shop','normal'])]
+   ]
+   if(r.difficulty>=1){
+    slots[1][3]='elite'
+    slots[3][0]='elite'
+   }
+   for(const row of slots)add(mix(r,row))
+   add(['rest']);add(['boss'])
+  }
+  return {rows,nodes,boss}
+ }
+ const choices=r=>!r||r.state!=='map'?[]:r.path.length?r.map.nodes[r.path.at(-1)].next:r.map.rows[0]
+ const node=r=>r?.map?.nodes[r.path.at(-1)]
+ function begin(p,deck,id,seed,difficulty=p.difficulty||0){
+  if(p.run||validate(deck)||!Number.isInteger(difficulty)||difficulty<0||difficulty>p.ascent||!challenges[difficulty])return false
+  p.difficulty=difficulty
+  const hp=difficulty>=4?50:80
+  const r={id,seed:seed>>>0,deck:{uid:deck.uid,name:deck.name,fs:[...deck.fs],ids:[...deck.ids]},inventory:[...deck.ids],foreign:[],
+   relics:[],equipped:[],slots:3,eyes:85,hp,maxHp:hp,difficulty,key:-1,floor:1,path:[],state:'map',seenEvents:[],fourth:[],
+   stats:{normal:0,elite:0,boss:0,hidden:0,events:0,bought:0,steps:0,cleared:0},journal:[],history:[],battle:null}
+  r.map=mapFor(r);p.run=r
+  log(r,'难度 '+difficulty+' · '+challenges[difficulty][0]+' · 总部 '+hp+' 血')
+  log(r,'启程赠礼 · '+acquire(p,r,getRelic(p,r)))
+  return true
+ }
+ function deckError(r,ids){
+  if(!r||!Array.isArray(ids))return '牌库不存在'
+  const err=ExpeditionFight.problem({ids,fs:r.deck.fs},0,{foreign:r.foreign})
+  if(err)return err
+  const owned=countBy(r.inventory),used=countBy(ids)
+  if(ids.some(k=>!owned[k]||used[k]>owned[k]))return '只能携带本次战役中获得的牌'
+  return ''
+ }
+ function edit(r,ids){
+  if(!r||r.state==='battle'||deckError(r,ids))return false
+  r.deck.ids=[...ids];return true
+ }
+ function reserve(r){
+  const selected=countBy(r.deck.ids)
+  return r.inventory.filter(k=>{if(!selected[k])return true;selected[k]--;return false})
+ }
+ function auto(r){
+  const list=[...r.deck.ids],by=countBy(list)
+  for(const id of reserve(r).sort((a,b)=>cards[b].rank-cards[a].rank)){
+   const c=cards[id]
+   if((by[id]||0)>=c.limit)continue
+   const score=k=>{const v=cards[k];return v.rank+(v.expedition?3:0)+(v.type===c.type?0:8)+Math.abs(c.cost-v.cost)*.8}
+   const n=list.reduce((i,k,j)=>score(k)<score(list[i])?j:i,0)
+   if(score(list[n])>=score(id))continue
+   by[list[n]]--;by[id]=(by[id]||0)+1;list[n]=id
+  }
+  return list
+ }
+ function log(r,msg){r.journal.push(msg);if(r.journal.length>40)r.journal.shift()}
+ function heal(r,n){const before=r.hp;r.hp=min(r.maxHp,r.hp+n);return r.hp-before}
+ function awardCard(r,key,foreign=false){
+  const c=cards[key]
+  if(!c?.rank||c.foe>=0||!foreign&&!r.deck.fs.includes(c.fi))return false
+  if(foreign)once(r.foreign,key)
+  r.inventory.push(key)
+  return true
+ }
+ function getCard(p,r,fi=pick(r,r.deck.fs),chance=.3){
+  const list=rand(r)<chance?lineup[fi].filter(c=>unlocked(p,c)):pool.filter(c=>c.fi===fi)
+  return pick(r,list).id
+ }
+ function relicRank(r,source='normal'){
+  const d=rand(r)
+  return source==='boss'||source==='hidden'?3:source==='elite'?d<.7?2:3:d<.6?1:d<.9?2:3
+ }
+ function getRelic(p,r,source='normal',exclusions=[],fixed=0){
+  const rank=fixed||relicRank(r,source)
+  const stock=relics.filter(t=>!r.relics.includes(t.id)&&!exclusions.includes(t.id)&&(t.owner<0||source==='shop'&&p.defeated.includes(t.owner)))
+  return pick(r,stock.filter(t=>t.rank===rank))?.id||''
+ }
+ function acquire(p,r,id){
+  if(!id||r.relics.includes(id)){r.eyes+=50;return '饰品已集齐，折算 50 眼'}
+  r.relics.push(id);once(p.seen,id)
+  const fits=r.equipped.length<r.slots
+  if(fits)r.equipped.push(id)
+  return relicIndex[id].name+(fits?' · 已装备':' · 存入背包')
+ }
+ function wear(r,id){
+  if(!r||r.state==='battle'||!r.relics.includes(id))return false
+  if(r.equipped.includes(id))r.equipped=r.equipped.filter(k=>k!==id)
+  else if(r.slots>r.equipped.length)r.equipped.push(id)
+  else return false
+  return true
+ }
+ const price=c=>[0,18,30,48][c.rank]+(c.expedition?12:0)
+ const value=t=>t.hidden?165:t.owner>=0?130:[0,45,75,105][t.rank]
+ const saleLimit=r=>r.state==='shop'&&r.difficulty>=3?1:2
+ const canSell=r=>!!r&&['shop','rest'].includes(r.state)&&r.sales<saleLimit(r)&&(r.state==='shop'||!r.camp||r.camp==='sell')
+ const canCamp=r=>!!r&&r.state==='rest'&&!r.camp&&!r.rested&&!r.sales
+ function shop(p,r){
+  r.state='shop';r.sales=0;r.stock=[];r.reveal=null
+  const booked=[]
+  const scarce=r.difficulty>=3
+  for(let i=0;i<(scarce?2:3);i++){
+   const id=getRelic(p,r,'shop',booked)
+   const chosen=id||[1,2,3].map(rank=>getRelic(p,r,'shop',booked,rank)).find(Boolean)
+   booked.push(chosen)
+   r.stock.push({kind:'relic',id:chosen,cost:chosen?value(relicIndex[chosen]):0,sold:!chosen})
+  }
+  function pack(random=false){
+   const fi=random?-1:pick(r,r.deck.fs)
+   const keys=Array.from({length:5},()=>getCard(p,r,fi<0?pick(r,r.deck.fs):fi))
+   r.stock.push({kind:'pack',fi,keys,cost:random?52:62})
+  }
+  function single(){
+   const id=getCard(p,r)
+   r.stock.push({kind:'card',id,cost:price(cards[id])})
+  }
+  if(scarce)pack(rand(r)<.5)
+  else {pack();pack(true)}
+  single();single();if(!scarce)single()
+  for(let i=0;i<2;i++)if(rand(r)<.5)pack(rand(r)<.5);else single()
+ }
+ function buy(p,n){
+  const r=p.run,item=r?.stock?.[n]
+  if(!r||r.state!=='shop'||!item||item.sold||item.cost>r.eyes)return false
+  item.sold=true;r.eyes-=item.cost;r.stats.bought++
+  if(item.kind==='relic')r.reveal={msg:acquire(p,r,item.id)}
+  else{
+   const keys=item.keys||[item.id]
+   for(const key of keys)awardCard(r,key)
+   r.reveal={msg:'已收入备选区，可在卡册中换入',keys}
+  }
+  log(r,'交易 −'+item.cost+' 眼 · '+(item.kind==='relic'?relicIndex[item.id].name:item.kind==='pack'?'卡包 × 5':cards[item.id].name))
+  return true
+ }
+ function sell(r,id){
+  if(!canSell(r))return false
+  let amount
+  if(r.relics.includes(id)){
+   r.relics=r.relics.filter(k=>k!==id);r.equipped=r.equipped.filter(k=>k!==id);amount=Math.floor(value(relicIndex[id])*.4)
+  }else if(reserve(r).includes(id)){
+   r.inventory.splice(r.inventory.indexOf(id),1);amount=Math.floor(price(cards[id])*.4)
+  }else return false
+  if(r.state==='rest')r.camp='sell'
+  r.eyes+=amount;r.sales++
+  r.reveal={msg:'出售 '+(cards[id]||relicIndex[id]).name+' · +'+amount+' 眼'};log(r,r.reveal.msg)
+  return true
+ }
+ // 弱约束以可见代价呈现。选项在执行时再检查，禁用项绝不扣费。
+ const events=[
+  ['无人接待的邀请函','门缝里露出一张请帖。署名的位置只有一片光，信封里却装着你明天才会写下的句子。','卷',[['在信尾署名','gate18'],['退回寄件人','gain25'],['拿走封蜡','card1']]],
+  ['听不见的前奏','十把椅子围成一个空圈。没有一位乐手到场，琴弦却正一根一根地绷紧。','琴',[['坐上指挥席','gate19'],['收下退票款','gain35']]],
+  ['双人座','车厢里剩下相邻的两个座位，一只黑色手套压着站票。隧道里，列车的轰鸣突然消失了。','手',[['替他们留座','gate20'],['在此小憩','heal6'],['去车尾看看','shop']]],
+  ['第三次敲门','信箱里有一份迁出令。街上所有摄像机在同一秒转向你，小小的红点亮了起来。','眼',[['提出覆核','gate21'],['出示通行费','pay25 relic2'],['绕小路','card1']]],
+  ['过期急救包','箱底的安瓿只剩半截，说明书建议把它交给最近的诊所。','药',[['交给诊所','heal8'],['当作样本出售','gain32'],['试验浓缩剂','hurt3 max4']]],
+  ['十一时五十九分','柜员递上两张单据。借来的每一秒都需要在未来归还。','钟',[['典当一分钟','hurt4 gain70'],['买下一个黄昏','pay40 max5'],['看指针走完','heal3']]],
+  ['黑市残页','纸页的另一面印着你没见过的徽记。店主只接受一次交易。','纸',[['收下陌生势力的牌','other1'],['换成本阵营的牌','card2'],['找店主谈谈','shop']]],
+  ['封闭施工','拦路的蒸汽车还没熄火。工头说，清理掉临时仓库的麻烦就能通行。','闸',[['承包清场','gain35 fight'],['支付绕行费','pay15 heal7'],['等待换班','gain8']]],
+  ['废弃押运车','有一把细小的钥匙插在车门上。车厢里传出规律的金属撞击声。','车',[['撬开侧门','hurt5 relic'],['护送财物','gain60 elite'],['捡几枚硬币','gain16']]],
+  ['纸鸟报信','一只信纸叠成的鸟落在肩头。展开一半，你看见了故乡的字迹。','羽',[['拆开信纸','main2'],['交给同行者','ally3'],['折好放飞','heal4']]],
+  ['免费的晚餐','整间餐厅只有一张空桌。菜单上写着，吃完以后要给下一位客人留下东西。','碗',[['留下餐费','pay24 heal12'],['留下故事','heal4'],['留下饰品','trade heal18 gain45']]],
+  ['滞留柜台','值班员记不清最后一班车的去向。他说有两个失物柜和一道楼梯可供选择。','盒',[['打开一号柜','card3'],['打开二号柜','chance'],['走下楼梯','shop']]],
+  ['金色裂缝','路边的裂隙里映出另一座城。有人把一整包陌生阵营的武装搁在窗台上。','镜',[['跨过裂缝取包','hurt6 other5'],['照一照镜子','max2'],['封住裂缝','gain30']]],
+  ['门外的叫卖声','流动商贩把货物铺满一整条人行道。他招手示意你靠近。','街',[['看看货架','shop'],['替他搬箱子','gain28'],['购买神秘挂坠','pay48 relic']]],
+  ['欠账的人','收据上的姓名已经模糊。来人坚持替你清上一笔旧账。','信',[['要求现金','gain52'],['要求物资','card4'],['要求带路','heal3 shop']]],
+  ['红灯试炼','擂台上摆着一个红色按钮。挑战者可以自己决定场内的灯亮几盏。','灯',[['一盏，迎战普通对手','gain30 fight'],['两盏，挑战精英','gain75 elite'],['只看不打','heal3']]],
+  ['损坏的行囊','修补匠用一根手指挑起你的背带，说这副行囊还能再多挂两件东西。','针',[['加缝一个饰品槽','pay65 slot'],['用旧物抵押','trade slot'],['只补破洞','gain10']]],
+  ['反向扶梯','阶梯向下，脚印却通向上层。你发现扶手的阴影中有一扇小门。','轮',[['逆行到底','hurt3 relic2'],['推门而入','chance'],['原地歇脚','heal5']]],
+  ['断线人偶','人偶的手里捧着三团颜色不同的丝线，每扯动一根，另一根就会缩回去。','网',[['拉红线','hurt2 main3'],['拉蓝线','gain22 heal3'],['拉金线','pay34 relic2']]],
+  ['无主名牌','长椅上放着一摞旧名牌，最后一枚背面刻着你的出发日期。','卡',[['替他们守夜','hurt3 max5'],['带回遗物','relic'],['归还失物处','gain27']]],
+  ['玻璃雨','第一片玻璃落下时，所有店铺同时撑开了铁伞。','滴',[['冲过雨幕','hurt4 card5'],['借伞','pay12 heal9'],['躲进店铺','shop']]],
+  ['旧列车的广播','列车广播请乘客用童年的一件小事交换一张打折车票。','轨',[['讲一个故事','ally2'],['承认自己忘了','gain19'],['包下车厢','pay44 max4 heal8']]],
+  ['装订事故','半面墙的书被装反了。整理员愿意用新印的牌来交换你的帮助。','书',[['按编号重排','main2 gain15'],['保留装错的部分','card4'],['寻找漏页','chance']]],
+  ['焚化厂的火光','一只厚重的铁桶从炉口滚出，桶身上烙着金色的圆环。','焰',[['徒手拾取','hurt7 relic3'],['用钳子撬开','pay39 relic2'],['熄灭炉火','heal5']]],
+  ['反复出现的巷口','这是你第三次路过同一只路灯。墙角粉笔写下的数字又多了一笔。','楼',[['抹掉数字','fight'],['再添一笔','gain35'],['沿粉笔走','relic']]],
+  ['白塔体检','体检单上有一道关于噩梦的附加题，填完可以领取额外补贴。','瓶',[['照实回答','max3 heal4'],['全都打勾','hurt3 gain60'],['交白卷','card2']]],
+  ['桥下的收藏家','古物收藏家指了指你背包末端的挂件。他的盒子里垫着一层柔软的天鹅绒。','锁',[['交出最后一件饰品','trade relic3'],['购买盒中物','pay80 relic3'],['合上盖子','heal3']]],
+  ['最后一局','桌上摆了两只骰盅。发牌的人坚持让你先猜，猜错的人负责收拾残局。','球',[['押左边','pay15 wager'],['押右边','hurt2 card3 gain25'],['退出赌局','gain9']]],
+  ['空中花园','整栋楼的屋顶都开了花，花盆底部埋着前人留给陌生人的礼物。','花',[['种下新花','heal7 gain12'],['翻开花盆','relic'],['寻找园丁','shop']]],
+  ['地窖的回声','黑暗里传来一模一样的脚步。你停下，脚步声也停下了。','门',[['点燃火把','fight'],['敲出暗号','chance'],['买通守门人','pay30 main4'],['沿墙离开','gain12']]]
+ ]
+ const parts=script=>script.split(' ').map(t=>{const [,k,n]=t.match(/^([a-z]+)(\d*)$/);return [k,+n]})
+ function describe(r,script){
+  let ok=true
+  const text=parts(script).map(([k,n])=>{
+   if(k==='pay'&&r.eyes<n||k==='hurt'&&r.hp<=n||k==='trade'&&!r.relics.length||k==='slot'&&r.slots>=6)ok=false
+   return {gate:(r.key<0?'取得':'改选')+'第四层信物 · '+(enemies[n]?.name||''),gain:'+'+n+' 眼',pay:'−'+n+' 眼',hurt:'−'+n+' 血量',max:'血量上限 +'+n+' 并补足增加值',heal:'恢复 '+n+' 血量',
+    card:'随机卡 ×'+n,main:'主阵营卡 ×'+n,ally:'联盟卡 ×'+n,other:'外阵营卡 ×'+n,relic:n?'饰品 '+('0'.repeat(n)):'随机饰品',shop:'进入商店',fight:'普通战斗',elite:'精英战斗',
+    slot:'饰品栏 +1（最多 6）',trade:'交出「'+(relicIndex[r.relics.at(-1)]?.name||'无饰品')+'」',wager:'一半几率获得 95 眼，否则迎战',chance:'可能遇到商店、战斗或获得饰品'}[k]
+  }).join(' · ')
+  return {ok,text}
+ }
+ function encounter(r){
+  let candidates=events.map((e,i)=>i).filter(i=>!r.seenEvents.includes(i))
+  const gates=candidates.filter(i=>i<4)
+  if(r.key<0&&gates.length&&(r.floor===3||rand(r)<.23))candidates=gates
+  if(!candidates.length)candidates=events.map((e,i)=>i)
+  const i=pick(r,candidates);r.seenEvents.push(i);r.event=i;r.state='event'
+ }
+ function decide(p,i){
+  const r=p.run,option=events[r?.event]?.[3]?.[i]
+  if(r?.state!=='event'||!option||!describe(r,option[1]).ok)return false
+  const items=[],messages=[];let next=''
+  r.stats.events++;log(r,events[r.event][0]+' · '+option[0])
+  for(let [k,n] of parts(option[1])){
+   if(k==='chance')k=pick(r,['shop','fight','relic'])
+   if(k==='wager'){k=pick(r,['gain','fight']);n=95}
+   switch(k){
+    case 'gate':r.key=n;messages.push('已取得第四层信物 · '+enemies[n].name);break
+    case 'gain':r.eyes+=n;messages.push('+'+n+' 眼');break
+    case 'pay':r.eyes-=n;messages.push('−'+n+' 眼');break
+    case 'hurt':r.hp-=n;messages.push('−'+n+' 血量');break
+    case 'max':r.maxHp+=n;r.hp+=n;messages.push('血量上限 +'+n);break
+    case 'heal':messages.push('恢复 '+heal(r,n)+' 血量');break
+    case 'slot':r.slots++;messages.push('饰品栏 +1');break
+    case 'trade':{const id=r.relics.pop();r.equipped=r.equipped.filter(key=>key!==id);messages.push('失去 '+relicIndex[id].name);break}
+    case 'relic':messages.push(acquire(p,r,getRelic(p,r,'normal',[],n)));break
+    case 'card':case 'main':case 'ally':case 'other':{
+     const outsider=k==='other'?pick(r,factions.filter(f=>!r.deck.fs.includes(f.idx))).idx:-1
+     for(let j=0;j<n;j++){
+      const fi=k==='main'?r.deck.fs[0]:k==='ally'?pick(r,r.deck.fs.slice(1)):k==='other'?outsider:undefined
+      const id=getCard(p,r,fi)
+      if(awardCard(r,id,k==='other'))items.push(id)
+     }break
+    }
+    case 'shop':case 'fight':case 'elite':next=k;break
+   }
+  }
+  if(messages.length)log(r,messages.join(' · '))
+  if(next==='shop'){shop(p,r);return true}
+  if(next==='fight'||next==='elite'){
+   const elite=next==='elite'
+   return battle(p,elite?'elite':'normal',elite?3*(r.floor-1)+roll(r,3):-1)
+  }
+  r.reward={title:option[0],items,messages,offer:[],next:'map'};r.state='reward';return true
+ }
+ function rival(r,enemy=-1){
+  if(enemy>=0){
+   const e=enemies[enemy]
+   return {fs:[e.fi,(e.fi+2)%14,(e.fi+7)%14],ids:armies[enemy].map(c=>c.id)}
+  }
+  const randAI=()=>rand(r),foe=build(null,-1,[],randAI)
+  const weights=[0,.06,.21,.37]
+  foe.ids=foe.ids.map(k=>{
+   if(randAI()>=weights[r.floor])return k
+   const old=cards[k],options=lineup[old.fi].filter(c=>c.type===old.type&&Math.abs(c.cost-old.cost)<=1&&c.unlock<0)
+   return pick(r,options)?.id||k
+  })
+  return foe
+ }
+ function battle(p,type,enemy){
+  const r=p.run
+  if(deckError(r,r.deck.ids))return false
+  const ai=rival(r,enemy),e=enemies[enemy],elite=type==='elite'
+  const enemyHp=enemy<0?20:elite?25:30
+  const seed=roll(r,4294967296),id=r.id+'-'+r.stats.steps
+  const journey={difficulty:r.difficulty,floor:r.floor,hp:r.hp,maxHp:r.maxHp,enemyHp,enemy,relics:r.equipped,foreign:r.foreign}
+  const truth=newGame([r.deck,ai],{seed,first:r.floor===1||type==='hidden'?0:undefined,journey})
+  act(truth,1,swapAI(view(truth,1),1))
+  r.battle={id,type,enemy,truth,history:[],name:e?.name||'巡逻队 · '+factions[ai.fs[0]].name,
+   music:e?.id||'street'+(1+roll(r,3)),floor:r.floor}
+  if(r.floor===4&&elite)once(r.fourth,enemy)
+  r.state='battle'
+  return true
+ }
+ function choose(v,b){
+  const {type,floor}=b
+  if(type==='normal'&&floor===1){
+   const hand=v.p[1].hand.filter(h=>cards[h.key].type!=='反制'&&cards[h.key].cost<=v.p[1].ap)
+   hand.sort((a,b)=>cards[a.key].cost-cards[b.key].cost)
+   return think({...v,p:[v.p[0],{...v.p[1],hand:hand.slice(0,2)}]},1,0)
+  }
+  const plan=type==='hidden'||floor>=3&&type!=='normal'||floor>=2&&hq(v,1).hp<=10||type==='normal'&&floor===3&&v.turn>8
+  return think(v,1,plan?1:0)
+ }
+ function visit(p,key,skip=false){
+  const r=p?.run
+  if(!r||!choices(r).includes(key))return false
+  const n=r.map.nodes[key]
+  if(skip&&(r.floor!==4||n.type!=='elite'))return false
+  if(!skip&&r.floor===4&&n.type==='elite'&&r.fourth.includes(n.foe))return false
+  r.path.push(n.k);r.stats.steps++
+  if(skip){n.skipped=true;log(r,'绕过 '+enemies[n.foe].name);return true}
+  log(r,'第 '+r.floor+' 层 · '+(enemies[n.foe]?.name||types[n.type]))
+  r.reveal=null
+  switch(n.type){
+   case 'event':encounter(r);break
+   case 'shop':shop(p,r);break
+   case 'rest':r.state='rest';r.rested=false;r.camp='';r.sales=0;break
+   default:return battle(p,n.type,n.foe)
+  }
+  return true
+ }
+ function rest(r){
+  if(!canCamp(r)||r.hp>=r.maxHp)return false
+  const amount=heal(r,Math.ceil(r.maxHp*.4))
+  r.camp='heal';r.rested=true
+  r.reveal={msg:'已恢复 '+amount+' 点总部血量'};log(r,r.reveal.msg)
+  return true
+ }
+ function treasure(p){
+  const r=p.run
+  if(!canCamp(r)||r.eyes<treasureCost)return false
+  r.camp='treasure';r.eyes-=treasureCost
+  const relic=rand(r)<.5?getRelic(p,r):''
+  if(relic)r.reveal={msg:'获得饰品 · '+acquire(p,r,relic)}
+  else{
+   const fi=pick(r,r.deck.fs),keys=Array.from({length:5},()=>getCard(p,r,fi))
+   for(const k of keys)awardCard(r,k)
+   r.reveal={msg:'获得 '+factions[fi].name+' 卡包 · 5 张已收入备选区',keys}
+  }
+  log(r,'夺宝 −'+treasureCost+' 眼 · '+r.reveal.msg)
+  return true
+ }
+ function depart(r){
+  if(!r||!['rest','shop'].includes(r.state))return false
+  r.state='map';delete r.stock;r.reveal=null;return true
+ }
+ function credit(p,r,b){
+  const fi=r.deck.fs[0],t=p.by[fi],messages=[]
+  const before=milestones.map((_,i)=>unlocked(p,lineup[fi][38+i*3]))
+  if(b.type==='elite')t.elite++
+  if(b.type==='boss'||b.type==='hidden')t.boss++
+  if(b.type==='boss'){
+   t.floor=max(t.floor,r.floor);r.stats.cleared=r.floor
+   if(r.floor===3){
+    p.wins++;messages.push('第三层通关 · 已计入战绩')
+    if(r.difficulty>=p.ascent&&r.difficulty<5){
+     p.ascent=r.difficulty+1;r.unlocked=p.ascent
+     messages.push('已解锁难度 '+p.ascent+' · '+challenges[p.ascent][0])
+    }
+   }
+  }
+  if(b.type==='hidden'){p.hidden++;messages.push('隐藏挑战完成')}
+  if(b.enemy>=0&&!p.defeated.includes(b.enemy)){
+   p.defeated.push(b.enemy)
+   const gift=relics.find(t=>t.owner===b.enemy)
+   messages.push('收录 '+b.name+' 专属牌组'+(b.type==='hidden'?'（含第二阶段）':''))
+   if(gift){once(p.seen,gift.id);messages.push('商店解锁饰品 · '+gift.name)}
+  }
+  for(let i=0;i<4;i++)if(!before[i]&&unlocked(p,lineup[fi][38+i*3]))
+   messages.push(factions[fi].name+' · '+milestones[i]+'，解锁 '+lineup[fi].slice(38+i*3,41+i*3).map(c=>c.name).join('、'))
+  return messages
+ }
+ function resolveBattle(p,id){
+  const r=p.run,b=r?.battle,t=b?.truth
+  if(!r||r.state!=='battle'||id!==b?.id||t?.phase!=='over')return false
+  r.battle=null
+  if(t.winner!==0){
+   r.hp=0
+   return finish(p,t.winner===-1?'平局，远征中止':t.reason.includes('认输')?'撤离战场':'败于 '+(enemies[t.journey.enemy]?.name||b.name))
+  }
+  const type=b.type,boss=type==='boss'||type==='hidden'
+  r.stats[type]++
+  r.hp=clip(hq(t,0).hp,1,r.maxHp)
+  const pay={normal:32,elite:55,boss:85,hidden:125}[type]+r.floor*4
+  r.eyes+=pay
+  const messages=['+'+pay+' 眼 · 总部剩余 '+r.hp+' / '+r.maxHp+' 血量',...credit(p,r,b)]
+  if(type!=='normal')messages.push('战利品 · '+acquire(p,r,getRelic(p,r,type)))
+  const offer=[]
+  if(type!=='hidden')for(let j=0;j<3;j++){
+   let id=getCard(p,r)
+   for(let tries=0;tries<10&&offer.includes(id);tries++)id=getCard(p,r)
+   offer.push(id)
+  }
+  log(r,'胜利 · '+b.name+' · +'+pay+' 眼')
+  r.reward={title:type==='hidden'?'隐秘终章':type==='boss'?'楼层突破':'战斗胜利',offer,items:[],messages,next:type==='hidden'?'finish':type==='boss'?r.floor===3?'gate':'stairs':'map'}
+  r.state='reward'
+  return true
+ }
+ function nextFloor(r){
+  r.floor++;r.path=[];r.state='map';r.map=mapFor(r);r.event=null;r.reveal=null
+ }
+ function claim(p,i=-1){
+  const r=p.run,box=r?.reward
+  if(r?.state!=='reward'||!box||!Number.isInteger(i)||i!==-1&&!box.offer[i])return false
+  if(i>=0){
+   const id=box.offer[i]
+   awardCard(r,id);log(r,'收下 '+cards[id].name)
+  }
+  const next=box.next;r.reward=null
+  if(next==='stairs')nextFloor(r)
+  else if(next==='finish'||next==='gate'&&r.key<0)return finish(p,next==='finish'?'隐藏首领已击败':'三层通关')
+  else r.state=next
+  return true
+ }
+ function gate(p,enter){
+  const r=p.run
+  if(r?.state!=='gate'||r.key<18||r.key>21)return false
+  if(enter)nextFloor(r)
+  else return finish(p,'三层通关 · 带着战利品离开')
+  return true
+ }
+ function finish(p,why){
+  const r=p.run
+  if(!r)return false
+  const t=r.stats
+  const xp=15*t.events+32*t.normal+70*t.elite+120*t.boss+250*t.hidden+(t.cleared===3?150:0)
+  const full=t.normal*14+t.elite*32+t.boss*70+t.hidden*160+t.events*4+(t.cleared===3?75:0)
+  const coins=r.difficulty>=2?Math.floor(full*.75):full
+  p.last={why,id:r.id,difficulty:r.difficulty,unlocked:r.unlocked||0,won:t.cleared>=3,stats:{...t},floor:r.floor,xp,coins,oldXp:p.xp,fi:r.deck.fs[0],journal:[...r.journal],unpaid:true}
+  p.xp+=xp;p.run=null
+  return true
+ }
+ const level=xp=>min(50,Math.floor(xp/140))
+ return {begin,challenges,saleLimit,canSell,canCamp,treasure,treasureCost,profile,unlocked,valid,level,events,describe,decide,encounter,types,floors,milestones,choices,node,visit,wear,reserve,edit,auto,deckError,rest,depart,sell,buy,price,value,
+  claim,gate,finish,resolveBattle,choose,rival,mapFor,battle,shop,relicRank,getCard,getRelic,acquire}
+})()
+return {WarCards,ExpeditionFight,Voyage,factions,keyword,keys,roleNames,roleDesc,gameName,attr,timing,targetNames,statText,coopText,coopLines,cards,all,origin,pool,roles,refs,rng,shuffle,deckProblem,validate,addProblem,countBy,compareCards,who,units,entities,find,hq,row,occupied,near,label,stats,guards,attackTargets,preview,candidates,assignments,moves,blocked,newGame,act,view,expireTurn,features,build,think,swapAI}
 })();
 // 联机服务器使用编译时同一套规则，仅向每个座位发送其可见视图。
 'use strict'

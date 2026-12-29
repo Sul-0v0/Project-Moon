@@ -9,7 +9,7 @@ function openRack(){
  <button class="rackShade" aria-label="收起卡组" data-act="tray" hidden></button>
  <aside class="deckbar rackDeck" aria-label="已选卡组" style="${factionTone(main)}">
   <header class="rackHead">
-   <button class="rackHQ" title="${registry[main][1]} · 总部 20 血，点击查看" aria-label="查看${registry[main][1]}，总部 20 血" ${actAttr('hqInfo',main)}>${sigil(main)}<small>20</small></button>
+   <button class="rackHQ" title="${registry[main][1]} · 自由或好友对战 20 血，战役初始 80 或 50 血，点击查看" aria-label="查看${registry[main][1]}，总部 20 血" ${actAttr('hqInfo',main)}>${sigil(main)}<small>20</small></button>
    <label title="编辑卡组名"><input id="deckName" aria-label="卡组名称" placeholder="卡组名称" maxlength="24" value="${esc(desk.name)}">${ico('edit',14)}</label>
    ${glyph('settings','deckOptions','卡组设置','','rackConfig')}
    <button class="rackClose showRight" data-act="tray" aria-label="收起清单">${ico('close',20)}</button>
@@ -143,12 +143,7 @@ Object.assign(actMap,{
  },
  rackInfo(){dismiss();hqModal(desk.fs[0])},
  rackClear(){dismiss();actMap.clear()},
- jumpPage(){
-  let max=Math.max(1,Math.ceil(filterCards().length/pageSize))
-  modal('跳转页码',`<label class="formline">选择 1 至 ${max} 页<input type="number" id="jumpTo" value="${desk.page}" min="1" max="${max}"></label><div class="actionline">${btn('跳转','goPage','','go','primary')}</div>`,'',null,'small')
-  actMap.goPage=()=>{let v=+$('#jumpTo').value;dismiss();actMap.page(clamp(Math.floor(v),1,max))}
-  $('#jumpTo').focus();$('#jumpTo').onkeydown=e=>{if(e.key==='Enter')actMap.goPage()}
- }
+
 })
 let carry=null
 document.addEventListener('dragstart',e=>{
@@ -173,6 +168,6 @@ document.addEventListener('keydown',e=>{
   if(/^[0-8]$/.test(e.key)&&!e.ctrlKey&&!e.altKey)actMap.cost(e.key==='8'?'8+':e.key)
   return
  }
- if(e.key==='ArrowRight')actMap.next()
- if(e.key==='ArrowLeft')actMap.prev()
+ if(e.key==='ArrowRight')$('#cardscroll').scrollBy({top:300})
+ if(e.key==='ArrowLeft')$('#cardscroll').scrollBy({top:-300})
 })

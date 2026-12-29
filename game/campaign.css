@@ -1,246 +1,285 @@
-/* 都市巡行。路线图的横纵坐标与画布成比例，按钮始终独立于地图。 */
-.cpCoin{display:inline-block;width:1.2em;height:1.2em;flex:none;background:radial-gradient(circle at 37% 28%,#ffefad 5%,#ffd16d 32%,#b56820 75%);clip-path:polygon(28% 0,72% 0,100% 28%,100% 72%,72% 100%,28% 100%,0 72%,0 28%);position:relative}
-.cpCoin:before,.cpCoin:after{content:'';position:absolute;inset:14%;border:1px solid #754415;box-shadow:0 1px #ffe681;transform:rotate(45deg)}
-.cpCoin:after{inset:34%;background:#a9621c;border:0}
-.cpBanner{width:100%;display:flex;align-items:center;text-align:left;gap:clamp(10px,1.45vw,24px);padding:clamp(13px,2vh,21px) clamp(16px,2vw,32px);border:1px solid #b99354;margin:0 0 clamp(15px,2.25vh,26px);color:var(--pale);background:linear-gradient(90deg,#161111 4%,#241713e8 20%,#1b171b10 56%,#0f1018d4 86%,#110e12),var(--cpCity) 45% 43%/cover;box-shadow:inset 0 0 0 3px #15100dd9,inset 0 0 0 4px #dec17b4f,0 6px 32px #0303065e;position:relative;isolation:isolate;image-rendering:pixelated}
-.cpBanner{background-position:center,50% 17%}
-.cpBanner:hover,.cpBanner:focus-visible{border-color:#ffe4a0;box-shadow:inset 0 0 0 3px #15100dd9,inset 0 0 0 4px #eab862bb,0 0 18px #ba7d3540}
-.cpBanner:hover .cpGo{background:#ffe3a0}
-.cpFlag,.cpTitle,.cpGo,.cpBannerPrize,.cpWallet,.cpTab,.cpBelow,.cpPay,.cpFormation,.cpOption,.cpDeck,.cpPay span,.cpEarn{display:flex;align-items:center}
-.cpFlag{width:48px;height:58px;justify-content:center;align-self:stretch;clip-path:polygon(0 0,100% 0,100% 100%,50% 83%,0 100%);background:linear-gradient(90deg,#6f2b22,#a63e30 48%,#67281f);box-shadow:inset 0 0 0 2px #c78644,inset 0 0 0 4px #67231b;color:#fff0bb;font-size:23px;padding-bottom:7px}
-.cpTitle{flex-direction:column;align-items:flex-start;gap:4px;text-shadow:0 2px 4px #080509}
-.cpTitle b{font:700 clamp(21px,1.8vw,30px)/1.2 var(--title);letter-spacing:.11em}
+/* 都市远行。地图以底部为起点，路线和可操作节点共享相同坐标。 */
+.cpBanner{display:flex;align-items:center;width:100%;min-height:clamp(120px,18vh,215px);text-align:left;margin-bottom:24px;padding:18px clamp(18px,2.8vw,55px);gap:24px;background:linear-gradient(90deg,#090c17f2,#0b152194 28%,transparent 55%,#0d0e18d6 91%),var(--cpCity) center 38%/cover;border:1px solid #bb995c;box-shadow:inset 0 0 0 4px #15100d9c,inset 0 0 0 5px #dec17b70,0 6px 32px #0303065e}
+.cpBanner:hover,.cpBanner:focus-visible{border-color:#ffe4a0;filter:brightness(1.1)}
+.cpFlag,.cpGo,.cpBannerPrize{display:flex;align-items:center;color:#ffdea0;gap:10px;font-weight:bold;text-shadow:0 2px 5px #080608}
+.cpFlag{background:#893a2b;padding:16px 12px 28px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);font-size:24px}
+.cpTitle{display:grid;gap:4px;text-shadow:0 2px 5px #080609}
+.cpTitle b{font:700 clamp(24px,2.45vw,37px) var(--title);letter-spacing:.12em;color:#ffebc4}
 .cpTitle small{color:#fae8bf;letter-spacing:.04em;font-size:14px}
-.cpBannerPrize{margin-left:auto;font-size:15px;font-weight:bold;color:#ffdc91;gap:7px;text-shadow:0 1px 3px #000}
-.cpGo{gap:10px;padding:9px 19px;font-size:16px;color:#211606;letter-spacing:.06em;font-weight:bold;background:#e8bb69;border:1px solid #ffe7a8;box-shadow:inset 0 0 0 2px #c49245,inset 0 0 0 3px #81562b}
-#app.campaign{width:min(94vw,1610px);padding-block:clamp(12px,2.4vh,28px);display:flex;justify-content:center;min-height:100dvh;--cpLine:#85663d;--cpEdge:#bea06c;--cpPanel:#161516}
-.campaign>.head{margin-bottom:clamp(13px,2.3vh,24px)}
-.cpWallet{gap:8px;color:#ffda88;font:700 20px var(--digits);padding-right:8px;white-space:nowrap}
-.cpWallet small{font:14px var(--font);color:#d8c195}
-.cpLayout{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,28vw,440px);align-items:stretch;gap:clamp(12px,1.45vw,25px)}
-.cpAtlas,.cpFile{min-width:0;border:1px solid var(--cpLine);outline:1px solid #bd95544d;outline-offset:-5px;background:linear-gradient(125deg,#28201ce0,#151214f5 41%,#191615f5),var(--paper);box-shadow:0 8px 24px #0505077a}
-.cpAtlas{display:flex;flex-direction:column;padding:5px}
-.cpTabs,.cpTab{display:flex;align-items:stretch}
-.cpTabs{gap:3px;padding:4px 4px 0}
-.cpTab{color:#b6a78e;justify-content:center;flex:1;gap:17px;align-items:center;font:700 clamp(16px,1.3vw,22px) var(--title);letter-spacing:.12em;min-height:clamp(45px,5.8vh,62px);border:1px solid #4a3f30;background:#181617}
-.cpTab span{font:13px var(--digits);color:#c7b495;letter-spacing:0}
-.cpTab[aria-pressed=true]{background:linear-gradient(#4b3520,#312317);border-color:#b4894a;color:#ffe69f;box-shadow:inset 0 -2px #d89e49}
-.cpTab[aria-pressed=true] span,.cpTab:hover{color:#f5cc7e}
-.cpMap{aspect-ratio:560/334;display:block;position:relative;margin:5px 4px 0;isolation:isolate;background:#13131b;min-width:0;flex:1}
-.cpMap:after{position:absolute;content:'';inset:0;box-shadow:inset 0 0 0 1px #f5ce8455,inset 0 0 58px #090810ee;pointer-events:none}
-.cpMap>img{position:absolute;inset:0;display:block;height:100%;width:100%;z-index:-1;pointer-events:none}
-.cpHighway{position:absolute;inset:35.93% 0 auto;height:3.6%;pointer-events:none;overflow:hidden;z-index:-1}
-.cpHighway img{position:absolute;left:26%;width:17.68%;height:100%}
-@media(prefers-reduced-motion:no-preference){
- body:not(.light) .cpHighway img{animation:cpTrain 25s steps(660,end) -9s infinite}
+.cpBannerPrize{margin-left:auto}
+.cpGo{padding:9px 19px;font-size:16px;color:#211606;letter-spacing:.06em;background:#e8bb69;border:1px solid #ffe7a8;box-shadow:inset 0 0 0 2px #c49245,inset 0 0 0 3px #81562b;text-shadow:none;white-space:nowrap}
+#app.campaign{--rim:#b39057;--ice:#a5ddff;--silk:#eedfc3;--veil:#0b111cec;isolation:isolate;width:min(94vw,1680px);padding-block:clamp(12px,2.2vh,26px);min-height:100dvh;justify-content:flex-start;letter-spacing:.015em}
+#app.campaign:before{content:'';position:fixed;inset:0;background:linear-gradient(180deg,#050914d9,#080e190a 28%,#06091826 64%,#060910db),var(--jCity) 50% 41%/cover;z-index:-2;pointer-events:none}
+.campaign>.head{margin:0 0 clamp(10px,2vh,20px);padding-bottom:12px}
+.jStage,.jLanding,.jRoute,.jEncounter,.jTicket,.jTravel,.jOptions,.jOffers,.jMilestones,.jPass,.jTeam,.jPayout,.jShelf,.jLoot,.jColumns,.jProfile,.jTable>div{display:grid;min-width:0}
+.jStage{flex:1;align-items:center}
+.jTop,.jEditHead,.jBossBrief,.jSockets,.jShopHead,.jRelic,.jLine,.jMini,.jProceed,.jVitals,.jVitals>span,.jEye,.jTag,.jOptions button,.jPassList section{display:flex;align-items:center;gap:12px}
+.jStage p,.jDialog p,.jProfile p,.jReport p{line-height:1.8;color:#eadfcf;text-wrap:pretty}
+.jPaper{background:linear-gradient(150deg,#202534f5,#101420f7 57%,#17151cf7),var(--paper);border:1px solid #c49b62;outline:1px solid #c39d6c66;outline-offset:-6px;padding:clamp(21px,2.4vw,42px);box-shadow:0 15px 45px #02040b77;min-width:0}
+.jTag{letter-spacing:.21em;color:#e5c491;font:600 12px var(--digits)}
+.jTag:before{content:'';width:6px;height:6px;transform:rotate(45deg);background:#ffd997;box-shadow:0 0 10px #ffb747}
+.jLanding{grid-template-columns:1fr minmax(340px,395px);gap:clamp(45px,7vw,180px);align-items:center;width:min(95%,1400px);margin:22px auto}
+.jWelcome{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(67dvh,770px);align-items:flex-start;position:relative;padding:clamp(16px,2vw,40px);text-shadow:0 2px 10px #050710}
+.jWelcome:before,.jTravel:before{content:'';position:absolute;inset:16% -18% -10% -22%;background:radial-gradient(ellipse at 46% 70%,#060b17ec,#080e1ab5 45%,#0a0f1900 74%);z-index:-1}
+.jIntro>small{color:#ffe5ad;letter-spacing:.45em;font:700 clamp(11px,1vw,15px) var(--digits)}
+.jIntro h1{font:900 clamp(54px,6.2vw,110px)/1.45 var(--title);color:#fff0cb;letter-spacing:.16em;text-shadow:1px 3px #44342a,0 4px 25px #000}
+.jIntro p{font-size:clamp(15px,1.13vw,20px);max-width:30em;line-height:1.9;color:#fffae8}
+.jMilestones{grid-auto-flow:column;grid-auto-columns:1fr;min-width:min(100%,340px);border-top:1px solid #af905f;margin-top:24px;padding-top:14px;color:#dfd3bb;font-size:13px;text-align:center}
+.jMilestones span+span{border-left:1px solid #ad916a77}
+.jMilestones strong{display:block;color:#ffe6ab;font:700 23px var(--digits)}
+.jTicket{gap:17px;align-content:center}
+.jTicket h2,.jScene h1{font-size:clamp(24px,2vw,34px);letter-spacing:.09em}
+.jTicket select{width:100%;background:#070e1c;color:#ffefca}
+.jTeam{grid-template-columns:repeat(3,1fr);text-align:center;gap:8px}
+.jTeam>span{display:grid;justify-items:center;gap:4px;color:var(--t);font-size:13px;border:1px solid color-mix(in srgb,var(--t) 36%,#0f131c);background:color-mix(in srgb,var(--t) 7%,#0f131c);padding:8px 2px}
+.jTeam .sigil,.jPack .sigil{width:40px;height:40px;color:var(--t)}
+.jTicket p{font-size:14px;color:#ddcfb8}
+.jTicket .row{justify-content:space-between;flex-wrap:wrap;gap:6px}
+.jTicket .big{min-height:48px;letter-spacing:.2em;font-size:17px}
+.jPass{width:100%;text-align:left;grid-template-columns:1fr auto;gap:6px 11px;padding:12px 0;color:#dfc39d;font-size:14px;align-items:center;border-block:1px solid #b998635e}
+.jPass:hover{color:#fff}
+.jPass span b{color:#ffd47f;font:700 16px var(--digits)}
+.jPass small{grid-area:1/2}
+.jPass i{grid-column:1/-1;height:4px;background:#47424b}
+.jPass em{display:block;height:100%;background:linear-gradient(90deg,#c99745,#ffe1a5);box-shadow:0 0 9px #f7ab5266}
+.jTop{justify-content:space-between;min-width:0;margin-bottom:9px;background:#080e1b97;padding:7px 12px;border-bottom:1px solid #c79a5361}
+.jTop .glyph{width:32px;height:32px}
+.jVitals{gap:clamp(10px,2vw,39px)}
+.jVitals>span,.jEye{gap:6px;color:#fff2cb;font:700 clamp(15px,1.4vw,21px) var(--digits);white-space:nowrap}
+.jVitals>span:first-child svg{fill:#b24c47;color:#ffb3a8}
+.jVitals>span:last-child svg{color:#b1ebfb}
+.jEye,.jVitals .jEye{display:inline-flex;color:#ffd47f;font-size:1em;font-weight:bold}
+.jVitals .jEye{font-size:18px}
+.jRoute{grid-template-columns:minmax(185px,1fr) minmax(370px,2.65fr) minmax(242px,1.05fr);gap:clamp(10px,1.5vw,30px);align-items:center}
+.jTravel{align-content:center;gap:clamp(11px,1.7vh,24px);padding:14px 4px;position:relative;text-shadow:0 1px 5px #000,0 0 15px #030912}
+.jTravel:before{inset:-35% -25% -24% -90%;background:radial-gradient(ellipse at 54%,#060c19ef,#090f1dd1 48%,transparent 76%)}
+.jTravel h1{font-size:clamp(29px,2.55vw,42px);letter-spacing:.1em}
+.jTravel p{font-size:14px;color:#fff6dc}
+.jTravel .btn{justify-self:start}
+.jBossBrief{background:#09111ec9;padding:7px;border:1px solid #caaf7d66;box-shadow:inset 0 0 14px #0004}
+.jBossBrief img,.jShopHead>img{width:clamp(50px,5vw,82px);height:auto;aspect-ratio:1;object-fit:cover;border:1px solid #ba9161;image-rendering:auto}
+.jBossBrief small,.jBossBrief b{display:block}.jBossBrief b{color:#ffdead;line-height:1.4}
+.jLegend{display:grid;grid-template-columns:1fr 1fr;gap:12px 6px;font-size:13px}
+.jLegend span{display:flex;align-items:center;gap:6px;color:#ffedd2;white-space:nowrap}
+.jLegend svg{color:var(--stop);width:21px}
+.jSockets{gap:6px;flex-wrap:wrap}
+.jSockets button,.jPack>span{display:grid;place-items:center;color:#d2b580;aspect-ratio:1;background:#0b0c17c9;border:1px solid #af915f94}
+.jSockets button{width:clamp(36px,3.25vw,56px);border-radius:50%}
+.jSockets button:hover{border-color:var(--pale)}
+.jSockets img{width:100%;height:auto}
+.jAtlas{position:relative;isolation:isolate;height:calc(100dvh - clamp(144px,18vh,195px));min-height:466px;max-height:1100px;overflow:auto;scrollbar-width:thin;scrollbar-color:#bfa26970 transparent;background:radial-gradient(ellipse 62% 75% at 50% 47%,#030a17d6,#071026aa 65%,#0a112000 98%);overscroll-behavior:contain}
+.jRoad{height:100%;min-height:calc(var(--steps) * 67px);position:relative;margin:0 auto;width:min(100%,790px)}
+.jPaths{inset:0;position:absolute;width:100%;height:100%;pointer-events:none;filter:drop-shadow(1px 2px 2px #02040e)}
+.jPaths path{stroke:#d1d2d084;stroke-width:2.5;stroke-dasharray:4 5;fill:none}
+.jPaths .taken,.jPaths .open{stroke:#ffdc8b;stroke-width:3;stroke-dasharray:none}
+.jPaths .open{stroke:#fff2bf;stroke-dasharray:6 4}
+:is(.jStop,.jLegend span,.jDestination).normal{--stop:#b4deff}
+:is(.jStop,.jLegend span,.jDestination).elite{--stop:#ff9576}
+:is(.jStop,.jLegend span,.jDestination).event{--stop:#dcb0ff}
+:is(.jStop,.jLegend span,.jDestination).shop{--stop:#ffda81}
+:is(.jStop,.jLegend span,.jDestination).rest{--stop:#89efbe}
+:is(.jStop,.jLegend span,.jDestination):is(.boss,.hidden){--stop:#ff6c6e}
+.jStop{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;color:var(--stop);width:clamp(40px,5.1dvh,57px);aspect-ratio:1;z-index:2}
+.jStop i{width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(ellipse at 45% 35%,color-mix(in srgb,var(--stop) 21%,#10172a),#0b1020 83%);border:1.6px solid currentColor;border-radius:50%;box-shadow:0 0 0 3px #0a0e18,inset 0 0 0 3px #0b101d,0 4px 13px #050818c2;transition:transform .18s}
+.jStop svg{width:54%;height:54%;stroke-width:1.8}
+.jStop:disabled{opacity:1;filter:brightness(.79)}
+.jStop:is(.boss,.hidden){width:clamp(52px,6.4dvh,70px)}
+.jStop:is(.boss,.hidden) i,.jStop.elite i{border-radius:23%;transform:rotate(45deg) scale(.86)}
+.jStop:is(.boss,.hidden,.elite) svg{transform:rotate(-45deg)}
+.jStop.available{z-index:4}
+.jStop.available i{box-shadow:0 0 0 3px #0b1020,0 0 0 4px currentColor,0 0 22px -1px currentColor}
+.jStop.available[aria-pressed=true] i,.jStop.available:hover i{color:#142235;background:linear-gradient(135deg,#ffedb8,#ebac45);border-color:#fff7d4;box-shadow:0 0 0 3px #4d2a0c,0 0 0 5px #ffeca2,0 0 28px #fac764}
+.jStop[aria-pressed=true]:before{content:'';position:absolute;width:12px;height:12px;top:50%;right:calc(100% + 10px);transform:translateY(-50%);clip-path:polygon(0 0,100% 50%,0 100%);background:#f7c77e}
+.jStop span{position:absolute;white-space:nowrap;top:calc(100% + 4px);padding:1px 8px;font-size:11px;letter-spacing:.12em;background:#13141eee;border:1px solid #8d7352;color:#fff3cf;box-shadow:0 3px 12px #000b}
+.jStop.past{width:27px;color:#e3bd7a}
+.jStop.at{width:38px;color:#ffe495;filter:brightness(1)}
+.jStop.at i{background:#5e3717}
+.jDetail{padding:15px;display:grid;gap:16px}
+.jDestination img,.jLocation{width:100%;aspect-ratio:1.35;object-fit:cover;image-rendering:auto;border:1px solid #b4956a99}
+.jLocation{background-size:cover;background-position:center 31%;display:grid;place-items:center}
+.jLocation svg{color:var(--stop);width:40%;height:50%;filter:drop-shadow(0 2px 6px #04091a);background:#071020b8;padding:5%;border-radius:50%}
+.jDestination small{color:var(--stop);display:block;margin:15px 0 4px;letter-spacing:.07em}
+.jDestination h2{font-size:clamp(19px,1.55vw,27px)}
+.jDetail p{font-size:14px}.jDetail p b,.jKey{color:#ffdd98!important}
+.jHint{color:#c8b299;border-top:1px solid #aa8c5c55;padding-top:10px}
+.jProceed{justify-content:center;flex-wrap:wrap;margin-top:20px}
+.jDetail .jProceed{margin:0;gap:8px}
+.jDetail .jProceed .btn{flex:1;padding-inline:8px}
+.jScene{width:min(96%,750px);margin:17px auto}
+.jScene h1{margin:10px 0 16px}
+.jScene h3,.jInventory h3{font-size:17px;margin:16px 0 10px}
+.jScene .jBossBrief{margin:14px 0}
+.jEncounter{width:min(100%,1140px);margin:auto;grid-template-columns:4fr 6fr;align-items:center}
+.jMedal{display:grid;pointer-events:none;place-items:center;isolation:isolate;position:relative}
+.jMedal:before{content:'';position:absolute;inset:-32%;background:radial-gradient(ellipse closest-side,#0d101ff5,#090d17a1 56%,transparent);z-index:-1}
+.jMedal img{width:min(68%,280px);filter:drop-shadow(0 10px 24px #000c)}
+.jOptions{margin-top:22px;gap:10px}
+.jOptions button{background:linear-gradient(90deg,#272430,#141823);padding:13px 16px;justify-content:space-between;border:1px solid #81674d;text-align:left;color:#ffe7b4}
+.jOptions button:hover:enabled{border-color:#ffd982;background:#392e26}
+.jOptions button span{display:grid;gap:4px}
+.jOptions small{color:#dbccac}
+.jScene .jMessages{background:#0b101dab;border-left:2px solid #b99656;padding:10px 15px}
+.jScene .jMessages p{font-size:14px;line-height:1.75}
+.jScene.jReward{width:min(95%,1000px)}
+.jReward .jOffers{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,30px);width:min(100%,810px);margin:12px auto}
+.jOffers>div{display:flex;flex-direction:column;gap:13px;min-width:0}
+.jOffers .cardf.print{min-width:0;width:100%;flex:1;cursor:zoom-in}
+.jOffers .cardf.print .printedRules{font-size:clamp(12px,6.1cqw,18px)}
+.jOffers .cardf.print .printedRules.xlong{font-size:clamp(11px,5.45cqw,17px)}
+.jMessages p:first-child,.jPayout b{color:#ffda83}
+.jReport{text-align:center;padding-block:24px}
+.jReport h1{font-size:34px;margin:10px}
+.jPayout{grid-template-columns:1fr 1fr;gap:10px;text-align:center;padding:18px 0;font-size:20px}
+.jStore{margin:12px 0;padding:clamp(16px,1.6vw,30px)}
+.jShopHead{gap:15px}
+.jShopHead img{width:65px}
+.jShelf{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:18px}
+.jShelf.relics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jGood{background:linear-gradient(160deg,#2a2b38,#090f1e);padding:10px;display:flex;flex-direction:column;gap:10px;justify-content:space-between;border:1px solid #98744480}
+.jGood>.btn{margin-top:auto}
+.jGood .primary .jEye{color:#422b12}
+.jGood.sold{filter:saturate(.35) brightness(.66)}
+.jGood .jRelic{padding:4px;border:none;margin:0;background:none}
+.jGood .jRelicPic{width:min(24%,80px)}
+.jPack,.jSingle{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:5px;color:#ffe6b1;min-width:0}
+.jPack>span{width:64%;background:linear-gradient(145deg,#060b15,#273143);border:3px double var(--t);box-shadow:3px 3px 0 #5c5045,-3px -3px 0 #a18147;aspect-ratio:4/4.5;margin:7px auto 12px;transform:rotate(-7deg)}
+.jPack>span>svg{color:var(--t);font-size:34px}
+.jSingle img{width:100%;aspect-ratio:1.15;object-fit:cover;margin-bottom:8px}
+.jShelf .jSingle:hover{color:white}
+.jSingle b,.jPack b{font-size:14px}
+.jSingle small,.jPack small{font-size:12px}
+.jRelic{margin:9px 0;padding:10px 14px;background:#0b111db8;border:1px solid #584e41}
+.jRelic.worn{border-color:#af9056;background:linear-gradient(115deg,#2a261e,#171725)}
+.jRelicPic{width:70px;flex:none}
+.jRelic>div,.jMini>span{flex:1;min-width:0}
+.jRelic strong{color:#ffdf9c;font-size:16px}
+.jRelic strong small{color:#9fdef2;margin-left:8px;white-space:nowrap}
+.jRelic p{font-size:14px;line-height:1.6}
+.jReceipt{padding:10px 14px;margin-top:12px;background:#233532;color:#b6efcf;border-left:2px solid #80dcac}
+.jLoot{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:6px;margin-top:9px}
+.jDialog{max-width:min(95vw,1020px)}
+.jColumns{grid-template-columns:1fr 1fr;gap:18px}
+.jColumns section{min-width:0}
+.jEditHead{position:sticky;top:56px;background:#171614;z-index:2;padding:5px 0 10px;gap:9px}
+.jEditHead input{flex:1;min-width:0;width:50px}
+.jLine{margin:4px 0;background:#191c23;padding-right:5px;border:1px solid #9b7c4833}
+.jLine .glyph{width:30px;height:30px}
+.jMini{background:linear-gradient(90deg,color-mix(in srgb,var(--fi) 13%,#141521),#13151c);text-align:left;min-width:0;flex:1;gap:8px;padding-right:8px}
+.jMini:hover{filter:brightness(1.3)}
+.jMini span{display:grid}
+.jMini b,.jMini small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jMini b{color:#f0e1be;font-size:14px}
+.jMini small{font-size:12px;color:#c8bb9f}
+.jMini img{width:58px;height:53px;object-fit:cover}
+.jMini em{font-size:12px;color:#d6c2ab}
+.jPassIntro{padding-bottom:13px}
+.jPassList{max-height:60dvh;overflow:auto;position:relative}
+.jPassList section{gap:20px;background:#1b1b21;padding:13px 17px;border:1px solid #433b2d;margin-bottom:6px}
+.jPassList .next{border-color:#fac870;background:#392c1c}
+.jPassList section>b{font:700 20px var(--digits);color:#dfba76}
+.jPassList span{flex:1;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:15px}
+.jPassList svg{grid-row:1/3;color:#ffe2a1}
+.jPassList em{font-size:13px;color:#b7aa8d}
+.jPassList .claimed em,.jTable .earned{color:#89e3bc}
+.jPassList strong{color:#f5cd86;font-size:14px}
+.jTable>div{grid-template-columns:1.4fr repeat(4,1fr);gap:8px;border-bottom:1px solid #735e4244;padding:10px 0;align-items:center}
+.jTable b{color:#f8d18b}.jTable span{font-size:13px;color:#b8a285}
+.jTable small{display:inline-block}
+.jLog p{padding:8px;border-bottom:1px solid #594a37}
+.jProfile{grid-template-columns:minmax(130px,33%) 1fr;gap:24px;align-items:center}
+.jProfile img{width:100%;image-rendering:auto;border:1px solid var(--gold)}
+.jProfile p,.jProfile h2{margin:8px 0}
+#arena .fileHQ.rivalHQ,.fileHQ.rivalHQ{background:#141720;border-color:var(--foe)}
+#arena .rivalHQ .mapBlock,.rivalHQ .mapBlock{background:var(--enemyPic) center/cover;image-rendering:auto}
+#arena .rivalHQ .hqName,.rivalHQ .hqName{color:#ffe7b6;font-size:10.3cqw}
+#arena .rivalHQ .hqStatuses,.rivalHQ .hqStatuses{font-size:8cqw;color:var(--foe)}
+@media(max-width:1120px){
+ .jRoute{grid-template-columns:minmax(167px,.9fr) minmax(330px,2fr) minmax(221px,.94fr);gap:11px}
+ .jTravel{gap:11px}.jLegend{font-size:12px;gap:11px 4px}.jLegend svg{width:17px}
+ .jShelf:not(.relics){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .jShopHead img{width:46px}
+ .jGood .jRelic{flex-direction:column;align-items:center;gap:6px}
+ .jGood .jRelicPic{width:58px}
+ .jGood .jRelic p{font-size:13px}
+ .jLanding{gap:25px;grid-template-columns:1fr 335px;width:100%}
+ .jWelcome{padding-left:0}
+ .cpBannerPrize{display:none}.cpGo{margin-left:auto}
 }
-@keyframes cpTrain{from{transform:translateX(-250%)}to{transform:translateX(420%)}}
-.cpStop{--size:clamp(42px,3.8vw,60px);--node:#ffe4a0;position:absolute;transform:translate(-50%,-50%);height:var(--size);width:var(--size);display:grid;place-items:center;font:700 calc(var(--size)*.43) var(--digits);color:var(--node);z-index:1}
-.cpStop b,.cpStop:before,.cpStop:after{content:'';position:absolute;inset:0;background:#231b13;box-shadow:0 2px 7px #06050a;transform:rotate(45deg);scale:.73;border:2px solid var(--node)}
-.cpStop:after{inset:6%;scale:.69;border-width:1px;box-shadow:none;border-color:#e7bd674d;background:transparent}
-.cpStop b{display:grid;place-items:center;transform:none;box-shadow:none;scale:1;border:0;background:none;z-index:2;text-shadow:1px 1px 3px #19110a}
-.cpStop.locked{--node:#b8b0a9}
-.cpStop.locked:before{background:#1a1921;border-color:#74727b}
-.cpStop.done{--node:#a5dfbb}
-.cpStop.done:before{background:#122a25}
-.cpStop[aria-pressed=true]{--node:#ffdf94;z-index:2}
-.cpStop[aria-pressed=true]:before{background:#e7b85f;border:2px solid #fff0c1;box-shadow:0 0 0 4px #422a18,0 0 0 6px #dfb367,0 0 32px 8px #f6b84191}
-.cpStop[aria-pressed=true] b{color:#23190d;text-shadow:none}
-.cpStop[aria-pressed=true]:after{border-color:#81572a}
-.cpStop small{font:600 clamp(13px,1.05vw,17px)/1.35 var(--font);color:var(--node);position:absolute;top:calc(100% + 4px);letter-spacing:.06em;background:#0e0d12e8;white-space:nowrap;padding:3px 9px;border-bottom:1px solid #756049}
-.cpStop[aria-pressed=true] small{background:#1c130ded;border-bottom:2px solid #edbd63}
-.cpStop i{position:absolute;display:grid;place-items:center;top:-1px;right:-4px;width:20px;height:20px;background:#245140;border:1px solid var(--node);color:var(--node);font-size:10px;z-index:3}
-.cpStop.savedRun i{background:#715024;color:#fff2bd}
-.cpStop:hover,.cpStop:focus-visible{z-index:4}
-.cpStop:hover:before,.cpStop:focus-visible:before{border-color:#fff5c6;box-shadow:0 0 0 3px #5f4026,0 0 0 5px #e2b469}
-.cpStop:hover small{color:#fff3cb;border-color:#ffe7a9}
-.cpBelow{min-height:clamp(51px,7vh,70px);padding:7px clamp(8px,1.1vw,18px);gap:clamp(10px,1.8vw,26px);color:#d6c5a8;font-size:14px}
-.cpBelow b{font:700 21px var(--digits);color:#f1c070}
-.cpTicks{display:flex;gap:4px;flex:1}
-.cpTicks i{height:7px;background:#453b31;flex:1}
-.cpTicks i:nth-child(7){margin-right:6px}
-.cpTicks .filled{background:#8dc799}
-.cpTicks .next{background:#856539;box-shadow:inset 0 0 0 1px #d2a85d}
-.cpFile{display:flex;flex-direction:column;gap:0;padding:clamp(14px,1.35vw,21px);background:linear-gradient(120deg,#211c19,#141314 68%),var(--paper)}
-.cpFileTop{display:grid;grid-template-columns:minmax(0,37%) minmax(0,1fr);gap:clamp(12px,1.25vw,21px);align-items:center;padding-bottom:clamp(10px,1.65vh,21px);border-bottom:1px solid var(--cpLine)}
-.cpFigure{aspect-ratio:1;position:relative;min-height:0}
-.cpFigure img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;border:1px solid var(--cpEdge)}
-.cpFileTop span,.cpFileTop p{font-size:clamp(13px,1vw,16px);letter-spacing:.035em}
-.cpFileTop span{color:var(--cpAccent)}
-.cpFileTop em{color:#b79568}
-.cpFileTop h2{font-size:clamp(22px,1.78vw,31px);color:#fff1cb;line-height:1.25;letter-spacing:.04em;margin:7px 0}
-.cpFileTop p{color:#c8b799}
-.cpIntel{padding:clamp(12px,1.9vh,24px) 0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.22vh,17px)}
-.cpFormation{gap:12px}
-.cpFormation strong{font:700 clamp(17px,1.3vw,23px) var(--title);color:var(--cpAccent)}
-.cpFormation span{padding-left:12px;border-left:1px solid var(--cpLine);color:#e3c995;font-size:15px}
-.cpAlliance{color:#c8bba6;font-size:14px}
-.cpPicks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.cpPicks button{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:center;color:#ded3be}
-.cpPicks img{width:100%;aspect-ratio:1;object-fit:contain;border:1px solid #756149}
-.cpPicks button:is(:focus-visible,:hover) img{border-color:var(--pale);filter:brightness(1.15)}
-.cpPicks span{font-size:clamp(12px,.9vw,14px);max-width:100%;line-height:1.35}
-.cpTip{font-size:clamp(14px,1.04vw,16px);line-height:1.65;min-height:3.3em;color:#d6cdbb}
-.cpPay{padding:clamp(9px,1.2vh,14px) 1px;border-block:1px solid #8b6d40a1;justify-content:space-between;font-size:14px}
-.cpPay span{gap:7px;color:#f8db9b}.cpPay strong{font:bold 21px var(--digits);color:#ffce6f}
-.cpDeck{gap:10px;width:100%;text-align:left;padding:clamp(10px,1.45vh,18px) 0}
-.cpDeck>svg{color:var(--gold);flex:none}
-.cpDeck>span,.cpOption>span{display:flex;flex:1;min-width:0;flex-direction:column;align-items:stretch;gap:2px}
-.cpDeck b,.cpOption b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px;color:#efe0c3}
-.cpDeck em{color:var(--gold);font-size:14px}
-.cpDeck:hover em,.cpDeck:hover b{color:#fff3c4}
-.cpAction .btn{width:100%;padding-block:10px;min-height:48px;font-size:17px;letter-spacing:.12em}
-.cpOptions{display:grid;gap:9px}.cpOption{padding:9px;border:1px solid #625237;gap:12px;text-align:left;min-width:0}
-.cpOption[aria-pressed=true],.cpOption:hover{background:#422f1b;border-color:var(--gold);color:#f1c478}
-.cpOption img{height:55px;width:55px;object-fit:cover}
-.cpEnd{text-align:center;color:var(--dim)}.cpEnd h1{font-size:36px;color:#e89b84;margin:9px 0}.cpEnd.win h1{color:#f7d58f}
-.cpEarn{gap:10px;font:bold 31px var(--digits);color:#ffce75;justify-content:center;padding:18px 0;margin:14px 0;border-block:1px solid var(--hair)}
-.cpEarn small{font:14px var(--font);color:#dcc9a2}
-.cpActions{flex-wrap:wrap}
-
-@media(min-width:921px) and (max-height:820px){
- #app.campaign{padding-block:11px}
- .campaign>.head{padding-bottom:10px;margin-bottom:12px}
- .cpFile{padding:14px 17px}
- .cpFileTop{grid-template-columns:97px minmax(0,1fr);padding-bottom:10px}
- .cpIntel{padding:12px 0;gap:7px}
- .cpMap{aspect-ratio:auto;min-height:clamp(340px,58vh,550px)}
- .cpPicks img{width:min(100%,12.5vh)}
- .cpDeck{padding-block:9px}
+@media(max-width:850px){
+ .jRoute{grid-template-columns:1fr minmax(212px,32%);grid-template-rows:auto 1fr}
+ .jTravel{grid-area:1/2}.jAtlas{grid-area:1/1/3/2}
+ .jTravel .jTag,.jTravel p,.jTravel .jPass,.jTravel>.btn,.jTravel .jSockets{display:none}
+ .jTravel h1{font-size:24px}.jTravel{padding:0}
+ .jDetail{gap:10px}.jDestination>img,.jLocation{aspect-ratio:2.4}.jDestination small{margin-top:5px}
+ .jTravel .jKey{display:block;font-size:12px}
+ .jLanding{grid-template-columns:1fr;gap:17px;margin:12px auto}
+ .jWelcome{min-height:235px;justify-content:center}
+ .jIntro h1{font-size:43px}.jIntro p{font-size:14px}
+ .jTicket{gap:12px;width:100%;max-width:550px;margin:auto}
+ .jIntro p:nth-child(4){display:none}
+ .jMedal img{width:100%}.jEncounter{grid-template-columns:1fr 2.4fr}
+ .jColumns{gap:10px}.jMini em{display:none}
+ .jOffers .cardf.print .printedRules{font-size:6cqw}
 }
-@media(min-width:921px) and (max-height:670px){
- .cpFileTop{grid-template-columns:78px minmax(0,1fr)}
- .cpFileTop h2{font-size:21px;margin:3px 0}
- .cpPicks img{width:min(100%,10vh)}.cpAction .btn{min-height:38px;padding:6px}
- .cpTab{min-height:37px}.cpBelow{min-height:44px}
- .cpIntel{padding:8px 0;gap:5px}
+@media(max-width:640px){
+ .cpBanner{gap:10px;padding:17px 15px;min-height:109px}
+ .cpFlag{display:none}.cpTitle b{font-size:20px}.cpTitle small{font-size:11px}
+ .cpGo{font-size:12px;padding:8px 10px}.cpGo svg{display:none}
+ #app.campaign{width:95vw;padding:8px 0 16px}
+ .campaign>.head{padding-bottom:7px;margin:0;gap:6px}.campaign .head h2{font-size:19px}
+ .campaign>.head .glyph{width:31px;height:31px}.campaign>.head .context{display:none}
+ .jTop{gap:6px;padding:5px 0;flex-wrap:wrap;margin-bottom:6px}.jTop .row{gap:4px;margin-left:auto}
+ .jTop .btn{padding:4px 8px;font-size:13px}.jTop .btn svg{display:none}
+ .jTop .glyph{width:27px;height:30px}.jVitals{gap:10px}
+ .jVitals span,.jVitals .jEye{font-size:14px;gap:2px}.jVitals small{font-size:11px}
+ .jRoute{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:4px}
+ .jTravel,.jAtlas,.jDetail{grid-area:auto}.jTravel{display:flex;align-items:center;justify-content:space-between;gap:4px}
+ .jTravel .jLegend,.jTravel .jKey,.jTravel .jBossBrief img{display:none}
+ .jTravel h1{font-size:18px;white-space:nowrap}
+ .jTravel .jBossBrief{border:0;background:none;box-shadow:none;padding:0;text-align:right}
+ .jTravel .jBossBrief b,.jTravel .jBossBrief small{font-size:12px;display:inline}
+ .jTravel .jBossBrief b{margin-left:6px}
+ .jAtlas{height:calc(100dvh - 310px);min-height:280px}
+ .jRoad{min-height:calc(var(--steps)*70px)}
+ .jDetail{padding:12px 14px;gap:5px;position:relative}
+ .jDestination{display:flex;align-items:center;gap:10px}
+ .jDestination>img,.jLocation{width:56px;aspect-ratio:1.4}
+ .jDestination small,.jDetail p,.jHint{font-size:12px;line-height:1.55;margin:0}
+ .jDestination h2{font-size:17px}
+ .jDetail .jHint{border:0;padding-top:0}
+ .jDetail .btn{min-height:34px;padding:5px}
+ .jIntro{max-width:100%}.jWelcome{min-height:0;margin-top:20px;padding:0 5px}
+ .jWelcome .jMilestones{margin-top:12px;padding-top:9px;width:100%}
+ .jTicket{padding:18px}.jTeam .sigil{width:30px;height:30px}
+ .jTicket .row .btn{font-size:12px;padding:4px 7px}
+ .jColumns{grid-template-columns:1fr}.jColumns section{overflow:auto;max-height:31dvh}
+ .jColumns h3{position:sticky;top:0;padding:3px 0;margin:0 0 6px;background:#171614;font-size:15px;z-index:1}
+ .jDialog .dbody{padding:12px}.jDialog .dhead .mono{display:none}
+ .jEditHead{gap:4px;top:43px}.jEditHead .btn{padding:3px 7px;font-size:12px}.jEditHead .btn svg{display:none}
+ .jEditHead input{height:32px;font-size:13px;padding:0 6px}
+ .jMini img{width:45px;height:42px}.jMini small{font-size:10px}.jMini em{display:inline}
+ .jRelic{padding:7px;gap:6px}.jRelicPic{width:44px}.jRelic strong{font-size:14px}.jRelic p{font-size:12px}
+ .jShopHead img,.jShopHead small{display:none}.jShopHead{gap:7px}
+ .jShopHead .btn{padding:5px 8px;font-size:12px}.jShopHead h2{font-size:17px}
+ .jShelf.relics{grid-template-columns:1fr;gap:6px}.jGood.relic,.jGood.relic .jRelic{flex-direction:row;align-items:center}
+ .jGood.relic .btn{margin:auto 0;font-size:12px;padding:4px 8px}.jGood.relic .jRelic{flex:1}
+ .jGood.relic{padding:4px;gap:1px}.jGood .jRelicPic{width:42px}.jGood .jRelic p{font-size:12px}
+ .jShelf:not(.relics){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+ .jShelf .btn .jEye svg{display:none}.jSingle b{font-size:13px}
+ .jEncounter{grid-template-columns:1fr;position:relative}
+ .jMedal{position:absolute;right:21px;top:28px;width:62px;z-index:1}
+ .jMedal:before{display:none}.jEncounter h1{padding-right:40px;font-size:21px}
+ .jScene{width:100%;margin-top:10px;padding:17px}
+ .jReward .jOffers{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:15px;padding:6px 9% 14px;width:100%}
+ .jOffers>div{flex:0 0 min(92%,221px);scroll-snap-align:center}
+ .jOffers .cardf.print .printedRules{font-size:13px}
+ .jScene.jReward{width:100%}
+ .jPassList section{gap:10px;padding:9px 7px}.jPassList section>b{font-size:16px}
+ .jPassList svg{display:none}.jPassList span{display:block;font-size:13px}.jPassList small{display:block;font-size:10px}
+ .jPassList strong,.jPassList em{font-size:11px}
+ .jTable>div{grid-template-columns:1fr 1fr;gap:5px;padding:8px}
+ .jTable b{grid-column:1/-1}
+ .jProfile{grid-template-columns:1fr;gap:10px}.jProfile img{max-width:200px;margin:auto}
+ .jProfile p,.jDialog p{font-size:13px}
 }
-@media(max-width:1100px){
- .cpStop{--size:38px}.cpStop small{font-size:13px;padding:3px 5px}
- .cpLayout{grid-template-columns:minmax(0,1fr) 327px}
- .cpFigure{max-width:106px}
- .cpFileTop h2{font-size:21px}
- .cpFormation{gap:9px}
- .cpPay small{font-size:12px}
-}
-@media(max-width:920px){
- #app.campaign{width:min(96vw,766px);padding:10px 0 15px;justify-content:flex-start}
- .campaign>.head{margin-bottom:10px;gap:9px;flex-wrap:nowrap;padding-bottom:10px}
- .cpLayout{grid-template-columns:minmax(0,1fr);gap:10px}
- .cpTab{min-height:39px;gap:11px}
- .cpMap{flex:none}
- .cpAtlas{padding:3px}
- .cpBelow{min-height:40px;padding:5px 6px}
- .cpFile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 22px;align-items:center}
- .cpFileTop{grid-column:1;grid-row:1;grid-template-columns:76px minmax(0,1fr);padding:0;border:0}
- .cpFileTop h2{margin:2px 0}
- .cpIntel{grid-column:2;grid-row:1/4;padding:0;gap:6px}
- .cpPay{grid-column:1;grid-row:2;padding:7px 0}
- .cpDeck{grid-column:1;grid-row:3;padding:0}
- .cpAction{grid-column:1/3}
- .cpPicks img{width:min(100%,84px)}
- .cpTip{min-height:0;line-height:1.45}
- .cpAction .btn{min-height:40px;padding:7px}
-}
-@media(max-width:660px){
- .cpBanner{padding:13px 12px;gap:10px;margin-bottom:16px;background-position:center,50% 13%}
- .cpBannerPrize{display:none}.cpGo{font-size:14px;padding:8px 11px;gap:5px;margin-left:auto}
- .cpTitle b{font-size:20px}.cpTitle small{font-size:12px;letter-spacing:0}
- .cpFlag{font-size:18px;width:35px;height:43px;padding-bottom:4px}
- .cpWallet{font-size:17px;gap:5px;padding-right:0}.cpWallet small{font-size:12px}
- .cpTab{font-size:15px;min-height:33px;letter-spacing:.04em;gap:8px}
- .cpTab span{font-size:12px}.cpTabs{padding:2px 2px 0}
- .cpMap{margin:4px 2px 0}.cpMap:after{box-shadow:inset 0 0 18px #15131ab8}
- .cpStop{--size:32px}
- .cpStop small{font:600 12px/1.4 var(--font);padding:1px 3px;letter-spacing:0;top:calc(100% + 2px)}
- .cpStop i{height:16px;width:16px;top:-4px;right:-5px;font-size:9px}
- .cpStop[aria-pressed=true]:before{box-shadow:0 0 0 3px #422a18,0 0 0 4px #dfb367,0 0 15px 4px #f6b84178}
- .cpBelow{font-size:12px;gap:8px}
- .cpBelow b{font-size:16px}
- .cpTicks{gap:2px}.cpTicks i{height:5px}.cpTicks i:nth-child(7){margin-right:3px}
- .cpBelow .btn{font-size:12px;min-height:30px;padding:4px 7px}
- .cpFile{padding:13px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}
- .cpFileTop{grid-column:1/3;grid-template-columns:64px minmax(0,1fr);padding:0}
- .cpFileTop>div:last-child{display:grid;grid-template-columns:1fr auto;gap:2px}
- .cpFileTop span{grid-column:1/3}.cpFileTop p{align-self:center;font-size:12px}
- .cpFileTop h2{font-size:20px}
- .cpIntel{grid-column:1/3;grid-row:2;display:grid;grid-template-columns:auto 1fr;gap:6px 8px;align-items:center}
- .cpFormation strong{font-size:16px}.cpFormation span{font-size:13px;padding-left:7px}
- .cpAlliance{font-size:12px;text-align:right}
- .cpPicks,.cpTip{grid-column:1/3}.cpPicks button{gap:2px}
- .cpPicks img{width:min(100%,clamp(63px,9.5vh,90px))}
- .cpPay{grid-column:1/3;grid-row:3}
- .cpPay strong{font-size:18px}.cpDeck{grid-row:4;grid-column:1;gap:5px}
- .cpDeck b{font-size:14px}.cpDeck em{font-size:12px}.cpDeck>svg:last-child{display:none}
- .cpDeck small{font-size:12px}
- .cpAction{grid-column:2;grid-row:4}.cpAction .btn{font-size:15px;letter-spacing:.02em}
- #dialog .cpActions{gap:6px;justify-content:center}
- #dialog .cpActions .btn{font-size:13px;padding:5px 9px;gap:4px;flex:1}
- #dialog .cpActions .btn svg{display:none}
- #dialog .cpOption b{font-size:14px}.cpOption small{font-size:12px}
-}
-@media(max-width:380px){
- .cpFlag{display:none}.cpGo{padding:7px 8px}.cpWallet small{display:none}
- .cpStop{--size:29px}.cpStop small{font-size:11px}
- .cpFile{padding:11px}
- .cpDeck>svg{display:none}
- .cpAction .btn{font-size:14px}
- .cpAlliance{font-size:11px}.cpFormation strong{font-size:15px}.cpFormation span{font-size:12px}
-}
-/* 未建卡组的玩家仍可查看地图，从第一关直接生成合法卡组。 */
-.duelEmpty{padding:clamp(20px,3vw,46px);border:1px solid var(--hair);background:linear-gradient(110deg,#251f1af5,#111217e8);border-radius:16px 4px;display:flex;gap:21px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.duelEmpty p{font-size:14px;color:var(--dim);margin-top:8px}
-.duelEmpty h3{font-size:23px;letter-spacing:.08em}
-.duelEmpty .btn{min-height:42px}
-@media(max-width:520px){.duelEmpty .row{display:flex;gap:7px;width:100%}.duelEmpty .btn{flex:1;padding:5px 8px;font-size:13px}}
-/* 只有一副或尚无卡组时，单独给闯关一幅完整的路线画。 */
-.cpChapterNote{display:none}
-.cpGo{border-radius:24px}
-.cpBanner{border-radius:14px 4px;overflow:hidden}
-.cpWallet:hover small{color:#fff1c4}
-.duelChoice.soloPair .deckList:empty{display:none}
-.duelChoice.soloPair .deckList:not(:empty){grid-template-columns:1fr;padding:0}
-.duelChoice.soloPair .duelEmpty{display:flex;flex-direction:column;align-items:stretch;padding:12px;gap:clamp(12px,2.7vh,26px);border-radius:14px 4px}
-.duelEmpty>img{display:block;object-fit:cover;object-position:50% 45%;width:100%;height:clamp(135px,27vh,300px);border-radius:9px 3px}
-.duelEmpty>div{margin:0 10px}
-.duelEmpty .row{margin-bottom:9px;width:auto}
-.duelEmpty .btn{flex:1}
-.soloPair .cpBanner{isolation:isolate;background:linear-gradient(180deg,#130e14a8,transparent 30%,#0d0b104d 55%,#0a090ffc 100%),var(--cpCity) 45% center/cover no-repeat}
-@media(min-width:881px){
- [data-screen=duelChoice] main.duelChoice.soloPair{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(380px,1fr);align-content:center;align-items:start;grid-template-rows:auto auto auto;column-gap:clamp(20px,3vw,54px);width:min(92vw,1280px);min-height:95dvh}
- .duelChoice.soloPair .head{grid-column:1/-1;margin-bottom:clamp(20px,4.3vh,46px)}
- .soloPair .cpBanner{grid-column:1;grid-row:2/4;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto auto;align-items:end;align-self:stretch;min-height:clamp(392px,57vh,640px);margin:0;gap:clamp(17px,3vh,34px);padding:clamp(22px,2.7vw,46px);border-radius:18px 4px}
- .soloPair .cpChapterNote{display:flex;grid-column:1/-1;align-items:center;align-self:start;gap:14px;margin:-3px 0 0 57px;color:#fff1be;text-shadow:0 1px 4px #000;font:600 clamp(13px,1vw,16px) var(--font);letter-spacing:.07em}
- .soloPair .cpChapterNote i{height:1px;width:clamp(15px,3vw,48px);background:#f6d7a4}
- .soloPair .cpFlag{position:absolute;top:1px;left:clamp(22px,2.7vw,46px);width:40px;height:clamp(50px,5vw,73px)}
- .soloPair .cpTitle{grid-column:1/-1;gap:10px}
- .soloPair .cpTitle b{font-size:clamp(36px,3.7vw,64px);letter-spacing:.14em;color:#fff0ce}
- .soloPair .cpTitle small{font-size:clamp(15px,1.27vw,19px)}
- .soloPair .cpBannerPrize{margin:0;align-self:center;font-size:clamp(16px,1.3vw,22px)}
- .soloPair .cpGo{justify-self:end;min-height:44px}
- .duelChoice.soloPair .duelLead{margin:0 0 20px;align-self:end}
- .duelChoice.soloPair .duelLead h2{font-size:clamp(24px,2.1vw,34px)}
- .duelChoice.soloPair .deckList,.duelChoice.soloPair .duelEmpty{grid-column:2;grid-row:3;align-self:stretch}
- .duelChoice.soloPair .deckList .deckTop{height:clamp(155px,25vh,270px)}
- .duelChoice.soloPair .deckList>.saved{gap:clamp(10px,1.8vh,18px)}
- .duelChoice.soloPair .saved .dtitle h3{font-size:clamp(20px,1.8vw,29px)}
- .duelChoice.soloPair .saved>.row .btn.primary{min-height:42px;padding-inline:22px}
-}
-@media(max-width:880px){
- .duelChoice.soloPair .cpBanner{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-content:end;min-height:clamp(174px,28vh,280px);background-position:50% 30%;background-image:linear-gradient(180deg,transparent 10%,#110b11b0 58%,#0b0a0ff7 98%),var(--cpCity)}
- .soloPair .cpFlag{position:absolute;top:1px;left:16px;width:36px;height:44px}
- .soloPair .cpTitle{grid-column:1/-1}
- .soloPair .cpTitle b{font-size:29px}
- .soloPair .cpBannerPrize{margin:0;display:flex;grid-column:1}
- .soloPair .cpGo{justify-self:end;grid-column:2;grid-row:2;padding:7px 16px;font-size:14px}
- .duelChoice.soloPair .duelLead{margin:18px 0 12px}
- .duelEmpty>img{height:clamp(115px,18vh,196px)}
-}
-@media(max-width:410px){
- .duelEmpty>div{margin:0 1px}
- .duelEmpty h3{font-size:19px}
- .duelEmpty p{font-size:13px}
- .soloPair .cpTitle small{font-size:13px}
- .soloPair .cpBannerPrize{font-size:14px}
- .duelEmpty .btn{padding-inline:4px}
-}
+@media(max-width:365px){.jVitals>span:last-child,.jGood.relic .jRelicPic,.jShopHead svg{display:none}.jTop .btn{padding-inline:5px}}

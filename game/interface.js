@@ -61,13 +61,14 @@ function toast(text){
  toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2600)
 }
 function setPage(key){
+ if(screen==='battle')for(const el of $$('body > .floatHit.deltas'))el.remove()
  screen=key;document.body.dataset.screen=key;app.className=key
  Music.screen(key)
  document.documentElement.scrollTop=0;dismiss()
 }
 function dismiss(){
  if(dialog.open){dialog.close();let fn=dlgClose;dlgClose=null;if(fn)fn()}
- document.body.classList.remove('modal')
+ if(!dialog.open)document.body.classList.remove('modal')
 }
 function modal(title,body,tag='',cb=null,cls=''){
  dlgClose=cb;dialog.className=cls
@@ -93,10 +94,10 @@ function home(){
  <section class="home">
  ${tile('build','01','decks','卡牌构筑','管理卡组，编排出战阵容')}
  ${tile('rules','02','rules','规则说明','战场、兵种与关键词')}
- ${tile('duel','03','duel','AI 对决','自由对决 · 闯关挑战')}
+ ${tile('duel','03','duel','AI 对决','战役模式 · 自由对决')}
  ${tile('online','04','online','联网模式','异地对战 · 观战')}
  </section>${divider}
- <footer class="foot row">${Vault.door()}<button ${actAttr('album')}>${ico('book',19)} 卡牌收录册<span class="mono">${all.length}</span></button><button ${actAttr('sources')}>资料出处</button><span class="spacer"></span><span>非官方同人作品</span><i></i><b class="mono">DEMO　1.2</b></footer>`
+ <footer class="foot row">${Vault.door()}<button ${actAttr('album')}>${ico('book',19)} 卡牌收录册<span class="mono">${all.length+WarCards.extra.length}</span></button><button ${actAttr('sources')}>资料出处</button><span class="spacer"></span><span>非官方同人作品</span><i></i><b class="mono">DEMO　2.0</b></footer>`
 }
 function embers(){
  const canvas=$('.embers'),c=canvas.getContext('2d'),list=Array.from({length:58},()=>[Math.random()*512,Math.random()*288,Math.random()*50,Math.random()*.18+.09])

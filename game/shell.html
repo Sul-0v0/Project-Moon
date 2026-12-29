@@ -109,10 +109,24 @@ main{position:relative;display:flex;flex-direction:column;min-height:100dvh;widt
 .tile-online strong{writing-mode:vertical-rl;font-size:clamp(20px,2vw,32px);letter-spacing:.28em;color:#c3b49b}
 .tile-online small{margin-top:14px;color:#c4b8a3}
 .tile-online .artbox img{object-position:50% 32%}
+.pmOpening{position:fixed;inset:0;display:grid;gap:16px;align-content:center;justify-items:center;z-index:2;background:radial-gradient(ellipse at center,#2b221866,#0c0b0a 68%);color:#e6bb77;pointer-events:none}
+.pmOpening h1{font:700 clamp(32px,4vw,50px)/1.2 var(--title);letter-spacing:.16em;text-indent:.16em;color:#ffe3ac}
+.pmOpening span{font-size:13px;letter-spacing:.18em}
+.pmOpening svg{width:96px;height:96px;filter:drop-shadow(0 0 15px #e3a04f3d)}
+@media(prefers-reduced-motion:no-preference){.pmOpening svg circle:nth-child(2){transform-origin:center;animation:pmOrbit 18s linear infinite}}
+@keyframes pmOrbit{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body data-screen="home">
 <div id="scene" aria-hidden="true"><canvas id="hall" class="stage" width="512" height="288"></canvas><canvas class="embers" width="512" height="288"></canvas></div>
-<main id="app"></main>
+<main id="app"><div class="pmOpening" role="status">
+ <svg aria-hidden="true" viewBox="0 0 108 108" fill="none" stroke="currentColor">
+  <circle cx="54" cy="54" r="49" stroke-opacity=".36"/><circle cx="54" cy="54" r="46" stroke-dasharray="1 5.021" stroke-width="3"/>
+  <path d="M54 13 95 54 54 95 13 54Z" stroke-opacity=".66"/>
+  <path fill="#e9bb71" stroke="none" d="M64 29a25 25 0 1 0 12 37A23 23 0 0 1 64 29Z"/>
+  <path d="m66 35 3 10 9 3-9 3-3 10-3-10-9-3 9-3Z" fill="#ffefc6"/>
+ </svg>
+ <h1>月亮计划</h1><span>正在载入卡牌与配乐</span><noscript>请启用 JavaScript 后重新打开游戏。</noscript>
+</div></main>
 <dialog id="dialog"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>

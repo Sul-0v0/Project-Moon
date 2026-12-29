@@ -1,78 +1,39 @@
 'use strict'
-// node checks/skins.cjs --pack 仅在原始插画图集更新后重建嵌入资源。
+// node checks/skins.cjs --all --release 核对 423 张超框卡及可叠加的套装。
 // node checks/skins.cjs 使用独立浏览器上下文验收，不修改游戏或浏览器存档。
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('node:url')
 const {chromium}=require(path.resolve(path.dirname(process.execPath),'../node_modules','playwright'))
 const {pm}=require('../build.cjs')
 const local=k=>path.resolve(__dirname,'..',k),read=k=>fs.readFileSync(local(k),'utf8')
-const args=new Set(process.argv.slice(2)),source=read('game/skins.js')
-const bank='art/skin-bank.json',manifest=JSON.parse(source.match(/const sheets=(\{[^\n]+\})/)[1])
-const ids=numbers=>numbers.map((n,i)=>pm.factions[i].mark+'-'+String(n).padStart(3,'0'))
-const urls=Object.values(manifest).flatMap(ids)
-assert.equal(urls.length,70);assert.equal(new Set(urls).size,70)
-assert.ok(urls.every(id=>pm.pool.some(c=>c.id===id)))
-async function pack(browser){
- const page=await browser.newPage(),art={}
- try{
-  for(const [name,nums] of Object.entries(manifest)){
-   const png=local('art/skin-'+name+'.png')
-   await page.goto(pathToFileURL(png).href)
-   const tiles=await page.evaluate(async()=>{
-    const img=document.images[0];await img.decode()
-    const w=img.naturalWidth,h=img.naturalHeight
-    if(w!==1254||h!==1254)throw Error('图集尺寸改变，请复核切分坐标')
-    const tile=document.createElement('canvas');tile.width=tile.height=256
-    const g=tile.getContext('2d',{alpha:false});g.imageSmoothingQuality='high'
-    return Array.from({length:14},(_,n)=>{
-     const x=n%4,y=n>>2,pad=6
-     g.drawImage(img,Math.round(x*w/4)+pad,Math.round(y*h/4)+pad,w/4-2*pad,h/4-2*pad,0,0,256,256)
-     return tile.toDataURL('image/webp',.86).split(',')[1]
-    })
-   })
-   ids(nums).forEach((id,i)=>{art[id]=tiles[i]})
-  }
-  assert.equal(new Set(Object.values(art)).size,70)
-  const json=JSON.stringify(art)
-  fs.writeFileSync(local(bank),json);console.log('Atlas',Object.keys(art).length,'WebP images, JSON bytes',json.length)
- }finally{await page.close()}
+const args=new Set(process.argv.slice(2))
+const cards=[...pm.all,...pm.WarCards.extra].filter(c=>c.rank===3)
+assert.equal(cards.length,423)
+assert.equal(new Set(cards.map(c=>c.id)).size,423)
+function checkArchive(){
+ const files=cards.map((card,i)=>'art/campaign/foil'+(i<103?i:i+9)+'.webp')
+ const inventory=new Set()
+ for(const file of files){
+  const bytes=fs.readFileSync(local(file))
+  assert.equal(bytes.subarray(8,12).toString(),'WEBP',file)
+  inventory.add(bytes.toString('base64'))
+ }
+ assert.equal(inventory.size,423)
+ console.log('423 distinct WebP illustrations')
 }
 function localTest(){
- let html=read(args.has('--release')?'月亮计划卡牌对战.html':'checks/gallery.html')
+ const html=read(args.has('--release')?'月亮计划卡牌对战.html':'checks/preview.html')
  const start='drawHall();grain();'
- const updated=source.replace('/* SKIN_BANK */{}',()=>read(bank))
- // 旧的离线检查页没有商店时，仅在内存中接入当前商店源码，并使用模拟的全收藏测试存档。
- if(args.has('--release'))assert.ok(html.includes('const Skins=')&&html.includes('const Vault=')&&html.includes('const Music='),'请先完成构建以检查正式版')
- if(!html.includes('const Skins=')){
-  const mount=read('game/vault.js')+'\n'+"db.vault.owned=Skins.items.filter(i=>i.source!=='free').map(i=>i.id);"
-  const a=html.indexOf('const $=(q,base=document)'),b=html.indexOf('const registry=[',a)
-  if(a<0||b<a)throw Error('gallery 接口位置已变更')
-  html=html.slice(0,a)+read('game/interface.js')+'\n'+html.slice(b)
-  html=html.replace('function illustration(card){','function illustration(card){const skinTest=Skins.cardArt(card);if(skinTest)return skinTest;')
-   .replace('districtMap(fi)}','Skins.hqArt(fi)||districtMap(fi)}')
-   .replace("modal('设置',"+String.fromCharCode(96),"modal('设置',"+String.fromCharCode(96)+'$'+'{Skins.chooser()}')
-   .replace(start,()=>updated+'\n'+mount+'\n'+start+'Skins.apply();')
-  if(!html.includes('const Music=')&&fs.existsSync(local('game/music.js'))){
-   const settings=read('game/main.js').match(/function settings\(\)\{[\s\S]*?\n\}/)[0]
-   html=html.replace(/function settings\(\)\{[\s\S]*?\n\}/,()=>settings).replace(start,()=>read('game/music.js')+'\n'+start)
-  }
- }else if(!args.has('--release')){
-  const a=html.indexOf('const Skins='),b=html.indexOf('})()',html.indexOf('return {items,preview',a))
-  if(a>=0&&b>a)html=html.slice(0,a)+updated+html.slice(b+4)
- }
- const exportQA='window.skinQA={Skins,Vault,all,illustration,headquartersCard,home,Music};'
- const unlock=args.has('--all')?"db.vault.owned=Skins.items.filter(i=>i.source!=='free').map(i=>i.id);":''
- html=html.replace(start,start+exportQA+unlock)
- const css=['harmony','vault','skins'].map(k=>'game/'+k+'.css').filter(k=>fs.existsSync(local(k))).map(read).join('\n')
- return args.has('--release')?html:html.replace('</style>',()=>css+'\n</style>')
+ const exportQA='window.skinQA={Skins,Vault,all:[...all,...WarCards.extra],illustration,headquartersCard,home,Music};'
+ const unlock=args.has('--all')?"db.vault.owned=Skins.items.filter(i=>i.source!=='free').map(i=>i.id);db.journey.defeated=Array.from({length:22},(_,i)=>i);db.journey.by.forEach(s=>Object.assign(s,{floor:3,elite:3,boss:3}));":''
+ assert(html.includes(start)&&html.includes('const Skins='))
+ return html.replace(start,start+exportQA+unlock)
 }
-async function check(browser,html,width,height){
+async function check(browser,url,width,height){
  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce',locale:'zh-CN'})
  const errors=[],tag=width>500?'desk':width>350?'phone':'small'
  page.on('pageerror',e=>errors.push(e.message))
  try{
-  const url=pathToFileURL(local('checks/gallery.html')).href
   await page.route(/^https?:/,r=>r.abort())
-  await page.route(url,r=>r.fulfill({status:200,body:html,contentType:'text/html;charset=UTF-8'}))
   await page.goto(url);page.setDefaultTimeout(6000)
   await page.waitForSelector('#app .tile')
   const snap=async(name)=>{
@@ -138,7 +99,8 @@ async function check(browser,html,width,height){
      preview.append(div)
      if(item.kind==='card'||item.kind==='hq'){
       const active=Vault.active(item.kind)
-      for(let i=0;i<14;i++){
+      const size=item.kind==='hq'||item.id==='original'?14:Skins.visible(item).length
+      for(let i=0;i<size;i++){
        const uri=Skins.artFor(item,i)
        if(item.id==='original'){if(uri)throw Error('原装套无单独异画');continue}
        if(!uri)throw Error('缺少图册 '+item.id+' '+i)
@@ -156,7 +118,7 @@ async function check(browser,html,width,height){
        if(alternate){
         if(alternate!==illustration(card))throw Error(card.name)
         const img=new Image();img.src=alternate;await img.decode()
-        if(img.naturalWidth!==256)throw Error('大小异常')
+        if(img.naturalWidth!==288)throw Error('大小异常')
         checks.card++;allPics.add(alternate)
        }
       }
@@ -172,7 +134,7 @@ async function check(browser,html,width,height){
      assertStack()
      function assertStack(){
       const equippedArt=all.filter(card=>Skins.cardArt(card))
-      if(equippedArt.length!==70)throw Error('套装没有同时启用')
+      if(equippedArt.length!==423||equippedArt.some(c=>c.rank!==3))throw Error('套装没有同时启用')
       Vault.equip(items.find(i=>i.id==='original'))
       if(all.some(card=>Skins.cardArt(card)))throw Error('初版插画没有重置')
      }
@@ -180,8 +142,8 @@ async function check(browser,html,width,height){
     checks.distinct=allPics.size
     return checks
    })
-   assert.equal(result.ids,25)
-   if(!result.locked){assert.equal(result.card,70);assert.equal(result.hq,70);assert.equal(result.distinct,140)}
+   assert.equal(result.ids,50)
+   if(!result.locked){assert.equal(result.card,423);assert.equal(result.hq,70);assert.equal(result.distinct,493)}
    console.log('Skin checks',result)
    await snap('catalog')
    await page.locator('#skinTest').evaluate(el=>el.remove())
@@ -235,14 +197,18 @@ async function check(browser,html,width,height){
  }catch(e){console.error(errors);throw e}finally{await page.close()}
 }
 ;(async()=>{
- const browser=await chromium.launch({channel:'msedge',headless:true,args:['--disable-background-networking','--no-first-run']})
+ const browser=await chromium.launch({channel:'msedge',headless:true,args:['--disable-background-networking','--no-first-run','--host-resolver-rules=MAP * ~NOTFOUND']})
  try{
-  if(args.has('--pack'))await pack(browser)
+  if(args.has('--release')||args.has('--all'))checkArchive()
   if(!args.has('--only-pack')){
-   const html=localTest()
-   await check(browser,html,1459,949)
-   await check(browser,html,390,844)
-   if(args.has('--all'))await check(browser,html,320,680)
+   // 资源齐备后约 96 MB，使用临时文件以免调试协议再次按 base64 封装整页。
+   const fixture=path.join(__dirname,'gallery-fixture-'+process.pid+'.html'),url=pathToFileURL(fixture).href
+   fs.writeFileSync(fixture,localTest(),{flag:'wx'})
+   try{
+    await check(browser,url,1459,949)
+    await check(browser,url,390,844)
+    if(args.has('--all'))await check(browser,url,320,680)
+   }finally{fs.unlinkSync(fixture)}
   }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

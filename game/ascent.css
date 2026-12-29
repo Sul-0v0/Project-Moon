@@ -1,0 +1,35 @@
+/* 营地选择、叠加难度与开战状态牌 */
+.jLevelSelect,.jLevel{display:flex;gap:12px;align-items:center;background:#171622b0;border:1px solid #8d724e;padding:10px 13px;color:#ffe1a3;text-align:left}
+.jLevelSelect{justify-content:space-between;background:linear-gradient(95deg,#432a20,#1a1b25)}
+.jLevelSelect small{display:flex;align-items:center;gap:4px;color:#ecc27a}
+.jLevels{display:grid;gap:7px;margin-top:16px}
+.jLevel[aria-pressed=true]{background:linear-gradient(95deg,#452b1f,#252231);border-color:#f8bd63}
+.jLevel:not(:disabled):hover,.jLevelSelect:hover{border-color:#ffe3a1}
+.jLevel:disabled{opacity:.72;color:#cfbda4}
+.jLevel span,.jCampChoices button span{flex:1;min-width:0}
+.jLevel i{font:700 23px var(--digits);border-right:1px solid #e2ac5740;color:#efc785;padding-right:12px}
+.jLevel small{display:block;line-height:1.55;font-size:14px;margin-top:4px;color:#e8ddc9}
+.jCampChoices small{font-size:14px;line-height:1.4}
+.jCampChoices button:disabled:not(.taken){opacity:.5}
+.jCampChoices button.taken{opacity:1;border-color:#87cdaa;color:#acffcc;background:#173626}
+.jSkillBrief{display:grid;gap:7px}
+.jProfile .jForecast{display:block;width:fit-content;margin-top:4px;padding:2px 9px;background:#80c5ff10;border-left:2px solid #8cbbdf;font-size:.88em;font-variant-numeric:tabular-nums}
+.jSkillBrief b,.jSkillBrief strong,.jHQSkill b{color:#f1c47a}
+.jSkillBrief>small,.jProfile .jSkillCap,.jProfile small{color:#a2d9f8}
+.jSkillBrief>p{margin:0;line-height:1.55}
+.jSkillBrief>small{line-height:1.5;font-size:12px}
+@media(min-width:641px){.jShelf.relics:has(>:last-child:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.jShelf:not(.relics):has(>:last-child:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:640px){.jLevel{gap:7px;padding:8px}.jLevel small,.jCampChoices small{font-size:12px}.jLevel i{font-size:17px;padding-right:8px}.jSkillBrief{gap:3px}.jSkillBrief b{font-size:13px}.jDetail:has(.jSkillBrief){margin-bottom:15px}.jRoute:has(.jSkillBrief) .jAtlas{height:calc(100dvh - 425px)}}
+.panicNotice{font-size:clamp(12px,1vw,16px);color:#ffd0bb;padding:5px 10px;background:linear-gradient(90deg,transparent,#6b2028aa,transparent);text-align:center}
+.print.cardf[data-card="STATUS-PANIC"],.hcard[data-card="STATUS-PANIC"]{--fi:#df4b54!important;--band:#792c39!important;--letter:#fff2d0!important;--deep:#872d34!important;--light:#ffb998!important;border-color:#da6551;box-shadow:0 0 12px #9f2626a1}
+.hcard[data-card="STATUS-PANIC"] .miniGrade{letter-spacing:0;color:#fec2b4}
+.fxPanicShade{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(50px,15dvh,190px) 15px 0;background:radial-gradient(ellipse at 50% 70%,#802535b8,#070710cc 66%);text-align:center;pointer-events:none}
+.fxPanicShade strong{font:800 clamp(30px,5.7dvh,64px) var(--title);text-shadow:0 0 21px #ff1d27;color:#ffdfc1}
+.fxPanicShade span{font:bold clamp(12px,2dvh,23px) var(--font);color:#ffdfbf;letter-spacing:.05em;margin-top:6px}
+.fxPanicCard{position:absolute;display:grid;aspect-ratio:.665;grid-template-rows:auto 1fr auto;translate:-50% -50%;padding:4px;border:2px solid #f4a57e;box-shadow:0 0 4px #160500,0 0 28px #e7333360;background:#190e16;border-radius:5px;text-align:center;pointer-events:none;z-index:3}
+.fxPanicCard img{grid-row:2;width:100%;height:100%;min-height:0;image-rendering:pixelated;object-fit:cover}
+.fxPanicCard b,.fxPanicCard small{font-size:clamp(11px,1.2vw,20px);color:#fff1d1;background:#812b37;padding:4px 0}
+.fxPanicCard b{grid-row:1}.fxPanicCard small{font-size:clamp(10px,1vw,15px);color:#ffd499;background:#292133}
+.fxPanicCard.toHand{box-shadow:0 0 24px #ffb4369c;border-color:#ffd384}
+@media(max-height:550px){.fxPanicCard{max-width:15dvh}.fxPanicShade{padding-top:10px}.fxPanicShade strong{font-size:24px}.fxPanicCard small{font-size:9px}}

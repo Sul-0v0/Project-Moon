@@ -83,7 +83,7 @@ function searchState(v){
 }
 function copyForSearch(s){
  const clone=u=>({...u,coop:[...u.coop],flags:{...u.flags}})
- return {...s,queue:[],front:s.front.map(clone),p:s.p.map(m=>({...m,deck:m.deck.slice(),back:m.back.map(clone),hand:m.hand.map(i=>({...i}))}))}
+ return {...s,...(s.journey?{journey:{...s.journey,uses:{...s.journey.uses}}}:{}),queue:[],front:s.front.map(clone),p:s.p.map(m=>({...m,deck:m.deck.slice(),back:m.back.map(clone),hand:m.hand.map(i=>({...i}))}))}
 }
 function estimate(s,p){
  if(s.phase==='over')return s.winner===p?100000:s.winner<0?0:-100000

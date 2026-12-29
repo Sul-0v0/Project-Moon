@@ -5,6 +5,13 @@ const Music=(()=>{
   {kind:'music',id:'chimes',name:'子夜钟表店',desc:'原创器乐 · 钢琴与大提琴的夜间爵士。',source:'shop',price:120,duration:'1:04'},
   {kind:'music',id:'furnace',name:'夜行快车',desc:'原创器乐 · 手风琴与弦乐的急促探戈。',source:'draw',price:0,duration:'1:00'}
  ].filter(i=>i.id==='silent'||!!bank[i.id])
+ const titles=['雨巷短兵','齿轮巷口','桥下疾行','双灯未熄','极限工时','迟到的婚礼','白浪以北','帐前鸣雷','仇账霓虹','四象裁决','无主之信','九重火','钉下的钟声','空穗','荒原奔袭','谒见之礼','血债低音','破碎展厅','林间三兆','第十二刻','重石复始','书页尽头','十把空椅','双人座','三道敲门声','苍白复调','失谐返场','只余独奏','最终裁决']
+ const encounters=['street1','street2','street3',...WarCards.enemies.map(e=>e.id)]
+ encounters.forEach((slug,i)=>{
+  const id='road-'+slug,e=WarCards.enemies[i-3]
+  if(bank[id])items.push({kind:'music',id,name:titles[i],desc:'战役原声 · '+(e?e.name+(e.phase===2?' · 第二乐章':''):'都市遭遇战'),duration:'1:00',price:i===0||i===6?150:0,
+   source:i===0||i===6?'shop':i===1||i===10?'draw':'pass'})
+ })
  const player=new Audio(),cache=new Map()
  player.preload='none';player.loop=true
  let seq=0,playingId='',previewId='',dbPromise,restorePrompt=false,stopped=false,loading=false
@@ -69,7 +76,8 @@ const Music=(()=>{
   })
  }
  async function sync(){
-  const track=previewId?findSong(previewId):screen==='battle'&&!stopped?Vault.active('music'):null
+  const score=game?.campaign&&db.campaignMusic!==false?findSong('road-'+game.campaign.music):null
+  const track=previewId?findSong(previewId):screen==='battle'&&!stopped?(score||Vault.active('music')):null
   const value=db.volume*db.bgmVolume*.0001
   player.volume=clamp(value,0,1)
   if(!track||track.id==='silent'){if(playingId)halt();return}
@@ -107,11 +115,13 @@ const Music=(()=>{
  function settings(){
   return `<label class="switchline">音乐音量<input type="range" min="0" max="100" aria-label="音乐音量" id="musicVolume" value="${db.bgmVolume}"><b id="musicVol">${db.bgmVolume}%</b></label>
   <div class="switchline trackLine"><label for="musicSelect">战斗音乐</label><select id="musicSelect">${options()}</select>${btn('导入','addTrack','','upload','sm')}</div>
+  <label class="switchline">战役自动播放遭遇配乐<input id="campaignMusic" type="checkbox" ${db.campaignMusic===false?'':'checked'}></label>
   <div id="musicWarn" role="status"></div>`
  }
  function bindSettings(){
   const vol=$('#musicVolume'),list=$('#musicSelect')
   if(!vol||!list)return
+  $('#campaignMusic').onchange=e=>{db.campaignMusic=e.target.checked;save();sync()}
   vol.oninput=()=>{db.bgmVolume=+vol.value;$('#musicVol').textContent=db.bgmVolume+'%';save();sync()}
   list.onchange=()=>{
    if(!Vault.equip(findSong(list.value)))list.innerHTML=options()

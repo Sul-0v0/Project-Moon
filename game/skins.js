@@ -1,12 +1,19 @@
 // 外观只改变插画及画布。费用、目标、阵营和对战记录均沿用原始卡牌。
 const Skins=(()=>{
- const skinBank=/* SKIN_BANK */{}
- // 插画图集按阵营顺序排版，每个可用编号只出现一次。
- const sheets={"relic":[47,5,33,93,45,90,13,7,37,51,8,3,47,22],"night":[81,51,41,70,81,82,81,21,95,93,1,18,4,49],"glass":[33,52,25,44,10,13,28,13,40,42,3,36,31,2],"lamps":[1,1,1,1,7,1,1,1,1,23,33,8,23,26],"flame":[49,27,12,4,16,29,87,18,3,17,45,44,13,62]}
+ // 旧套装 ID 保留，已有藏品自动换成新版本；仅 000 级可进入超框图集。
+ const legends=all.filter(c=>c.rank===3),routes=WarCards.extra.filter(c=>c.rank===3)
+ const numbers=new Map([...legends.map((c,i)=>[c.id,i]),...routes.map((c,i)=>[c.id,i+112])])
+ const byFaction=factions.map(f=>legends.filter(c=>c.fi===f.idx))
+ const sheets={}
+ ;['relic','night','glass','lamps','flame'].forEach((id,i)=>sheets[id]=byFaction.map(a=>a[i].id))
+ const rest=byFaction.flatMap(a=>a.slice(5))
+ for(let i=0;i<3;i++)sheets['folio'+i]=rest.slice(i*11,i*11+11).map(c=>c.id)
+ for(let i=0;i<20;i++)sheets['echo'+i]=routes.slice(i*16,i*16+16).map(c=>c.id)
+ const visible=item=>(item.cards||[]).filter(k=>!cards[k].expedition||Voyage.unlocked(db.journey,cards[k]))
  const items=[]
  function add(kind,id,name,desc,source='free',price=0){
   const item={kind,id,name,desc,source,price}
-  if(kind==='card')item.cards=(sheets[id]||[]).map((n,i)=>factions[i].mark+'-'+String(n).padStart(3,'0'))
+  if(kind==='card')item.cards=sheets[id]||[]
   items.push(item)
  }
  add('ui','library','黄铜书库','暖色灯火、深木书架与黄铜书脊。')
@@ -29,11 +36,17 @@ const Skins=(()=>{
  add('hq','vaulted','琉璃圣堂','各区地标镶嵌在彩色花窗内。','draw')
  add('hq','snow','雪夜灯火','厚雪压住屋檐，灯光从窗里透出。','draw')
  add('card','original','初版插画','使用全部卡牌原有的插画。')
- add('card','relic','秘藏陈列室','十四件物品的特写，从回溯之钟到月光石。')
- add('card','night','夜访都市','十四幅夜景，随月光踏入钟楼与空旷的车站。','shop',220)
- add('card','glass','彩窗拾光','十四幅彩玻璃镶嵌画，描绘器物、地点与技能。','shop',240)
- add('card','lamps','灯下众生','十四位无名职员、守卫与战士的近景肖像。','draw')
- add('card','flame','朱印武技','十四幅朱墨套色版画，定格出手的一瞬。','draw')
+ add('card','relic','秘藏陈列室','超框初藏 · 取自十四个阵营的典藏异画。')
+ add('card','night','夜访都市','长夜中的武装、追兵与无人的城。','shop',220)
+ add('card','glass','彩窗拾光','锋锐刀光和流动的金色线条越过画框。','shop',240)
+ add('card','lamps','灯下众生','聚光灯下，定格交锋之前的片刻。','draw')
+ add('card','flame','朱印武技','以火花与金箔记录战场奇观。','draw')
+ ;['余烬卷','逆时卷','暮光卷'].forEach((name,i)=>add('card','folio'+i,'超框 · '+name,'战役通行证限定 · 基础 000 级卡异画。','pass'))
+ ;['收容与急救','时轨与兽群','折跃与深宅','钉锤与书页','五指与巴士','荒丘与庆典','后巷与巢','双灯与刀锋','站台与船帆','鸣雷与霓虹','四方与指令','逆鳞与尖钉','空穗与狂猎','礼法与血债','画框与深林','天环与重石','总类与乐团','并肩与禁忌','苍白与失谐','静默与裁决'].forEach((name,i)=>{
+  add('card','echo'+i,'蚀刻 · '+name,'战役通行证限定 · '+(i<7?'战役':'敌方')+' 000 级卡异画。解锁对应卡牌后可查看。','pass')
+ })
+ add('field','portlight','满月雾港','海雾中的灯塔，金色波光穿过旧码头。','pass')
+ add('field','endgate','星门书阁','星空下，最后的门扉通向无名之地。','pass')
  // 每个环境均有独立构图。色谱依次为阴影、底色、反光、主色、暖光。
  const palettes={
   library:['#100e0c','#241c14','#885b37','#e6bc75','#ffe4a1'],
@@ -66,22 +79,23 @@ const Skins=(()=>{
   }
   return canvases.get(key)
  }
- // 不将图像字节串写入每张手牌的 DOM。只为当前需要的画作创建 URL。
+ // 每幅单独载入，仅在第一次放大时创建 URL。
  function plate(id){
-  if(!skinBank[id])return null
+  if(!numbers.has(id))return null
   if(!plates.has(id)){
-   const raw=Uint8Array.from(atob(skinBank[id]),ch=>ch.charCodeAt(0))
-   plates.set(id,URL.createObjectURL(new Blob([raw],{type:'image/webp'})))
+   const url=CityArt.image('foil'+numbers.get(id))
+   if(url)plates.set(id,url)
   }
-  return plates.get(id)
+  return plates.get(id)||null
  }
+ const isFoil=card=>card?.rank===3&&!!current.alts?.has(card.id)&&!!plate(card.id)
  let useOriginal=false
  function original(id){
   useOriginal=true
-  try{return illustration(all.find(c=>c.id===id))}finally{useOriginal=false}
+  try{return illustration(cards[id])}finally{useOriginal=false}
  }
  function cardArt(card){
-  if(useOriginal||!card||!current.alts?.has(card.id))return null
+  if(useOriginal||!isFoil(card))return null
   return plate(card.id)
  }
 
@@ -209,6 +223,7 @@ const Skins=(()=>{
   return {sky,moon,hills,town,water,pagoda,rain,bolt,wheel,hall,bloom,lights}
  }
  function backdrop(id){
+  if(id==='portlight'||id==='endgate')return CityArt.floor(id==='portlight'?1:4)
   if(id==='library')return hallThumb||(hallThumb=document.querySelector('#hall').toDataURL())
   return memo('wall-'+id,480,300,g=>{
    const {w,h,c,rect,line,oval,ring,star,diamond,glow,pt,poly,rnd,rand,one,path,mist,wash}=g
@@ -709,8 +724,12 @@ const Skins=(()=>{
  }
 
  function artFor(item,i){
-  if(!item||!Number.isInteger(i)||i<0||i>=factions.length)return null
-  if(item.kind==='card')return item.cards[i]?plate(item.cards[i]):null
+  if(!item||!Number.isInteger(i)||i<0)return null
+  if(item.kind==='card'){
+   const k=visible(item)[i]
+   return k?(plate(k)||original(k)):null
+  }
+  if(i>=factions.length)return null
   if(item.kind==='hq')return post(item.id,i)
   return null
  }
@@ -721,9 +740,11 @@ const Skins=(()=>{
   const {id,kind}=item
   let inside='',extra=''
   if(kind==='card'){
-   const slots=item.cards.length?item.cards:['T-033','LCB-051','WH-008','LM-003']
-   const picks=slots.length===4?[0,1,2,3]:({night:[5,2,4,10],glass:[0,11,2,13],relic:[2,10,9,3],lamps:[2,5,3,11],flame:[3,8,4,0]})[id]
-   inside=picks.map(i=>picture((item.cards.length&&plate(slots[i]))||original(slots[i]))).join('')
+   const slots=item.cards.length?visible(item):['T-033','LCB-051','WH-008','LM-003']
+   inside=[0,1,2,3].map(n=>{
+    const i=Math.floor(n*slots.length/4),key=slots[i]
+    return picture((item.cards.length&&plate(key))||(!item.cards.length&&original(key))||CityArt.image('foil'+(103+n)))
+   }).join('')
   }else if(kind==='hq'){
    inside=[5,2,11].map(fi=>picture(post(id,fi))).join('')
   }else if(id==='table'){
@@ -803,5 +824,5 @@ const Skins=(()=>{
   const button=e.target.closest('.skinChooser [data-theme-step]')
   if(button){e.preventDefault();changeTheme(button,e.key==='ArrowLeft'?-1:1)}
  })
- return {items,preview,apply,cardArt,hqArt,chooser,artFor}
+ return {items,preview,apply,cardArt,hqArt,chooser,artFor,visible,isFoil}
 })()

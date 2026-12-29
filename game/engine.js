@@ -24,7 +24,7 @@ function headquarters(s,p){return {p,id:nextId(s),key:'HQ',hp:20,hq:true,immune:
 function stats(s,u){
  if(!u)return null
  const imm=u.immune>0&&u.immune>=s.turn
- if(u.hq)return {atk:0,baseHp:20,fee:0,guard:false,armor:0,imm,hq:true,role:'总部',flags:{}}
+ if(u.hq)return {atk:0,baseHp:u.baseHp||20,fee:0,guard:false,armor:0,imm,hq:true,role:'总部',flags:{}}
  const friends=units(s,u.p),c=cards[u.key],aura=friends.reduce((t,o)=>t+(o.muted?0:cards[o.key].aura),0)
  const coop=u.coop.length>0&&friends.some(o=>o!==u&&o.coop.length)
  let f={...u.flags}
@@ -120,6 +120,7 @@ function finish(s,winner,reason){
 }
 function check(s){
  if(s.phase==='over')return true
+ if(s.journey)ExpeditionFight.survive(s)
  const a=hq(s,0).hp<=0,b=hq(s,1).hp<=0
  if(a||b){finish(s,a&&b?-1:a?1:0,a&&b?'双方总部同时陷落':'总部陷落');return true}
  return false
@@ -146,12 +147,13 @@ function newGame(ds,opt={}){
  const s={phase:'swap',winner:null,reason:'',turn:0,serial:0,hiddenSequence:0,seed,log:[],front:[],p:[],version:0,queue:[]}
  s.first=s.active=opt.first??(random(s)<.5?0:1)
  ds.forEach((d,p)=>{
-  const err=validate(d)
+  const err=opt.journey?ExpeditionFight.problem(d,p,opt.journey):validate(d)
   if(err)throw Error(err)
   s.p[p]={fs:[...d.fs],back:[headquarters(s,p)],hand:[],deck:shuffle(d.ids,()=>random(s)),fatigue:0,round:0,ready:false,ap:1,cap:1,reserved:0}
  })
  draw(s,0,s.first===0?4:5);draw(s,1,s.first===1?4:5);s.log=[]
  say(s,-1,who(s.first)+'先手 · 每方可换牌一次','start')
+ if(opt.journey)ExpeditionFight.prepare(s,opt.journey)
  return s
 }
 function replace(s,p,ids){
@@ -165,6 +167,7 @@ function replace(s,p,ids){
  say(s,p,'完成起手换牌 · '+tossed.length+' 张','swap')
  if(s.p.every(pl=>pl.ready)){
   s.phase='play'
+  if(s.journey?.difficulty>=5)ExpeditionFight.panic(s)
   begin(s,s.first)
  }
  return true
@@ -177,7 +180,9 @@ function captureWhen(s,u,when,pairedActive=stats(s,u).coop){
  return normal.length||paired.length?{normal,paired}:null
 }
 function hit(s,u,amount,useArmor,source,headquartersAttack=false){
- const a=stats(s,u),n=a.imm?0:max(0,amount-(useArmor?a.armor:0))
+ const a=stats(s,u)
+ let n=a.imm?0:max(0,amount-(useArmor?a.armor:0))
+ if(n&&u.hq&&s.journey)n=ExpeditionFight.shield(s,u,n)
  if(n){
   u.hp-=n
   say(s,u.p,label(u)+' −'+n+' 血量'+(useArmor&&a.armor?'（重甲抵消 '+min(a.armor,amount)+'）':''),'hurt',u.id,n,u.key,source?.id,{hp:u.hp,armor:useArmor?min(a.armor,amount):0})
@@ -191,6 +196,8 @@ function hit(s,u,amount,useArmor,source,headquartersAttack=false){
 }
 function health(s,u,n,via=''){
  const before=u.hp
+ if(s.journey&&u.hq)n=max(0,min(n,(u.baseHp||20)-before))
+ if(!n)return
  u.hp+=n
  say(s,u.p,label(u)+' +'+n+' 血量（'+before+' → '+u.hp+'）','heal',u.id,n,u.key,0,{hp:u.hp,via})
 }
@@ -202,6 +209,7 @@ function retreat(s,u){
  else{say(s,u.p,label(u)+' 返回手牌','retreat',u.id,0,u.key);give(s,u.p,u.key,true)}
 }
 function suppress(s,u){
+ if(u.hq)return
  const c=cards[u.key]
  u.buff=u.immune=u.until=u.sink=u.trem=u.burst=u.cheap=0
  u.muted=true;u.flags={};u.coop=[];u.hp=min(u.hp,c.defense)
@@ -245,7 +253,12 @@ function applyOp(s,p,c,source,u,op,aid=null){
  if(u.hq&&!'DXHIO'.includes(k))return
  const f=u.flags
  switch(k){
-  case 'D':case 'X':hit(s,u,n,k==='X',source);return
+  case 'D':case 'X':
+   if(c.expedition==='status'&&u.hq&&u.p===p){
+    u.hp-=n
+    say(s,p,'恐慌 · 总部 −'+n+' 血量','hurt',u.id,n,u.key,0,{hp:u.hp,armor:0})
+   }else hit(s,u,n,k==='X',source)
+   return
   case 'P':u.buff+=n;break
   case 'U':u.buff-=n;break
   case 'H':health(s,u,n,c.type==='反制'?c.id:'');return
@@ -320,6 +333,7 @@ function counters(s,p,when,ctx){
   const recipient=matched.some(a=>a.mode==='t')?ctx.t:null
   say(s,p,'反制触发 · '+c.name+(recipient?' → '+label(recipient):''),'counter',recipient?.id??ctx.x?.id,0,item.key,recipient?ctx.x?.id:0)
   resolve(s,p,c,matched[0].when,null,ctx)
+  if(s.journey)ExpeditionFight.pulse(s,p,'counter',null,c)
   // 同一击可有多张安瓿，按激活顺序一次结完，再统一判定阵亡和亡语。
   if(!ctx.pending)settle(s)
   if(s.phase==='over')break
@@ -339,7 +353,10 @@ function settle(s){
  let guard=0
  while(s.queue.length&&guard++<500){
   const item=s.queue.shift(),x=item.x?find(s,item.x):null
-  if(item.type==='D')trigger(s,item.u,'D',{near:item.near})
+  if(item.type==='D'){
+   trigger(s,item.u,'D',{near:item.near})
+   if(s.journey)ExpeditionFight.pulse(s,item.u.p,'death',item.u)
+  }
   else if(item.type==='H')resolve(s,item.u.p,cards[item.u.key],'H',item.u,{x,near:item.near,capture:item.capture})
   else if(item.type==='Z'||item.type==='XZ')counters(s,item.p,item.type,{x,t:hq(s,item.p)})
   else trigger(s,find(s,item.id),item.type,{x})
@@ -355,6 +372,7 @@ function begin(s,p){
  me.ap=me.cap;me.reserved=0
  for(const u of units(s,p)){u.moves=u.hits=0}
  say(s,p,'第 '+me.round+' 回合 · 行动点 '+me.ap+'/'+me.cap,'turn',0,0,'',0,{round:me.round,cap:me.cap})
+ if(s.journey)ExpeditionFight.pulse(s,p,'turn')
  draw(s,p);settle(s)
  for(const u of units(s,p)){if(s.phase==='over')break;trigger(s,u,'S');settle(s)}
 }
@@ -390,6 +408,7 @@ function fight(s,u,v){
  if(fc.can&&!fc.ambush)hit(s,u,b.atk,true,v)
  const emergency=!v.hq&&dealt>0&&v.hp<=0&&s.p[v.p].hand.some(i=>i.armed&&cards[i.key].abilities.some(onHitHeal))
  if(emergency)counters(s,v.p,'Y',{x:u,t:v,pending:v})
+ if(s.journey&&dealt)ExpeditionFight.pulse(s,u.p,v.hq?'breach':v.hp<=0?'kill':'strike',u)
  settle(s)
  if(s.phase==='over')return
  // 同次总部受击、失血的反制已合并按激活顺序结算。免疫时只有受击条件。
@@ -415,6 +434,7 @@ function play(s,p,a){
   const u=soldier(s,p,c.id)
   me.back.splice(a.at,0,u)
   say(s,p,'部署「'+c.name+'」','deploy',u.id,c.cost,c.id,0,{at:a.at,actor:fieldRecord(u),targets:[...a.targets]})
+  if(s.journey)ExpeditionFight.pulse(s,p,'deploy',u,c)
   trigger(s,u,'E',a);settle(s)
   if(s.phase==='over')return
   for(let other of units(s,p)){
@@ -425,7 +445,10 @@ function play(s,p,a){
  }else{
   say(s,p,'使用「'+c.name+'」','order',a.targets?.[0],c.cost,c.id,0,{targets:[...a.targets]})
   counters(s,1-p,'C',{})
-  if(s.phase!=='over')resolve(s,p,c,'O',null,a)
+  if(s.phase!=='over'){
+   resolve(s,p,c,'O',null,a)
+   if(s.journey)ExpeditionFight.pulse(s,p,'order',null,c)
+  }
  }
  settle(s)
 }
@@ -436,6 +459,7 @@ function execute(s,p,a){
   let u=find(s,a.id),me=s.p[p],fee=stats(s,u).fee
   me.ap-=fee;u.moves++;me.back.splice(me.back.indexOf(u),1);s.front.splice(a.at,0,u)
   say(s,p,label(u)+' 进入前线','move',u.id,fee,u.key,0,{line:'front',at:a.at})
+  if(s.journey)ExpeditionFight.pulse(s,p,'move',u)
   trigger(s,u,'M');settle(s)
   if(s.phase!=='over')counters(s,1-p,'T',{x:u})
  }else play(s,p,a)
@@ -460,6 +484,7 @@ function act(s,p,a){
 function view(s,seat,from=0){
  const copy=x=>JSON.parse(JSON.stringify(x))
  return {phase:s.phase,winner:s.winner,reason:s.reason,turn:s.turn,first:s.first,active:s.active,version:s.version,
+  ...(s.journey?{journey:copy(s.journey)}:{}),
   front:copy(s.front),log:copy(s.log.slice(from)),p:s.p.map((m,p)=>{
    const own=p===seat,hand=own?copy(m.hand):[]
    // 在自己的视图中仅保留手中反制的激活顺序，隔离对局内部的序号。

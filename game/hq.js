@@ -138,11 +138,12 @@ function headquartersCard(fi,hp=20,mini=false,owner=''){
 }
 function hqModal(fi,p=null){
  let s=game?.state,f=factions[fi],base=s&&p!=null?hq(s,p):null,a=base?marker(s,base):[]
+ if(p===1&&s?.journey?.enemy>=0)return CityArt.inspectFoe(WarCards.enemies[s.journey.enemy],s)
  let tag=base?(game.seat<0?who(p):p===game.seat?'我方':'敌方'):'主阵营'
  modal(tag+'总部',`<div class="detailgrid"><div>${headquartersCard(fi,base?base.hp:20)}</div>
  <div class="details mapNotes"><div class="row">${badge(fi)} <span>支援阵线</span></div>
  <h3>${registry[fi][1]}</h3>
- <p class="statstrip">${base?'当前血量 '+base.hp+'　':''}初始血量 20</p>
+ <p class="statstrip">${base?'当前血量 '+base.hp+'　':''}${base?.baseHp?'基础上限 '+base.baseHp:'对战初始 20 血 · 战役初始 80 或 50 血'}</p>
  ${statusArt.list(a,true)}
  <p>总部由主阵营决定，不占 50 张卡组名额。双方各有一座总部。</p><p>总部不会回击，能受到相邻守护单位的保护。血量归零时对局结束。</p>
  <div class="reference"><h3>阵营资料</h3><p>${[8,12,13].includes(fi)?'本作构筑分组，使用组合标记。':'同人版画 · '+markCaptions[fi]}</p><div class="orgLinks">${orgLinks(fi)}</div></div>

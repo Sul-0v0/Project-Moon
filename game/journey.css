@@ -1,0 +1,57 @@
+/* 战役图鉴使用连续窗口。首屏只绘制一批，继续下滑追加。 */
+#app.album{height:100dvh;min-height:0;overflow:hidden}
+.album .desk,.album .catalog,.album #cardscroll{min-height:0}
+.album .desk{grid-template-rows:minmax(0,1fr)}
+.album .albumTabs{display:flex;gap:6px;align-items:center;min-height:44px;overflow:auto;flex:none;padding-bottom:6px;scrollbar-width:thin}
+.albumTabs>button:not(.btn){padding:6px 12px;color:#d1bc90;border-bottom:2px solid transparent;background:#2b251e99;font-size:14px;white-space:nowrap;flex:none}
+.albumTabs button[aria-pressed=true],.albumTabs button:not(.btn):hover{color:#ffdd96;background:#61482a70;border-color:#ffcc6b}
+#app.album #grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,214px),1fr));gap:clamp(12px,1.45vw,28px)}
+#app.album #grid.relicAlbum{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+#app.album #grid .jRelic{margin:0}
+#app.album #grid .cardf.print{height:auto;min-width:0;cursor:zoom-in}
+#app.album #cardscroll{overflow-y:auto;scrollbar-gutter:stable;padding:6px 10px 42px 5px}
+#app.album .gridHead{margin-top:7px}
+.album #foeFilter{max-width:210px}
+#app.campaign{overflow-x:clip}
+.jMedal{pointer-events:none}
+.jTravel:before,.jWelcome:before{pointer-events:none}
+@media(max-width:680px){
+ #app.album #grid:not(.relicAlbum){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #app.album #cardscroll{padding-right:2px}
+ #app.album .albumTabs{gap:2px;min-height:40px}
+ #app.album .albumTabs button{padding:5px 8px;font-size:12px}
+ #app.album .filters #foeFilter{max-width:120px;font-size:12px;padding:0 6px}
+ #app.album .filters{margin-bottom:5px}
+ #app.album #grid .cardf.print .printedRules{font-size:clamp(11px,6.5cqw,16px)}
+ #app.album .gridHead{min-height:28px}
+ .jTravel:before,.jWelcome:before{inset:-20% 0}
+}
+@media(max-width:380px){#app.album .head .btn svg{display:none}#app.album .head h2{font-size:16px}}
+/* 专属行动演出与抽牌。全部动画以回放时间为准。 */
+.fxSigil,.fxNeedle,.fxMissile,.fxDrawCard,.fxVictorySeal{position:absolute;translate:-50% -50%;pointer-events:none}
+.fxSigil{aspect-ratio:1;mix-blend-mode:screen;filter:drop-shadow(0 0 9px var(--burst));background:radial-gradient(closest-side,transparent 61%,color-mix(in srgb,var(--burst) 14%,transparent) 70%,transparent)}
+.fxSigil svg{height:100%;width:100%;stroke-width:.55;stroke:var(--burst)}
+.fxSigil .fxGlyphs{fill:color-mix(in srgb,var(--burst) 54%,transparent);stroke:#fff8d6;stroke-width:.5}
+.fxSigil:is(.chain,.clock,.seal) .fxGlyphs{fill:none;stroke-width:1.6}
+.fxSigil.cast{mask-image:radial-gradient(ellipse at center,transparent 0%,#0003 22%,#000 67%);z-index:11}
+.fxSigil:not(.cast){z-index:22}
+.fxNeedle{height:3px;width:clamp(8px,1.6vw,27px);box-shadow:0 0 8px #ffeebc;mix-blend-mode:screen;z-index:15}
+.fxNeedle:is(.bloom,.wing,.frost){width:12px;height:6px;clip-path:polygon(0 50%,70% 0,100% 50%,70% 100%)}
+.fxMissile{width:clamp(30px,6vw,115px);height:5px;z-index:24;background:linear-gradient(90deg,transparent,var(--burst),#fffedc);border-radius:50%;box-shadow:2px 0 14px var(--burst)}
+.fxMissile:is(.storm,.thorn){height:20px;clip-path:polygon(0 65%,44% 43%,33% 0,100% 47%,52% 46%,55% 85%)}
+.fxMissile:is(.bloom,.ember,.void){width:35px;height:23px;background:radial-gradient(ellipse,#fffed1,var(--burst) 43%,transparent)}
+.fxMissile:is(.cut,.chain){height:33px;clip-path:polygon(0 91%,60% 37%,97% 0,80% 40%,47% 71%)}
+.fxVictorySeal{font:900 clamp(24px,5vw,75px)/1 var(--title);text-shadow:1px 1px 4px #160d17,-1px -1px 1px #fff0cc;z-index:29;rotate:-17deg}
+.fxDrawCard{aspect-ratio:.69;transform-style:preserve-3d;z-index:30}
+.fxDrawCard>i,.fxDrawCard>b{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;border-radius:5px;overflow:hidden;color:var(--drawLight);border:3px double var(--drawLight);box-shadow:0 5px 21px #000a,0 0 10px var(--drawLight);background:repeating-linear-gradient(45deg,#211f2955 0 4px,#080c1599 4px 8px),linear-gradient(155deg,#39303e,#161427,#302231)}
+.fxDrawCard>i .sigil{width:64%;height:auto;aspect-ratio:1}
+.fxDrawCard>b{transform:rotateY(180deg);grid-template-rows:1fr auto;background:#171519}
+.fxDrawCard img{width:100%;height:100%;object-fit:cover;min-height:0}
+.fxDrawCard span{font:700 clamp(9px,1.05vw,17px) var(--title);padding:.25em;text-align:center;color:#ffe8ba}
+.fxSecond{position:absolute;inset:0;background:linear-gradient(90deg,#03050ae6,#0e0d1bf7);display:flex;justify-content:center;align-items:center;gap:5vw;z-index:29;padding:8vw}
+.fxSecond img{width:min(31vw,50dvh);border:2px solid var(--burst);box-shadow:0 0 50px color-mix(in srgb,var(--burst) 35%,transparent);image-rendering:auto}
+.fxSecond div{max-width:530px}
+.fxSecond small{color:var(--burst);font:700 clamp(12px,1.2vw,22px) var(--digits);letter-spacing:.18em}
+.fxSecond strong{display:block;font:700 clamp(21px,3vw,54px) var(--title);margin:15px 0;color:var(--burst)}
+.fxSecond p{font-size:clamp(14px,1.35vw,23px)}
+@media(max-width:600px){.fxSecond{flex-direction:column;text-align:center}.fxSecond img{width:min(58vw,34dvh)}}

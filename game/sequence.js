@@ -57,6 +57,10 @@ function resolutionSteps(events,next){
    lead=null
   }else if(k==='result'&&final){
    push('finish',e,2290,{items:[0,1].map(p=>hq(next,p)).filter(u=>u.hp<=0),source})
+  }else if(k==='panic'){
+   push('panic',e,2310);source=null;lead=null
+  }else if(k==='phase'){
+   push('phase',e,2950);source=null;lead=null
   }else if(k==='turn'){
    push('turn',e,690);source=null;lead=null
   }else if(['draw','burn','resource','fatigue','note'].includes(k)){
@@ -66,7 +70,7 @@ function resolutionSteps(events,next){
    else push('info',e,Math.min(1250,665+items.length*110),{items,source})
   }
  }
- return list.some(step=>!['turn','info'].includes(step.kind))?list:[]
+ return list.some(step=>!['turn','info'].includes(step.kind)||step.draw||step.items?.some(i=>i.kind==='draw'))?list:[]
 }
 function nextPlaybackRate(){
  return playbackRates[(playbackRates.indexOf(db.speed)+1)%playbackRates.length]
@@ -153,6 +157,7 @@ function playResolution(events,next,done){
  if(!g||g.presenting||screen!=='battle')return
  if(g.campaign)Campaign.record(g)
  const steps=db.speed&&!document.hidden?resolutionSteps(events,next):[]
+ if(!steps.length&&events.some(e=>e.kind==='panic'))toast('难度 5 · 恐慌 1 张已加入手牌，2 张已洗入牌库')
  if(!steps.length){
   g.state=next;syncBoard(document.hidden?[]:events);done?.();return
  }
@@ -171,6 +176,17 @@ function playResolution(events,next,done){
  <div class="fxProgress"><b></b></div></div>`
  app.append(root)
  const stage=JSON.parse(JSON.stringify({...g.state,phase:'play',log:[]}))
+ if(g.state.phase==='swap'&&next.phase==='play'){
+  // 换牌本身不播放抽取动画。只从可见结果中还原本回合新抽的牌。
+  for(let p=0;p<2;p++){
+   const dealt=events.filter(e=>e.p===p&&e.kind==='draw')
+   const panic=events.some(e=>e.p===p&&e.kind==='panic')
+   const added=dealt.length+(panic?1:0)
+   const m=stage.p[p],after=next.p[p]
+   m.hand=structuredClone(after.hand.slice(0,Math.max(0,after.hand.length-added)))
+   m.nhand=after.nhand-added;m.remain=after.remain+dealt.filter(e=>!e.key).length-(panic?2:0);m.ready=true
+  }
+ }
  const r=resolution={width:innerWidth,height:innerHeight,root,arena,g,next,events,done,stage,steps,scene:$('.fxScene',root),line:$('.fxLine',root),bar:$('.fxControls',root),progress:$('.fxProgress b',root),
   paused:false,quiet:root.classList.contains('quiet'),anims:[],cues:[],at:0,time:0,last:0,elapsed:0,total:steps.reduce((n,a)=>n+a.ms,0)}
  showRate()
@@ -270,12 +286,15 @@ function showScene(r,step){
   case 'strike':return startStrike(r,step)
   case 'impact':return showDamage(r,step)
   case 'finish':return showHeadquartersCut(r,step)
+  case 'panic':return CardFX.panic(r,e)
+  case 'phase':return CardFX.phase(r,e)
   case 'turn':
    if(s.turn&&p!==s.active)expireTurn(s,s.active)
    s.turn=e.turn;s.active=p;m.round=e.round||m.round+1;m.ap=m.cap=e.cap||m.cap;m.reserved=0
    for(const a of units(s,p)){a.moves=0;a.hits=0}
    if(step.draw)stageDraw(r,step.draw)
    stageBoard(r);titleLine(r,fxSide(p)+'回合',e.msg)
+   if(step.draw)CardFX.flying(r,[step.draw])
    cue(r,0,'turn',.86)
    break
   case 'skill':
@@ -295,6 +314,7 @@ function showScene(r,step){
     descriptions.push(a.msg)
    }
    stageBoard(r)
+   CardFX.flying(r,items)
    highlightUnit(step.source?.id)
    const msg=descriptions.every(a=>a==='抽取 1 张牌')?'抽取 '+items.length+' 张牌':descriptions.join(' · ')
    titleLine(r,fxSide(p),msg)
@@ -336,6 +356,7 @@ function revealCard(r,step){
   frame.append(button)
  }
  const pos=fxPoint(card)
+ CardFX.cast(r,c,pos,point,ms)
  const src=`translate(${clamp(from.x-pos.x,-innerWidth*.45,innerWidth*.45)}px,${from.y-pos.y}px) scale(.33) rotate(${mine?10:-11}deg)`
  const out=point?`translate(${point.x-pos.x}px,${point.y-pos.y}px) scale(${point.w/pos.w})`:'scale(1.12)'
  const finish=deploy?ms-338:ms-235
@@ -413,6 +434,7 @@ function startStrike(r,step){
  const a=fxPoint(source),b=fxPoint(target),actor=find(s,from),victim=find(s,to)
  titleLine(r,fxSide(actor?.p??e.p)+(ambush?'伏击先制':'攻击'),label(actor),'→ '+label(victim))
  if(!a||!b)return
+ CardFX.attack(r,cards[actor?.key],a,b,ms)
  const dx=b.x-a.x,dy=b.y-a.y,dist=Math.max(1,Math.hypot(dx,dy))
  const close=['近战','机动'].includes(cards[actor.key]?.role)
  const reach=Math.min(dist*(close?.41:.22),a.w*(close?.88:.42))
@@ -471,6 +493,7 @@ function showDamage(r,step){
  }else titleLine(r,tag,sub||text,sub&&text?text+' · '+detail:detail)
  // 在施加冲刺位移前记录各自卡位，让回击数字始终归属攻击者。
  const anchors=new Map([...byId.keys()].map(id=>[id,fxPoint(fxUnit(id))]))
+ CardFX.impact(r,step,anchors)
  if(attack){
   const el=highlightUnit(attack.from,'fxMoving')
   if(attack.recoil&&!step.departures?.includes(attack.from))motion(r,el,[{transform:attack.recoil},{transform:attack.recoil,offset:.32},{transform:'none'}],340,0,'ease-out')
@@ -603,8 +626,9 @@ function showHeadquartersCut(r,step){
  const hit=534
  stageBoard(r)
  const tag=items.length>1?'双方总部同时陷落':fxSide(t.p)+'总部陷落'
- const name=items.map(x=>registry[s.p[x.p].fs[0]][1]).join(' · ')
- const side=s.p[t.p].fs[0],face=headquartersCard(side,0,true,fxSide(t.p))
+ const foe=WarCards.enemies[s.journey?.enemy]
+ const name=items.map(x=>x.p===1&&foe?foe.hall:registry[s.p[x.p].fs[0]][1]).join(' · ')
+ const side=s.p[t.p].fs[0],face=t.p===1&&foe?CityArt.foeCard(foe,0):headquartersCard(side,0,true,fxSide(t.p))
  const center=fxPoint(fxUnit(t.id))
  const killer=cards[source?.key]
  const sourceArt=killer?'<img alt="" src="'+illustration(killer)+'">':''

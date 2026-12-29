@@ -95,6 +95,30 @@ async function run(){
    await p.goto(pathToFileURL(file).href)
    await ui('settings').waitFor()
    await stopped()
+   // 对 HTML 内实际打包的曲目逐首做离线解码，检验三个普通战、22 个强敌和 4 个第二乐章。
+   if(process.argv.includes('--release')){
+    const score=await p.evaluate(async()=>{
+     const packed=[...document.scripts].at(-1).textContent
+     const start=packed.indexOf('{"chimes":"')
+     if(start<0)throw Error('缺少音频库')
+     const bank=JSON.parse(packed.slice(start,packed.indexOf('}',start)+1))
+     const audio=new OfflineAudioContext(2,24000,24000),rows=[]
+     for(const [id,data] of Object.entries(bank)){
+      if(!id.startsWith('road-'))continue
+      const bin=atob(data),raw=new Uint8Array(bin.length)
+      for(let i=0;i<raw.length;i++)raw[i]=bin.charCodeAt(i)
+      const clip=await audio.decodeAudioData(raw.buffer),left=clip.getChannelData(0)
+      let mass=0
+      for(let n=0;n<left.length;n+=24)mass+=Math.abs(left[n])
+      rows.push({id,duration:clip.duration,channels:clip.numberOfChannels,mean:mass/(left.length/24)})
+     }
+     return rows
+    })
+    const want=['street1','street2','street3',...P.WarCards.enemies.map(e=>e.id)].map(k=>'road-'+k)
+    assert.deepEqual(score.map(r=>r.id),want)
+    for(const t of score)assert(t.duration>59.8&&t.duration<60.2&&t.channels===2&&t.mean>.001,t.id)
+    console.log('PASS 战役内置 29 首，各约 60 秒，双声道且有信号，浏览器全部解码成功')
+   }
    // 未购买、未抽到的曲目也可试听，停止试听后无额外播放器。
    await hit('vault','shop')
    await hit('vFilter','music')

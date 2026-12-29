@@ -1,6 +1,10 @@
 # 本地运行结果和临时预览
 /checks/*
 !/checks/*.cjs
+# 仅供本机导入和混音的临时工具
+/checks/import-score.cjs
+/checks/save-score.cjs
+/checks/encode-score.cjs
 !/checks/status-board.png
 !/checks/status-phone.png
 !/checks/status-guide.png

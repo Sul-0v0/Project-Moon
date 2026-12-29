@@ -1,0 +1,51 @@
+/* 金箔的内框在画面前后交错，保留费用、规则和攻防的底色。 */
+.print.cardf.isFoil{
+ --stock:#e6c078;--badge:#161821;--gilt:linear-gradient(115deg,#a76828,#ffe8ab 17%,#bf8a37 23%,#fff5cd 40%,#855325 62%,#edc878 75%,#ffefbc 80%,#966726);
+ border-color:#deaa65;padding:3px;border-radius:7px 3px;overflow:visible;background:linear-gradient(#11121b,#19171a) padding-box,var(--gilt) border-box;
+ box-shadow:inset 0 0 0 1px #fff1b775,0 0 0 1px #251b13,0 6px 14px #0009
+}
+.print.cardf.isFoil .printArt{background:transparent;isolation:isolate;overflow:visible}
+.print.cardf.isFoil .printArt>img{
+ position:absolute;z-index:-2;inset:-3px auto auto -3px;object-fit:cover;width:calc(100% + 6px);height:calc(100% + 21cqw);max-width:none;image-rendering:auto;
+ border-radius:6px 2px 0 0;mask-image:linear-gradient(#000 0 76%,transparent 100%)
+}
+.print.cardf.isFoil.fighter .printArt{height:117cqw}
+.print.cardf.isFoil.fighter .printArt>img{object-position:50% 36%}
+.print.cardf.isFoil .printTop{z-index:1;flex:none;color:#fff5d9;background:linear-gradient(180deg,#08090bd9,transparent)}
+.print.cardf.isFoil.fighter .printTop{background:linear-gradient(105deg,#090d10fa,#14151ac9 70%,#080910ef);border-bottom:1px solid #e7b55da6}
+.print.cardf.isFoil .cardName{color:#ffeac0;text-shadow:0 2px 4px #000}
+.print.cardf.isFoil.edict>.cardName{position:relative;color:#ffdc98;background:linear-gradient(90deg,transparent,#111018e6 12% 88%,transparent);padding-block:1cqw}
+.print.cardf.isFoil .paySquare{box-shadow:1px 0 #ffdda1,0 1px #ffe2a8;background:#12131cf5}
+.print.cardf.isFoil .battleMark b,.print.cardf.isFoil .orderMark b,.print.cardf.isFoil .unitKind{
+ border:1px solid transparent;background:linear-gradient(160deg,#39383b,#14121b 75%) padding-box,var(--gilt) border-box;box-shadow:0 0 0 1px #17121b,0 2px 4px #0008
+}
+.print.cardf.isFoil .printedRules{position:relative;color:#f1e9d6;background:linear-gradient(#13121bdd,#1c181b);border-inline:1px solid #bd8a404d;margin-top:1.5cqw}
+.print.cardf.isFoil .printedKeys,.print.cardf.isFoil .kw{color:#f8cf8a}
+.print.cardf.isFoil .kw:hover{color:#fff6d2}
+.print.cardf.isFoil .imprint{background:#0a0a0fcf;color:#cbbd9c;border-top:1px solid #b788455c}
+.print.cardf.isFoil .imprint .grade{color:#271407;background:var(--gilt);text-shadow:0 1px #fffa}
+.print.cardf.isFoil :is(.orderMark b,.unitKind){color:#ffe4a2}
+.print.cardf.isFoil .imprint>span:first-child{color:var(--light)}
+.print.cardf.isFoil .battleMark :is(.att,.life):not(.up,.loss){color:#fff5df}
+.foilFrame,.foilFrame:before,.foilFrame:after,.foilFrame i{position:absolute;pointer-events:none}
+.foilFrame{inset:9cqw 4.5cqw 5cqw;z-index:-1;--metal:#f6cc82}
+.fighter .foilFrame{top:20cqw}
+.foilFrame:before,.foilFrame:after{content:"";inset:0;border:1px solid var(--metal);box-shadow:0 0 3px #3a180b,0 0 0 1px #22190860 inset;clip-path:polygon(0 0,18% 0,0 36%,0 64%,45% 0,100% 0,100% 22%,75% 65%,100% 46%,100% 100%,55% 100%,72% 67%,19% 100%,0 100%)}
+.foilFrame:after{inset:2cqw;margin:0;border-color:#fff3bbb3;clip-path:polygon(0 0,17% 0,0 20%,0 80%,21% 100%,0 100%,0 80%,85% 0,100% 0,100% 20%,80% 0)}
+.foilFrame i{width:30cqw;height:28cqw;background:var(--gilt);filter:drop-shadow(1px 1px 2px #040308);clip-path:polygon(0 26%,22% 13%,26% 0,30% 16%,70% 22%,35% 28%,100% 100%,29% 37%,23% 90%,17% 32%,4% 78%,15% 25%);transform-origin:center;opacity:.93}
+.foilFrame i:nth-child(1){left:-7cqw;top:-6cqw}
+.foilFrame i:nth-child(2){right:-7cqw;top:-6cqw;transform:scaleX(-1)}
+.foilFrame i:nth-child(3){left:-8cqw;bottom:-6cqw;transform:scaleY(-1)}
+.foilFrame i:nth-child(4){right:-8cqw;bottom:-6cqw;transform:scale(-1)}
+.print.isFoil .printArt:after{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(109deg,transparent 37%,#ffeaca1a 41%,#fffc 45%,#ffbb443d 47%,transparent 53%);opacity:0;pointer-events:none;mix-blend-mode:screen;background-size:290% 100%}
+@keyframes foilGlance{0%{background-position:100% 50%;opacity:0}40%{opacity:.45}100%{background-position:0 50%;opacity:0}}
+@media(prefers-reduced-motion:no-preference){body:not(.light) .print.isFoil:is(:hover,.inspect) .printArt:after{animation:foilGlance 1.5s ease-out both}}
+.hcard.isFoil,.unit.isFoil .tokenArt{border-color:#e5b561;box-shadow:0 0 0 1px #2c1c13,0 0 10px #cc91294a}
+.hcard.isFoil .handpic img,.unit.isFoil .tokenPortrait img{object-fit:cover;image-rendering:auto}
+.hcard.isFoil .handpic:after,.unit.isFoil .tokenPortrait:after{content:"";position:absolute;inset:3px;border:1px solid #f5c067b5;clip-path:polygon(0 0,40% 0,0 48%,0 78%,20% 100%,0 100%,0 78%,80% 0,100% 0,100% 25%,80% 0,100% 65%,100% 100%,60% 100%,100% 60%);pointer-events:none}
+.vThumbs{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.vThumbs button{flex:1 0 5%;max-width:78px}
+.vThumbs button img{aspect-ratio:1}
+.vUnseen{position:relative}.vUnseen>b{position:absolute;inset:auto 0 0;padding:16px 10px;background:#100e0fe6;text-align:center;color:var(--pale)}
+.vLargeArt.vCardIll>img,.vItem .skinPreview-card img{image-rendering:auto}
+@media(max-width:640px){.vThumbs button{flex-basis:11%}}

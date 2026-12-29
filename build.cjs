@@ -1,7 +1,20 @@
 'use strict'
 const fs=require('fs'),path=require('path')
 const read=f=>fs.readFileSync(path.resolve(__dirname,f),'utf8').replace(/^\uFEFF/,'').trim()
-const write=(f,data)=>fs.writeFileSync(path.resolve(__dirname,f),data,'utf8')
+// 单文件包含大图集和配乐。先在同目录写完再替换，避免浏览器刷新时拿到半页脚本。
+function write(f,data){
+ const dest=path.resolve(__dirname,f)
+ if(!/\.(html|cjs)$/i.test(f))return fs.writeFileSync(dest,data,'utf8')
+ const temp=dest+'.build-'+process.pid+'-'+Date.now()
+ const fd=fs.openSync(temp,'wx')
+ try{
+  try{fs.writeFileSync(fd,data,'utf8')}finally{fs.closeSync(fd)}
+  fs.renameSync(temp,dest)
+ }catch(err){
+  try{fs.unlinkSync(temp)}catch{}
+  throw err
+ }
+}
 const refs=Object.create(null)
 function reference(k){
  if(refs[k])return
@@ -37,13 +50,20 @@ const packs=Array.from({length:14},(_,i)=>{
  const file='game/packs/'+String(i+1).padStart(2,'0')+'.txt'
  return fs.existsSync(path.resolve(__dirname,file))?parse(read(file)):[]
 })
-const shared='factions,keyword,keys,roleNames,roleDesc,gameName,attr,timing,targetNames,statText,coopText,coopLines,cards,all,origin,pool,roles,refs,rng,shuffle,deckProblem,validate,addProblem,countBy,compareCards,who,units,entities,find,hq,row,occupied,near,label,stats,guards,attackTargets,preview,candidates,assignments,moves,blocked,newGame,act,view,expireTurn,features,build,think,swapAI'
+const shared='WarCards,ExpeditionFight,Voyage,factions,keyword,keys,roleNames,roleDesc,gameName,attr,timing,targetNames,statText,coopText,coopLines,cards,all,origin,pool,roles,refs,rng,shuffle,deckProblem,validate,addProblem,countBy,compareCards,who,units,entities,find,hq,row,occupied,near,label,stats,guards,attackTargets,preview,candidates,assignments,moves,blocked,newGame,act,view,expireTurn,features,build,think,swapAI'
 const testing='soldier,headquarters,say,draw,give,hit,health,retreat,suppress,passes,applyOp,trigger,settle,begin,end,fight,play,resolve,execute,sameMove,check,copyForSearch,searchState'
-const source='const packs='+JSON.stringify(packs)+',refs='+JSON.stringify(refs)+';\n'+['cards','engine','strategy'].map(k=>read('game/'+k+'.js')).join('\n')
+const source='const packs='+JSON.stringify(packs)+',refs='+JSON.stringify(refs)+';\n'+['cards','engine','strategy','expedition-cards','expedition-fight','voyage'].map(k=>read('game/'+k+'.js')).join('\n')
 const core=('const PM=(()=>{\n"use strict";\n'+source+'\nreturn {'+shared+'}\n})();').replace(/\r\n?/g,'\n').replace(/<\/script/gi,m=>'<\\'+m.slice(1))
 const pm=Function(source+'\nreturn {'+shared+','+testing+'}')()
 function verify(full){
  const names=new Set()
+ for(const group of [...pm.WarCards.lineup,...pm.WarCards.armies]){
+  if(group.length!==50||new Set(group.map(c=>JSON.stringify([c.type,c.role,c.cost,c.attack,c.defense,c.desc]))).size!==50)throw Error('战役牌组数量或效果重复 '+group[0]?.group)
+  for(const c of group){
+   if(names.has(c.name)||!c.desc.trim()||c.desc.includes('undefined')||pm.pool.includes(c))throw Error('战役卡配置异常 '+c.name)
+   names.add(c.name)
+  }
+ }
  for(const c of pm.all){
   if(names.has(c.name))throw Error('重名 '+c.name)
   names.add(c.name)
@@ -90,6 +110,23 @@ function imageBank(){
 }
 function clientScript(k){
  const script=read('game/'+k+'.js')
+ if(k==='journey-art'){
+  const art={}
+  for(const f of fs.readdirSync(path.join(__dirname,'art/campaign')).filter(f=>f.endsWith('.webp')).sort())
+   art[f.slice(0,-5)]=fs.readFileSync(path.join(__dirname,'art/campaign',f)).toString('base64')
+  for(const name of ['floor1','floor2','floor3','floor4',...Array.from({length:27},(_,i)=>'hq'+i)])
+   if(!art[name])throw Error('缺少战役场景 '+name)
+  if(process.argv.includes('--release')){
+   const seen=new Set()
+   for(let n=0;n<432;n++){
+    const frame=art['foil'+n]
+    if(!frame||!frame.startsWith('UklGR'))throw Error('缺少异画 '+n)
+    if(seen.has(frame))throw Error('重复异画 '+n)
+    seen.add(frame)
+   }
+  }
+  return script.replace('/* CITY_ART */{}',()=>JSON.stringify(art))
+ }
  if(k==='vault'){
   const file=path.resolve(__dirname,'art/raffle.webp')
   const picture='data:image/webp;base64,'+fs.readFileSync(file).toString('base64')
@@ -101,30 +138,26 @@ function clientScript(k){
   if(a<0||b<a||!script.includes('/* CARD_ROOM_AUTHORITY */'))throw Error('找不到直连规则入口')
   return 'function loadPeerLibrary(){if(!window.Peer){\n/* PeerJS 1.5.5\n'+read('support/peerjs/LICENSE')+'\n*/\n'+lib+'\n}return window.Peer}\n'+read('game/room-mqtt.js')+'\n'+read('game/room-relay.js')+'\n'+script.replace('/* CARD_ROOM_AUTHORITY */',()=>engine.slice(a,b))
  }
- if(k==='skins'){
-  const data=fs.existsSync(path.join(__dirname,'art/skin-bank.json'))?read('art/skin-bank.json'):'{}'
-  if(process.argv.includes('--release')&&Object.keys(JSON.parse(data)).length===0)throw Error('未找到异画图集')
-  return script.replace(/\/\* SKIN_BANK \*\/\s*\{\}/,()=>data)
- }
+
  if(k==='music'){
   const clips={}
-  for(const slug of ['chimes','furnace']){
+  for(const slug of ['chimes','furnace',...['street1','street2','street3',...pm.WarCards.enemies.map(e=>e.id)].map(k=>'road-'+k)]){
    const file=path.join(__dirname,'art/music',slug+'.mp3')
    if(fs.existsSync(file))clips[slug]=fs.readFileSync(file).toString('base64')
   }
-  if(process.argv.includes('--release')&&Object.keys(clips).length!==2)throw Error('未找到本地配乐')
+  if(process.argv.includes('--release')&&new Set(Object.values(clips)).size!==31)throw Error('本地配乐缺失或重复')
   return script.replace('/* SOUND_BANK */{}',()=>JSON.stringify(clips))
  }
  return script
 }
 function compile(){
  verify(process.argv.indexOf('--preview')<0)
- const styles=['style','cards','folio','arena','lobby','desk','print','table','binding','rack','sequence','roles','harmony','network','campaign','vault','skins','status'].map(k=>fs.existsSync(path.join(__dirname,'game',k+'.css'))?read('game/'+k+'.css'):'').join('\n')
+ const styles=['style','cards','folio','arena','lobby','desk','print','table','binding','rack','sequence','roles','harmony','network','campaign','vault','skins','status','journey','foil','ascent'].map(k=>fs.existsSync(path.join(__dirname,'game',k+'.css'))?read('game/'+k+'.css'):'').join('\n')
  const surface=path.join(__dirname,'art','table.webp')
  const skin=fs.existsSync(surface)?'\n:root{--deskTexture:url(data:image/webp;base64,'+fs.readFileSync(surface).toString('base64')+')}':''
  const html=read('game/shell.html').replace('</style>','\n'+styles+skin+'\n</style>')
  +'\n<script id="rules-core">\n'+core.replaceAll('</script','<\\/script')+'\n</script>\n<script>\n(()=>{"use strict";\nconst {'+shared+'}=PM;\nconst printedArt='+JSON.stringify(imageBank())+';\nconst localServerSource='+JSON.stringify(read('support/server.cjs')).replaceAll('<','\\u003c')+';\n'
- +['art','mural','illustrations','symbols','interface','hq','roles','collection','stacks','status','board','sequence','direct','online','skins','music','vault','campaign','main'].map(clientScript).join('\n')+'\n})();\n</script>\n</body>\n</html>'
+ +['art','mural','illustrations','symbols','journey-art','interface','hq','roles','collection','stacks','status','board','sequence','table-effects','direct','online','skins','music','vault','campaign','main'].map(clientScript).join('\n')+'\n})();\n</script>\n</body>\n</html>'
  for(const capture of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))Function(capture[1])
  if(process.argv.includes('--preview')){write('checks/preview.html',html);return}
  write('月亮计划卡牌对战.html',html)
@@ -135,6 +168,8 @@ if(require.main===module){
  const {all,pool,factions}=pm
  console.log(all.length+' 张 | 自选 '+pool.length+' | 衍生 '+(all.length-pool.length)+' | '+Object.keys(refs).length+' 个出处页')
  console.log(factions.map(f=>{const a=all.filter(c=>c.fi===f.idx); return f.mark+':'+a.length+'('+a.filter(c=>c.unit).length+')'}).join(' '))
+ const {lineup,armies,extra}=pm.WarCards
+ console.log('战役 '+lineup.length+' 组 | 敌方 '+armies.length+' 组 | 增补 '+extra.length+' 张 | 000 级 '+[...all,...extra].filter(c=>c.rank===3).length+' 张')
  if(!process.argv.includes('--audit'))compile()
 }
 module.exports={pm,core,compile,verify,read,write,imageBank}

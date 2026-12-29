@@ -186,7 +186,10 @@ function register(c){
  c.search=[c.name,c.faction,c.type,c.role,c.group,c.way,c.desc,c.ref].join(' ').toLowerCase()
  c.play=c.abilities.filter(a=>a.when==='E'||a.when==='O')
  c.picks=c.play.filter(a=>pick.includes(a.mode)).map(a=>a.mode)
- cards[c.id]=c;all.push(c)
+ cards[c.id]=c
+ // 战役图鉴另存。联机、普通构筑与旧版图集的顺序始终只取基础卡。
+ if(c.expedition)return c
+ all.push(c)
  origin[c.name]=c
 }
 
@@ -235,6 +238,7 @@ function deckProblem(deck,strict=false){
  for(const key of deck.ids){
   const c=typeof key==='string'&&cards[key]
   if(!c)return '含有未知卡牌'
+  if(c.expedition)return '战役专属牌不能用于普通构筑'
   if(!c.limit)return '衍生牌只能由效果获得'
   if(!deck.fs.includes(c.fi))return c.name+' 不属于所选阵营'
   if(c.fi!==deck.fs[0]){

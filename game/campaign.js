@@ -1,379 +1,406 @@
-// 每关的三张招牌牌先入组，其余沿用正式构筑器。对手同样遵守 50 张和联盟上限。
+// 战役 UI 只通过 Voyage 提交一次动作。回放、暂停与存档共享同一个战局编号。
 const Campaign=(()=>{
- const scenes=['B-070','K-018','W-082','V-014','T-055','N-082','L-081','NEST-070','H-085','WH-006','LM-035','LCB-051','R-070','LIB-064']
- const stages=[
-  ['后巷疾行',[12,8,13],0,[4,17,9],'留一张低费单位抢前线，别让迅捷单位直冲总部。',100,30],
-  ['检查站',[1,13,4],1,[12,5,22],'警备员会伏击。先用指令清除，再进攻守护目标。',105,30],
-  ['跃迁列车',[4,12,9],0,[1,7,12],'留出支援位。被迫撤退的单位还可以再度登场。',110,35],
-  ['弹药压制',[8,12,6],1,[1,7,16],'拇指士兵阵亡后会补充弹药，优先处理增伤的副头目。',115,35],
-  ['时轨钟楼',[2,9,0],1,[41,1,25],'被束缚的单位仍可回击。分散火力，避免只靠一名主攻手。',120,40],
-  ['终结仪式',[6,8,2],1,[15,2,60],'留意束缚后的群体伤害。分批部署，别让整条阵线一起倒下。',125,40],
-  ['收容设施',[0,3,4],2,[66,18,67],'薄暝兼有重甲与伏击。保留抑制，赶在失乐园强化全队前破阵。',145,50],
-  ['大湖港船',[13,1,2],0,[73,71,75],'港船有重甲。用抑制或不受重甲影响的技能打开缺口。',135,45],
-  ['大观园',[5,8,3],0,[81,17,77],'先解协力单位，趁仙皇虫强化全队前抢占前线。',140,50],
-  ['荒芜狂猎',[10,7,8],0,[70,9,90],'沉沦会削弱攻击。让带沉沦的单位先撤退，避开雷光的亡语。',145,50],
-  ['永恒庆典',[11,1,6],1,[69,72,66],'再生可突破原始血量。集中攻击，别留给游行队伍恢复的机会。',150,55],
-  ['金枝回收',[9,3,2],0,[1,21,34],'留出应付震颤的行动点，尽早拆掉巴士与先遣组的协力。',155,55],
-  ['第四集团军',[3,4,12],1,[63,1,38],'拆散协力组合。驯鹿队长在回合结束时能打出额外伤害。',165,60],
-  ['图书馆接待',[7,10,3],2,[95,25,40],'先用低费行动试探反制。终曲会持续伤害全队，留一张解牌。',180,70]
- ].map(([name,fs,style,picks,tip,first,again],i)=>{
-  const main=factions[fs[0]],tier=i<3?0:i<6?1:i<12?2:3
-  return {i,name,fs,style,tip,first,again,tier,way:main.ways[style],
-   keys:picks.map(n=>main.mark+'-'+String(n).padStart(3,'0'))}
- })
- const N=stages.length,ratings=['入门','进阶','精锐','终局']
- function rival(i,rand=Math.random){
-  const s=stages[i]
-  const core=s.keys.flatMap(k=>Array(Math.min(cards[k].limit,1+Math.floor(i/6))).fill(k))
-  return build(s.fs,s.style,core,rand)
+ const V=Voyage,W=WarCards,F=ExpeditionFight,{enemies}=W,{relicIndex}=F
+ const p=db.journey=V.profile(db.journey)
+ const active=()=>p.run,canResume=()=>!!p.run
+ const safe=n=>Number.isSafeInteger(n)&&n>=0?n:0
+ const floorName=n=>V.floors[n-1],eye=n=>`<span class="jEye">${ico('eye')}${n} 眼</span>`
+ const relArt=t=>CityArt.emblem(t.icon,t.id,t.hidden?4:t.rank)
+ const relicPic=t=>`<img class="jRelicPic" src="${relArt(t)}" alt="${t.name}">`
+ const tiny=(title,act,value='',icon='',opts='')=>btn(title,act,value,icon,'sm',opts)
+ const portrait=i=>`<img class="jFoe" src="${CityArt.hq(i)}" alt="${enemies[i]?.hall||'旅行商人'}">`
+ const kindIcon={normal:'cross',elite:'sword',event:'event',shop:'shop',rest:'camp',boss:'crown',hidden:'crown'}
+ Object.assign(icons,{lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3',camp:'m4 21 16-5M4 16l16 5M12 2c0 5-4 5-4 9-2-1-2-2-2-3-3 8 6 9 6 9s10-2 5-10c0 2-2 3-2 3s2-5-3-8Z',crown:'M3 7l4 4 5-8 5 8 4-4-2 11H5L3 7Zm3 14h12M12 10v4',event:'M7 8a5 5 0 1 1 7 4c-2 1-2 2-2 4m0 4v.5'})
+ const helper={normal:'与巡逻队交手。胜利后获得眼，从三张补给牌里选择一张。',event:'前方有人留下了线索。作出选择后，可能获得物资、遇见商人或陷入战斗。',shop:'购买饰品、五张装卡包与单卡。出售闲置物品可换回四成买价。',rest:'任选一项。恢复上限的 40%，出售至多两件物品，或花费 45 眼夺宝。'}
+ let selected=null,chosen='',draft=null,mode='cards',keywordText='',scroll=0
+ const ready=()=>getD(chosen)||current()
+ const scoreItems=Music.items.filter(i=>i.source==='pass')
+ const passItems=Skins.items.filter(i=>i.source==='pass')
+ function prize(lv){
+  let item=lv%2?scoreItems[(lv-1)/2]:passItems[(lv/2-1)%Math.max(1,passItems.length)]
+  if(lv%2===0&&lv/2>passItems.length)item=null
+  return {lv,item,coins:lv%5===0?120:lv%2?30:55}
  }
- function choose(v,g){
-  const {tier}=stages[g.campaign.i]
-  // 入门只规划低费牌，进阶评估整手，精锐在总部受威胁时推演下一步，终局全程推演。
-  if(!tier){
-   const own=v.p[1],hand=own.hand.slice().filter(h=>cards[h.key].type!=='反制')
-   hand.sort((a,b)=>cards[a.key].cost-cards[b.key].cost)
-   const candidate=hand.filter(h=>cards[h.key].cost<=own.ap)
-   const cut={...own,hand:candidate.slice(0,2)}
-   return think({...v,p:[v.p[0],cut]},1,0)
+ function deposit(){
+  const rec=p.last
+  if(!rec?.unpaid)return
+  rec.unpaid=false;rec.unseen=true;rec.rewards=[]
+  db.coins=safe(db.coins)+rec.coins
+  for(let n=V.level(rec.oldXp)+1;n<=V.level(p.xp);n++){
+   const {item,coins}=prize(n)
+   db.coins+=coins;rec.rewards.push('等级 '+n+' · '+coins+' 金币'+(item?' · '+item.name:''))
+   if(item&&!db.vault.owned.includes(item.id))db.vault.owned.push(item.id)
   }
-  return think(v,1,tier===3||tier===2&&hq(v,1).hp<=10?1:0)
  }
- let selected=0
- const isStage=i=>Number.isInteger(i)&&i>=0&&i<N
- const allowed=d=>!!d&&!validate(d)
- function validRun(r){
-  if(!r||!isStage(r.i)||typeof r.id!=='string'||!r.id||!allowed(r.deck))return false
-  try{
-   const s=r.truth
-   return ['swap','play'].includes(s.phase)&&[0,1].includes(s.active)&&s.p.length===2&&
-    s.p[0].fs.every((fi,j)=>fi===r.deck.fs[j])&&
-    s.p.every(p=>p.fs.length===3&&p.fs.every(i=>factions[i])&&p.back.some(u=>u.hq)&&p.hand.every(h=>cards[h.key])&&p.deck.every(k=>cards[k]))&&
-    s.p[1].fs.every((f,j)=>f===stages[r.i].fs[j])&&units(s,0).concat(units(s,1)).every(u=>cards[u.key])&&
-    Array.isArray(s.log)&&s.queue.length===0&&Array.isArray(r.history)
-  }catch{return false}
+ function commit(){deposit();save()}
+ function passBar(){
+  const lv=V.level(p.xp)
+  return `<button class="jPass" ${actAttr('jPass')}><span>通行证 <b>Lv.${lv}</b></span><i><em style="width:${lv===50?100:p.xp%140/1.4}%"></em></i><small>${lv===50?'已满级':p.xp%140+' / 140'} ${ico('right')}</small></button>`
  }
- // 在首次访问时迁移，旧版存档中的常规卡组和资产保持不变。
- let checked
+ function pass(){
+  const lv=V.level(p.xp)
+  modal('战役通行证',`<div class="jPassIntro"><h2>都市远行 · Lv.${lv}</h2><p>战役结算时自动发放已升等级的奖励。${lv<50?'再获得 '+(140-p.xp%140)+' 经验即可升级。':'已达到最高等级。'}</p></div>
+   <div class="jPassList">${Array.from({length:50},(_,i)=>{
+    const {item,coins,lv:n}=prize(i+1)
+    return `<section data-level="${n}" class="${n<=lv?'claimed':n===lv+1?'next':''}"><b>${num(n)}</b><span>${ico(item?.kind==='music'?'note':item?.kind==='card'?'cards':item?'shield':'star')} ${item?esc(item.name):'旅费补给'}<small>${item?.kind==='music'?'战役原声':item?.kind==='card'?'超框异画':item?'限定装扮':'金币奖励'}</small></span><strong>+${coins} 金币</strong><em>${n<=lv?'已领取':n===lv+1?'下一级':'未解锁'}</em></section>`
+   }).join('')}</div>`,'SEASON 01',null,'jDialog')
+  const box=$('.jPassList');box.scrollTop=Math.max(0,($('[data-level="'+Math.min(50,lv+1)+'"]',box)?.offsetTop||0)-115)
+ }
+ function entry(){
+  const r=active()
+  return `<button class="cpBanner" data-act="campaign" style="--cpCity:url('${CityArt.floor(r?.floor||1)}')"><span class="cpFlag">${ico('flag')}</span>
+   <span class="cpTitle"><b>战役模式</b><small>${r?'第 '+r.floor+' 层 · '+floorName(r.floor)+' · '+esc(r.deck.name):'三层都市 · 自选路线 · 隐藏终章'}</small></span>
+   <span class="cpBannerPrize">通行证　Lv.${V.level(p.xp)}</span><span class="cpGo">${r?'继续战役':'进入战役'} ${ico('go')}</span></button>`
+ }
+ function difficulty(){
+  if(active())return
+  const choices=V.challenges.map(([name,text],n)=>{
+   const allowed=n<=p.ascent
+   return `<button class="jLevel" ${actAttr('jLevel',n)} aria-pressed="${p.difficulty===n}" ${allowed?'':'disabled'}>
+     <i>${n}</i><span><b>${name}</b><small>${text}</small></span>${ico(allowed?(n===p.difficulty?'check':'right'):'lock')}</button>`
+  }).join('')
+  modal('战役难度',`<p class="asktext">难度效果逐级叠加。在已开放的最高难度通过第三层，即可解锁下一档。新难度可在下次出发前选择。</p>
+    <div class="jLevels">${choices}</div>`,'ASCENT',null,'jLevelModal')
+ }
+ const difficultyName=r=>'难度 '+(r.difficulty||0)+' · '+V.challenges[r.difficulty||0][0]
+ function landing(){
+  const d=ready()
+  return `<div class="jLanding">
+   <section class="jWelcome"><div class="jIntro"><small>THE CITY　 /　 I — III</small><h1>都市远行</h1>
+   <p>从雾港出发，沿高架铁道前往白塔。抵达第三层顶端，就能为这段旅程画上句号。</p>
+   <p>如果遇见一封奇怪的邀请，你也可以走得更远。</p></div>
+   <div class="jMilestones">${[[p.wins,'通关'],[p.defeated.length+' / 22','击败的强敌'],[p.hidden,'隐藏胜利']].map(([value,label])=>`<span><strong>${value}</strong>${label}</span>`).join('')}</div></section>
+   <section class="jTicket jPaper"><div class="jTag">DEPARTURE　 /　 01</div><h2>选择出战卡组</h2>
+   ${d?`<select id="jDeck" aria-label="起始卡组">${db.decks.map(x=>`<option value="${esc(x.uid)}" ${x.uid===d.uid?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
+   <div class="jTeam">${d.fs.map((i,k)=>`<span style="--t:${lightFi(i)}">${sigil(i)}<b>${factions[i].name}</b><small>${k?'联盟':'主战'}</small></span>`).join('')}</div>
+   <p>起始 50 张基础牌。补给和商店只提供这三个阵营的牌，少数特殊事件除外。战役中的换牌不会改动原卡组。</p>`:
+   `<p>用现有的基础卡组启程。你还没有卡组，可以快速组牌，或先去构筑。</p>`}
+   <div class="row">${tiny('快速组牌','jQuick','','spark')}${tiny('卡牌构筑','decks','','decks')}</div>
+   <button class="jLevelSelect" data-act="jDifficulty"><span>${difficultyName(p)}</span><small>${p.ascent?'更换':'查看条件'} ${ico('right')}</small></button>
+   ${btn(d?'启程':'快速组牌并启程','jStart','','go','primary big')}
+   ${passBar()}<div class="row">${tiny('阵营解锁','jProgress','','cards')}${tiny('玩法','jGuide','','book')}${p.last?tiny('上次结算','jLast','','log'):''}</div></section>
+  </div>`
+ }
+ function stats(r){
+  return `<div class="jVitals"><span title="总部血量">${ico('heart')}${r.hp}<small> / ${r.maxHp}</small></span>${eye(r.eyes)}<span title="装备的饰品">${ico('spark')}${r.equipped.length}<small> / ${r.slots}</small></span></div>`
+ }
+ function tools(r){
+  return `<div class="jTop">${stats(r)}<div class="row">${tiny('卡册','jCards','','cards')}${tiny('饰品','jGear','','spark')}${glyph('log','jLog','旅途记录')}${glyph('flag','jPause','保存与撤离')}</div></div>`
+ }
+ function road(r){
+  const {nodes,rows,boss}=r.map,allowed=V.choices(r),visited=r.path
+  const pt=n=>[n.x*100,93-n.depth*86/(rows.length-1)]
+  if(!allowed.includes(selected))selected=allowed.find(k=>nodes[k].type==='normal')??allowed[0]
+  const paths=nodes.flatMap(n=>n.next.map(k=>{
+   const [a,b]=pt(n),[x,y]=pt(nodes[k]),done=visited.includes(n.k)&&visited.includes(k),live=visited.at(-1)===n.k
+   return `<path d="M ${a} ${b} C ${a} ${(y+b)/2} ${x} ${(y+b)/2} ${x} ${y}" vector-effect="non-scaling-stroke" class="${done?'taken':live?'open':''}"/>`
+  })).join('')
+  const stops=nodes.map(n=>{
+   const [x,y]=pt(n),past=visited.includes(n.k),enemy=enemies[n.foe],now=allowed.includes(n.k)
+   const title=V.types[n.type]+(enemy?' · '+enemy.name:'')
+   return `<button type="button" title="${title}" aria-label="第 ${n.depth+1} 行 ${title}" class="jStop ${n.type} ${now?'available':''} ${past?'past':''} ${n.k===visited.at(-1)?'at':''}" style="left:${x}%;top:${y}%" ${actAttr('jSelect',n.k)} aria-pressed="${selected===n.k}" ${!now?'disabled':''}>
+    <i>${past?ico(n.skipped?'right':'check'):ico(kindIcon[n.type])}</i>${now?'<span>'+V.types[n.type].replace('普通战斗','战斗').replace('精英战斗','精英')+'</span>':''}
+   </button>`
+  }).join('')
+  return `<div class="jRoute">
+    <aside class="jTravel"><small class="jTag">FLOOR　${num(r.floor)}　 /　难度 ${r.difficulty}</small><h1>${floorName(r.floor)}</h1>
+    <div class="jBossBrief">${portrait(boss)}<div><small>${r.floor===4?'隐藏首领':'本层首领'}</small><b>${enemies[boss].name}</b></div></div>
+    <p>${r.floor===4?'单线前进，三名精英均可绕过。':r.path.length?'选择亮起的下一站。':'从底部选择出发点，沿连线向上。'}</p>
+    <div class="jLegend">${Object.entries(V.types).filter(([k])=>k!=='hidden').map(([k,v])=>`<span class="${k}">${ico(kindIcon[k])} ${v}</span>`).join('')}</div>
+    <div class="jSockets">${Array.from({length:r.slots},(_,i)=>{const t=relicIndex[r.equipped[i]];return `<button data-act="jGear" title="${t?.name||'空饰品栏'}">${t?relicPic(t):ico('plus')}</button>`}).join('')}</div>
+    ${r.key>=0?`<p class="jKey">${ico('star')} 信物 · ${enemies[r.key].name}</p>`:''}
+    ${passBar()}${tiny('阵营解锁','jProgress','','book')}</aside>
+    <section class="jAtlas" aria-label="战役地图"><div class="jRoad" style="--steps:${rows.length}"><svg class="jPaths" viewBox="0 0 100 100" preserveAspectRatio="none">${paths}</svg>${stops}</div></section>
+    <aside id="jDetail" class="jDetail jPaper">${preview(r,nodes[selected])}</aside>
+  </div>`
+ }
+ function preview(r,n){
+  const e=enemies[n.foe],fight=e||n.type==='normal',skip=r.floor===4&&n.type==='elite'
+  return `<div class="jDestination ${n.type}">${e?portrait(n.foe):n.type==='shop'?portrait(26):`<div class="jLocation" style="background-image:url('${CityArt.floor(r.floor)}')">${ico(kindIcon[n.type])}</div>`}
+   <div><small>第 ${n.depth+1} 站 · ${V.types[n.type]}</small><h2>${e?.name||({normal:'街区巡逻队',event:'陌生来客',shop:'旅行商人',rest:'灯下歇脚'})[n.type]}</h2></div></div>
+   ${e?`<div class="jSkillBrief"><b>${e.hall} · ${e.tier==='elite'?25:30} 血</b>
+    ${e.skills.map(t=>`<p><strong>${t.name}</strong>　${t.text}</p>`).join('')}
+    <small>总部能力无法被抑制。${e.floor===1?'我方初始行动点上限 +2。':''}</small></div>`:`<p>${n.type==='normal'?'敌方总部 20 血。':''}${helper[n.type]}</p>`}
+   ${e?`<small class="jHint">${n.type==='elite'?'战利品 · 00 或 000 饰品':n.type==='hidden'?'二阶段回满 30 血，清空旧牌。败北仍保留通关':'战利品 · 必得 000 饰品'}</small>`:''}
+   <div class="jProceed">${skip?btn('绕过','jSkip',n.k,'right'):''}${btn(fight?'开始战斗':'前往此处','jVisit',n.k,'go','primary')}</div>`
+ }
+ function mini(key,action='inspect',value=key,foot=''){
+  const c=cards[key]
+  return `<button class="jMini" style="${tones(c)}" ${actAttr(action,value)} data-card="${key}"><img src="${illustration(c)}" alt=""><span><b>${esc(c.name)}</b><small>${c.cost} 费 · ${c.role||c.type} · ${c.rarity}${c.expedition?' · 战役':''}</small></span>${foot}</button>`
+ }
+ function relicBox(t,tools='',equipped=false){
+  return `<div class="jRelic ${equipped?'worn':''}">${relicPic(t)}<div><strong>${t.name} <small>${t.rarity}${t.owner>=0?' · '+(t.hidden?'隐藏':'首领'):''}</small></strong>
+  <p>${t.text}</p>${t.owner>=0?`<small>${enemies[t.owner].name}</small>`:''}</div>${tools}</div>`
+ }
+ function scene(title,eyebrow,body,foot='',cls=''){
+  return `<section class="jScene jPaper ${cls}"><small class="jTag">${eyebrow}</small><h1>${title}</h1>${body}<div class="jProceed">${foot}</div></section>`
+ }
+ function event(r){
+  const [title,desc,icon,choices]=V.events[r.event]
+  return `<section class="jEncounter"><div class="jMedal"><img src="${CityArt.emblem(icon,'event'+r.event,3)}" alt=""></div>
+  ${scene(title,'事件　 /　 '+num(r.event+1),`<p>${desc}</p><div class="jOptions">${choices.map(([label,ops],i)=>{
+    const val=V.describe(r,ops)
+    return `<button ${actAttr('jDecide',i)} ${val.ok?'':'disabled'}><span><b>${label}</b><small>${val.text}</small></span>${ico(val.ok?'go':'close')}</button>`
+   }).join('')}</div>`)}</section>`
+ }
+ function sales(r){return tiny('出售 '+r.sales+'/'+V.saleLimit(r),'jSellMenu','','shop',!V.canSell(r)?'disabled':'')}
+ function notice(r){
+  return r.reveal?`<div class="jReceipt" role="status">${esc(r.reveal.msg)}${r.reveal.keys?.length?`<div class="jLoot">${r.reveal.keys.map(k=>mini(k)).join('')}</div>`:''}</div>`:''
+ }
+ function store(r){
+  const nRelics=r.stock.filter(x=>x.kind==='relic').length
+  const stock=r.stock.map((x,i)=>{
+   let detail
+   if(x.kind==='pack'){
+    const name=x.fi<0?'随机卡包':factions[x.fi].name+'卡包'
+    detail=`<div class="jPack"><span style="--t:${x.fi<0?'#fed182':lightFi(x.fi)}">${x.fi<0?ico('decks'):sigil(x.fi)}</span><b>${name}</b><small>${x.fi<0?'出战阵营随机抽取':'同阵营'} · 5 张</small></div>`
+   }else if(x.kind==='relic'){
+    detail=x.id?relicBox(relicIndex[x.id]):'<p>暂无存货</p>'
+   }else detail=`<button class="jSingle" ${actAttr('inspect',x.id)} data-card="${x.id}"><img src="${illustration(cards[x.id])}"><b>${cards[x.id].name}</b><small>${cards[x.id].faction} · ${cards[x.id].rarity} · ${cards[x.id].expedition?'战役':'基础'}</small></button>`
+   return `<article class="jGood ${x.kind} ${x.sold?'sold':''}">${detail}${btn(x.sold?'已售罄':eye(x.cost)+'　购买','jBuy',i,'','sm '+(x.sold?'':'primary'),x.sold||x.cost>r.eyes?'disabled':'')}</article>`
+  })
+  return `<section class="jStore jPaper"><div class="jShopHead">${portrait(26)}<div><h2>旅行商人</h2><small>本站最多出售 ${V.saleLimit(r)} 件 · 售价为买价的四成</small></div><span class="spacer"></span>${sales(r)}${btn('离开商店','jDepart','','go','primary')}</div>
+   ${notice(r)}<div class="jShelf relics">${stock.slice(0,nRelics).join('')}</div><div class="jShelf">${stock.slice(nRelics).join('')}</div>
+  </section>`
+ }
+ function camp(r){
+  const free=V.canCamp(r),amount=Math.ceil(r.maxHp*.4),goods=V.reserve(r).length+r.relics.length
+  const actions=[
+   ['恢复','免费恢复 '+amount+' 点总部血量（上限的 40%）','jRest','heart',free&&r.hp<r.maxHp],
+   [r.camp==='sell'?'继续出售':'出售','可售出闲置卡牌或饰品　'+r.sales+' / 2','jSellMenu','shop',V.canSell(r)&&goods>0],
+   ['夺宝',V.treasureCost+' 眼 · 随机获得五张装卡包或饰品','jTreasure','spark',free&&r.eyes>=V.treasureCost]
+  ]
+  const picks=actions.map(([name,text,act,icon,ok],i)=>`<button ${actAttr(act)} ${ok?'':'disabled'} class="${r.camp===['heal','sell','treasure'][i]?'taken':''}">${ico(icon)}<span><b>${name}</b><small>${text}</small></span>${ico(r.camp===['heal','sell','treasure'][i]?'check':'right')}</button>`).join('')
+  return `<section class="jEncounter"><div class="jMedal"><img src="${CityArt.emblem('焰','campfire',3)}" alt=""></div>
+   ${scene('灯下歇脚','休息处　 /　 REST',`<p>${free?'站牌下的火炉还热着。每站只能选一项，出售在首笔成交时确定。':'本站已选择「'+({sell:'出售',heal:'恢复',treasure:'夺宝'})[r.camp]+'」。'}</p>
+    <div class="jOptions jCampChoices">${picks}</div>${notice(r)}`,btn('继续前进','jDepart','','go','primary'))}</section>`
+ }
+ function reward(r){
+  const box=r.reward
+  return scene(esc(box.title),'战利品　 /　 SUPPLIES',`<div class="jMessages">${box.messages.map(v=>'<p>'+esc(v)+'</p>').join('')}</div>
+   ${box.items.length?`<div class="jLoot">${box.items.map(k=>mini(k)).join('')}</div>`:''}
+   ${box.offer.length?`<h3>选一张收入备选区</h3><div class="jOffers">${box.offer.map((id,i)=>`<div>${cardFace(cards[id],{mode:'collect',action:'inspect'})}${btn(cards[id].expedition?'收下战役卡':'收下基础卡','jClaim',i,'plus','primary')}</div>`).join('')}</div>`:''}`,
+   btn(box.offer.length?'跳过选牌':box.next==='finish'?'战役结算':'继续前进','jClaim',-1,'go',box.offer.length?'':'primary'),'jReward')
+ }
+ function gate(r){
+  return scene('第三层已通关','隐藏终章　 /　 IV',`<div class="jBossBrief">${portrait(r.key)}<div><small>信物指向</small><b>${enemies[r.key].name}</b></div></div><p>通关战绩和解锁已保存。继续将进入单线第四层，可以绕过最多三场精英战。隐藏首领有两阶段，即使战败也保留通关成绩。</p>`,
+   btn('就此结算','jGate',0)+btn('进入第四层','jGate',1,'go','primary'))
+ }
+ function summary(){
+  const t=p.last,s=t.stats
+  return scene(t.won?'战役通关':'远征结束','战役结算　 /　 REPORT',`<p>${factions[t.fi].name} · ${difficultyName(t)} · ${esc(t.why)} · 第 ${t.floor} 层</p>
+   ${t.unlocked?`<p class="jKey">已开放难度 ${t.unlocked} · ${V.challenges[t.unlocked][0]}</p>`:''}
+   <div class="jMilestones">${[[s.normal,'普通战'],[s.elite,'精英'],[s.boss+s.hidden,'首领'],[s.events,'事件']].map(([n,k])=>`<span><strong>${n}</strong>${k}</span>`).join('')}</div>
+   <div class="jPayout"><b>+${t.coins} 金币${t.difficulty>=2?'（已扣 25%）':''}</b><b>+${t.xp} 经验</b></div>${passBar()}
+   ${t.rewards?.length?`<h3>已发放通行证奖励</h3>${t.rewards.map(text=>'<p>'+esc(text)+'</p>').join('')}`:''}`,
+   tiny('战役记录','jLog','','log')+btn('返回营地','jDone','','go','primary'),'jSummary')
+ }
+ function mount(body,floor=1,r=null){
+  setPage('campaign');game=null
+  app.style.setProperty('--jCity',"url('"+CityArt.floor(floor)+"')")
+  app.innerHTML=pageHeader('战役模式','THE CITY　 /　 '+(r?num(floor):'DEPARTURE'),'duel',glyph('book','jGuide','战役玩法')+glyph('star','jPass','战役通行证'))+
+    (r?tools(r):'')+'<div class="jStage">'+body+'</div>'
+  const select=$('#jDeck')
+  if(select)select.onchange=()=>{chosen=select.value;open()}
+  if(r?.state==='map'){
+   const map=$('.jAtlas'),spot=$('.jStop[aria-pressed=true]')
+   if(spot&&map)map.scrollTop=Math.max(0,spot.offsetTop-map.clientHeight*.68)
+  }
+ }
+ function open(){
+  if(screen==='battle'&&game?.online)return
+  const r=active()
+  if(!r){
+   if(p.last?.unseen)mount(summary(),p.last.floor)
+   else mount(landing())
+   return
+  }
+  if(r.state==='battle')return resume(r)
+  const page={map:road,event,shop:store,rest:camp,reward,gate}[r.state]
+  mount(page(r),r.floor,r)
+ }
+ function proceed(ok){
+  if(!ok){toast('这一步已不可用');return}
+  selected=null;commit();open()
+ }
  function progress(){
-  if(checked&&checked===db.campaign)return checked
-  const old=db.campaign||{},wins=stages.map((_,i)=>Number.isSafeInteger(old.wins?.[i])&&old.wins[i]>0?old.wins[i]:0)
-  const active=validRun(old.active)&&old.active.i<=cleared({wins})&&old.active.id!==old.receipt?.id?old.active:null
-  return checked=db.campaign={wins,active,deck:typeof old.deck==='string'?old.deck:'',receipt:old.receipt||null}
+  const fi=active()?.deck.fs[0]??ready()?.fs[0]
+  modal('阵营解锁',`<p class="asktext">以对应主战阵营出战，每达成一项永久解锁 3 张。击败次数跨战役累计。</p>
+  <div class="jTable">${[fi,...factions.map(f=>f.idx).filter(i=>i!==fi)].filter(i=>factions[i]).map(i=>{
+   const t=p.by[i],cards=W.lineup[i]
+   return `<div><b>${factions[i].name} <small>${cards.filter(c=>V.unlocked(p,c)).length}/50</small></b>${V.milestones.map((name,k)=>`<span class="${V.unlocked(p,cards[38+3*k])?'earned':''}">${k<2?'第 '+(2+k)+' 层':(k===2?'精英 ':'首领 ')+Math.min(3,k===2?t.elite:t.boss)+'/3'} ${V.unlocked(p,cards[38+3*k])?'✓':''}</span>`).join('')}</div>`
+  }).join('')}</div>`,'ARCHIVE',null,'jDialog')
  }
- const canResume=()=>!!progress().active
- const cleared=p=>{const locked=p.wins.findIndex(n=>!n);return locked===-1?N:locked}
- const next=p=>p.active?.i??Math.min(N-1,cleared(p))
- const pickDeck=p=>[getD(p.deck),current(),...db.decks].find(allowed)
- const amount=(p,s)=>p.wins[s.i]?s.again:s.first
- function start(i,d){
-  const p=progress()
-  if(!isStage(i)||i>cleared(p))return toast('请先通过上一关')
-  if(!allowed(d))return pick()
-  const ai=rival(i),truth=newGame([d,ai],i<3?{first:0}:{})
-  act(truth,1,swapAI(view(truth,1),1))
-  db.current=p.deck=d.uid
-  p.active={id:uid(),i,deck:{uid:d.uid,name:d.name,fs:d.fs.slice(),ids:d.ids.slice()},truth,history:[]}
-  save()
-  resume(p.active)
+ function guide(){
+  modal('战役玩法',`<article class="rulepage"><h3>从底部出发</h3><p>选一个明亮的地点，再确认前往。每层在首领前都有休息处。通过第三层就算胜利。四个事件可取得不同信物，最后持有的信物决定可选的第四层首领。第四层没有普通战斗，三场精英战都能绕过。</p>
+  <h3>牌组和补给</h3><p>出发时携带 50 张基础牌和一件随机饰品。补给按基础牌 70%、战役牌 30% 抽取。只有出发时的三个阵营可被抽到，两个异乡事件例外。局内仍遵守同名上限，可换入联盟 000 级。敌军专属牌无法携带。</p>
+  <h3>血量和眼</h3><p>标准难度带 80 血出发。普通敌人 20 血、精英 25 血、首领 30 血。精英有 1 项固定总部能力，首领有 2 项，均无法被抑制。对阵第一层精英和首领时，己方初始行动点上限增加 2。隐藏首领第二阶段重置至 30 血，清空敌方旧牌并抽 5 张。每次战后保留己方剩余血量，转层也不自动回复。</p>
+  <h3>休息与交易</h3><p>在休息处可恢复上限的 40%、出售最多两件物品，或花 45 眼夺宝，三者选一。夺宝各有一半机会获得随机饰品或同阵营五张装卡包。出售按买价四成折算，眼只在本次战役有效。</p>
+  <h3>难度进阶</h3><p>最高已开放难度通关第三层后，可以选择再升一级。五档效果逐级叠加。${V.challenges.slice(1).map(([title,text],i)=>'难度 '+(i+1)+'「'+title+'」'+text).join(' ')}</p>
+  <h3>饰品和收录</h3><p>初始 3 个栏位，事件最多扩充至 6 个，未装备的饰品没有效果。普通来源 0、00、000 概率为 60%、30%、10%，精英掉落 00、000 为 70%、30%，首领必掉 000。每个不同的首领首次被击败后，其专属饰品加入商店。</p>
+  <h3>保存与奖励</h3><p>路线、商店、换牌和每步战斗自动保存在本机。战斗中点旗帜暂离，重新进入即可续战。结算时发放金币和通行证奖励，金币用于大厅收藏。设置中可关闭战役配乐或改用自己导入的音乐。</p></article>`,'FIELD GUIDE')
+ }
+ function modalHold(g){
+  if(!g?.campaign)return null
+  clearTimeout(g.aiTimer);g.reading=true
+  return ()=>{g.reading=false;if(game===g&&!g.presenting)scheduleAI()}
+ }
+ function inventory(which='cards',fresh=true){
+  const r=active()
+  if(!r)return
+  const locked=r.state==='battle',selling=which==='sell'
+  if(selling&&!V.canSell(r))return
+  const close=modalHold(game)
+  mode=which
+  if(fresh){draft=[...r.deck.ids];keywordText='';scroll=0}
+  const available=V.reserve({...r,deck:{...r.deck,ids:draft}})
+  const entries=(list,act)=>{
+   const counts=countBy(list)
+   return Object.keys(counts).sort((a,b)=>compareCards(cards[a],cards[b])).map(id=>{
+    const c=cards[id],canAdd=(draft.filter(k=>k===id).length<c.limit&&draft.length<50)
+    const side=locked?'':selling?tiny('+'+Math.floor(V.price(c)*.4)+' 眼','jSell',id):act==='out'?glyph('minus','jRemove','移出卡组',id):tiny('加入','jAdd',id,'plus',canAdd?'':'disabled')
+    return `<div class="jLine" data-key="${id}">${mini(id,'jInspect',id,'<em>×'+counts[id]+'</em>')}${side}</div>`
+   }).join('')||'<p class="sub">暂无卡牌</p>'
+  }
+  const gear=r.relics.map(id=>{
+   const t=relicIndex[id],on=r.equipped.includes(id)
+   return relicBox(t,locked?(on?'<small>已装备</small>':''):selling?tiny('+'+Math.floor(V.value(t)*.4)+' 眼','jSell',id):
+    tiny(on?'卸下':'装备','jWear',id,on?'minus':'plus',!on&&r.equipped.length>=r.slots?'disabled':''),on)
+  }).join('')||'<p class="sub">还没有饰品</p>'
+  let body=''
+  if(mode==='cards'){
+   body=`<div class="jEditHead"><input id="jSearch" type="search" aria-label="搜索当前牌组" placeholder="卡名、阵营、战役、关键词" value="${esc(keywordText)}">
+    ${locked?'<small>战斗中只读 · 显示完整出战卡组</small>':tiny('自动换入','jAuto','','spark')+btn('保存 '+draft.length+'/50','jSaveDeck','','save','sm primary',V.deckError(r,draft)?'disabled':'')}</div>
+    <p class="sub">${locked?'可以点击卡牌查看详情。':'先移出卡组中的牌，再从备选区补足 50 张。关闭窗口放弃未保存的调整。'}</p>
+    <div class="jColumns"><section><h3>出战卡组 · ${draft.length}</h3>${entries(draft,'out')}</section><section><h3>备选区 · ${available.length}</h3>${entries(available,'in')}</section></div>`
+  }else if(selling){
+   body=`<p>剩余 ${V.saleLimit(r)-r.sales} 次出售机会。出战中的牌无法出售。${eye(r.eyes)}</p><h3>备选卡牌</h3>${entries(available,'sell')}<h3>饰品</h3>${gear}`
+  }else body=`<p>已装备 ${r.equipped.length} / ${r.slots} 件。${locked?'战斗中无法更换。':'装备后从下一场对决开始生效。'}</p>${gear}`
+  modal(mode==='cards'?'战役卡册':selling?'出售物品':'随身饰品',`<div class="jInventory">${body}</div>`,locked?'READ ONLY':'INVENTORY',close,'jDialog')
+  const search=$('#jSearch')
+  if(search){
+   search.oninput=()=>{
+    keywordText=search.value
+    for(const el of $$('.jLine',dialog)){
+     const c=cards[el.dataset.key]
+     el.hidden=!(c.search+' '+(c.expedition?'战役':'基础')).includes(keywordText.trim().toLowerCase())
+    }
+   }
+   search.oninput()
+  }
+  dialog.scrollTop=scroll
+ }
+ function changeCard(id,add){
+  const r=active()
+  if(!r||r.state==='battle'||!draft||!cards[id])return
+  if(add){
+   if(draft.length>=50||draft.filter(k=>k===id).length>=cards[id].limit||draft.filter(k=>k===id).length>=r.inventory.filter(k=>k===id).length)return
+   draft.push(id)
+  }else{
+   const i=draft.indexOf(id);if(i<0)return
+   draft.splice(i,1)
+  }
+  scroll=dialog.scrollTop;inventory(mode,false)
+ }
+ function history(){
+  const r=active(),lines=r?.journal||p.last?.journal||[]
+  modal('旅途记录',`<div class="jLog">${[...lines].reverse().map(msg=>'<p>'+esc(msg)+'</p>').join('')||'尚未启程'}</div>`,'TRAVEL LOG')
  }
  function resume(r){
-  const s=stages[r.i]
-  enterBattle({truth:r.truth,state:view(r.truth,0),seat:0,online:false,deck:r.deck.uid,
-   names:['我方','AI · '+factions[s.fs[0]].name],theme:s.way,history:r.history,
-   campaign:{id:r.id,i:r.i,label:'闯关 '+num(r.i+1)}})
-  if(r.truth.phase==='play'&&r.truth.active===1)scheduleAI()
+  const b=r.battle,t=b.truth,e=enemies[t.journey.enemy]
+  const campaign={id:b.id,type:b.type,floor:b.floor,music:e?.id||b.music,label:'第 '+b.floor+' 层 · '+V.types[b.type]+' · 难度 '+r.difficulty}
+  enterBattle({truth:t,state:view(t,0),seat:0,online:false,deck:r.deck.uid,names:['我方',e?.name||b.name],theme:floorName(r.floor),history:b.history,campaign})
+  Music.sync()
+  if(t.phase==='play'&&t.active===1)scheduleAI()
  }
  function record(g){
-  if(!g?.campaign||g.online||g.seat!==0)return
-  const p=progress(),r=p.active,t=g.truth
-  // 同一场的点击、动画结束和重复查看结算共用一张回执。只有仍在进行的对局能改金币。
-  if(!r||g.campaign.id!==r.id||g.campaign.i!==r.i)return
-  if(t.phase!=='over'){r.truth=t;r.history=g.history;save();return}
-  const i=r.i,s=stages[i],win=t.winner===0,reward=win?amount(p,s):0
-  p.receipt={id:r.id,i,first:win&&!p.wins[i],reward}
-  p.active=null
-  if(win){p.wins[i]++;db.coins+=reward}
-  save()
+  const r=active(),b=r?.battle
+  if(!b||b.id!==g?.campaign?.id||g.online||g.seat!==0)return
+  b.truth=g.truth;b.history=g.history
+  if(g.truth.phase==='over'){
+   if(!V.resolveBattle(p,b.id))return
+   g.campaign.finished=true
+  }
+  commit()
  }
- function back(g){
-  const p=progress(),i=g.campaign.i
-  open(p.receipt?.id===g.campaign.id&&p.receipt.first?Math.min(i+1,N-1):i)
+ function syncPhase(g){
+  if(!g?.campaign||!g.state?.journey)return
+  const e=enemies[g.state.journey.enemy]
+  if(e&&g.campaign.music!==e.id){
+   g.campaign.music=e.id;g.names[1]=e.name;Music.sync()
+   if(!g.presenting)toast('第二阶段 · '+e.name)
+  }
+ }
+ function result(g){
+  record(g)
+  const win=g.truth.winner===0
+  fx(win?'win':'lose')
+  modal('战役战报',`<div class="jReport"><small>${g.campaign.label}</small><h1>${win?'战斗胜利':p.last?.won?'三层已通关':'远征结束'}</h1>
+   <p>${esc(g.names[1])} · ${esc(g.truth.reason)} · ${g.truth.turn} 回合</p>
+   <p>${win?esc(p.run?.reward?.messages?.[0]):'战役经验与金币已结算'}</p></div>
+   <div class="jProceed">${btn('战斗记录','showLog','','log')}${btn(win?'查看战利品':'查看结算','leaveBattle','','go','primary')}</div>`,'RESULT',null,'finish')
  }
  function quit(g){
   if(g.presenting)finishResolution()
   if(g.truth.phase==='over')return result(g)
-  clearTimeout(g.aiTimer)
-  modal('暂停闯关',`<p class="asktext">第 ${num(g.campaign.i+1)} 关 · ${stages[g.campaign.i].name}。保存后可从这一步继续，认输将放弃本局奖励。</p>
-   <div class="actionline cpActions">${btn('认输','cpGiveUp','','flag','warn')}${btn('继续战斗','dismiss')}${btn('保存离开','cpPark','','save','primary')}</div>`,'CAMPAIGN',()=>{if(game===g)scheduleAI()},'small')
- }
- function result(g){
-  record(g)
-  const p=progress(),i=g.campaign.i,t=g.truth,win=t.winner===0,r=p.receipt?.id===g.campaign.id?p.receipt:null
-  const final=i===N-1,pass=win&&!final
-  fx(win?'win':'lose')
-  const title=win?final?'全线通关':r?.first?'首次通关':'重玩胜利':t.winner<0?'平局':'挑战失败'
-  const text=win?pass?'下一关 · '+stages[i+1].name:'已通过全部 14 关，可回到地图重玩。':'没有获得金币，重试不消耗资源。'
-  modal('闯关结算',`<div class="cpEnd ${win?'win':''}"><div>第 ${num(i+1)} 关　/　${stages[i].name}</div>
-   <h1>${title}</h1><p>${esc(t.reason)} · ${t.turn} 回合</p>
-   ${win&&r?'<div class="cpEarn">'+coin()+' +'+r.reward+'<small>现有 '+balance()+' 金币</small></div>':''}
-   <p>${text}</p></div><div class="actionline cpActions">${btn('战斗记录','showLog','','log')}${btn('关卡地图','leaveBattle','','flag')}${btn(pass?'下一关':win?'重玩本关':'重试本关','cpAgain',pass?i+1:i,'go','primary')}</div>`,'CAMPAIGN',null,'finish')
- }
-
- // 站牌和路线使用同一套百分比坐标。原生像素图在两条线路间复用，窗口缩放无需重绘。
- const pos=[[11,65],[34,75],[58,61],[86,69],[81,28],[49,37],[19,23]]
- const W=560,H=334
- const cache=[]
- function skyline(part){
-  if(cache[part])return cache[part]
-  const g=pixels(W,H,5391+part*892),{rect,poly,line,pt,oval,ring,glow,one,rnd,rand,star,wash}=g
-  const dark='#101119',plum=part?'#251e40':'#402a35',sky=part?'#9dd7ef':'#ffcd87'
-  const light=part?'#96bcf3':'#ffa858',roof=part?'#75649d':'#98604b',obsidian='#0d0d14'
-  wash(0,H,...(part?['#0d162a','#2c436a','#775589','#294760','#0f1421']:['#312131','#995643','#e69553','#8d5a48','#251624']))
-  const moon=part?360:335
-  glow(moon,58,117,sky,.47,'lighter')
-  oval(moon,58,29,29,sky)
-  ring(moon,58,34,sky+'70')
-  if(part)oval(moon-6,54,26,26,'#49547a')
-  for(let k=0;k<(part?96:28);k++)star(rnd(0,W),rnd(0,92),one([sky+'a0',sky+'55',sky+'aa']),k%11?0:1)
-  for(let k=0;k<48;k++){
-   const x=rnd(-75,W),y=rnd(4,83),w=rnd(6,80),shade=one([plum+'74',roof+'88',sky+'42'])
-   rect(x,y,w,rnd(1,3),shade);rect(x+w*.19,y-2,w*.6,2,shade)
-  }
-  function tower(x,y,w,bottom,ink,edge,lights,step=5){
-   rect(x,y,w,bottom-y,ink)
-   rect(x+w-3,y+2,3,bottom-y-2,edge+'6a')
-   rect(x-1,y,w+2,1,edge)
-   rect(x+2,y-3,w*.46,3,ink)
-   if(rand()>.55){line(x+3,y-9,x+3,y,ink);pt(x+3,y-9,light)}
-   for(let j=y+4;j<bottom-2;j+=step){
-    if((j-y)%31===0)rect(x-1,j,w+2,2,dark)
-    for(let i=x+2;i<x+w-3;i+=4)if(rand()>.47)rect(i,j,rnd(1,2),2,one(lights))
-   }
-  }
-  const rows=[[41,106,plum+'66',roof+'82'],[66,123,plum+'ab',plum],[96,157,plum,dark]]
-  for(const [a,b,ink,edge] of rows)for(let x=-4;x<W;){
-   const w=rnd(6,21)
-   tower(x,rnd(a,b)+Math.round(18*sn(x*.032)),w,220,ink,edge,[sky+'53',light+'72',ink+''],6)
-   x+=w+rnd(-3,3)
-  }
-  // 远景的跨城高架与塔尖。
-  for(let x=0;x<W;x+=56){
-   ring(x+26,169,28,dark,39,Math.PI,TAU)
-   rect(x-2,135,4,64,dark)
-   for(let i=x;i<x+56;i+=7)rect(i,128,1,5,plum)
-  }
-  rect(0,132,W,4,dark);rect(0,128,W,1,plum);rect(0,131,W,1,light)
-  const x=part?87:220
-  tower(x,70,24,185,dark,roof,[light+'55',light])
-  poly(dark,x-4,72,x+12,39,x+27,72)
-  rect(x+11,28,2,22,dark);star(x+12,28,sky,2)
-  if(!part){
-   oval(x+12,84,9,9,sky);ring(x+12,84,8,plum)
-   line(x+12,84,x+16,82,plum);line(x+12,84,x+9,78,plum)
-  }else{
-   for(let f of [-8,29]){rect(x+f,83,6,88,dark);poly(dark,x+f-2,84,x+f+3,59,x+f+8,84)}
-   for(let f of [6,11,16])rect(x+f,77,2,19,sky)
-  }
-  // 黄昏的烟囱和夜色中的游乐园分属两张地图。
-  if(part){
-   const x=346,y=112,r=51
-   for(let off of [-2,0,3])ring(x,y,r+off,off?plum:'#e99ed4')
-   for(let n=0;n<18;n++){
-    const a=n*TAU/18,i=x+r*cs(a),j=y+r*sn(a)
-    line(x,y,i,j,plum);rect(i-3,j,6,5,dark);rect(i-2,j+1,4,2,'#ffbaa4')
-   }
-   line(x,y,x-20,168,dark,3);line(x,y,x+20,168,dark,3);oval(x,y,5,5,sky)
-  }else{
-   for(let b of [125,147,483,505]){
-    const t=rnd(79,110)
-    for(let j=1;j<12;j++)oval(b+j*5,t-j*3,3+j,j/2,plum+'86')
-    rect(b-4,t,9,174-t,plum);rect(b-4,t,2,174-t,roof)
-    rect(b-6,t,13,3,dark);rect(b-3,t-1,7,1,sky)
-    for(let j=t+5;j<156;j+=14)rect(b-4,j,9,4,dark)
-   }
-  }
-  for(let b=-14;b<W;){
-   const w=rnd(12,35)
-   tower(b,rnd(124,177),w,200,dark,roof,[light+'83',light,sky+'6f',plum])
-   b+=w+rnd(-2,5)
-  }
-  // 水面、沿岸的栈桥和前景屋顶。
-  wash(193,334,...(part?['#122238','#34456c','#15172d']:['#463036','#905643','#211b29']))
-  for(let j=0;j<80;j++){
-   const x=rnd(0,W),t=one([sky+'58',light+'51',plum+'97',sky+'92'])
-   for(let k=0;k<rnd(7,21);k++)rect(x+rnd(-4,4),194+rnd(0,74),rnd(1,8),1,t)
-  }
-  for(let b=-3;b<W;b+=12)rect(b,190,2,9,dark)
-  rect(0,190,W,3,obsidian)
-  for(let j=0;j<5;j++){
-   const x=rnd(30,530),y=rnd(207,256)
-   poly(dark,x,y,x+26,y,x+20,y+5,x+6,y+5);rect(x+7,y-5,9,5,dark);rect(x+11,y-9,1,6,dark)
-   rect(x+9,y-4,4,2,sky);line(x+26,y+2,x+41,y+2,sky+'6f')
-  }
-  for(let x=-24;x<W;){
-   const w=rnd(18,43),y=rnd(227,297)-Math.round(60*Math.abs(x-W/2)/W)
-   tower(x,y,w,H,obsidian,roof,[sky+'ae',light,plum,'#573931'],7)
-   if(rand()>.4)rect(x+4,y+7,4,18,light+'ac')
-   x+=w+rnd(-1,5)
-  }
-  for(const x of [12,29,483,534]){
-   const y=rnd(192,262)
-   rect(x,y,3,H-y,obsidian);rect(x-6,y+2,15,2,dark)
-   for(let n=0;n<2;n++)for(let j=Math.max(0,x-116);j<Math.min(W,x+125);j++)pt(j,y+5+n*3+13*Math.sin((j-x)*Math.PI/127),dark)
-  }
-  for(let i=0;i<670;i++)pt(rnd(0,W),rnd(0,H),one(['#f5d69927','#12092155']))
-  rect(0,0,W,H,part?'#0a0b1714':'#0a0b1724')
-  cache[part]=g.canvas.toDataURL()
-  return cache[part]
- }
- function train(part){
-  const key='train'+part
-  if(cache[key])return cache[key]
-  const {canvas,rect,line,poly}=pixels(99,12)
-  const rail=part?'#a7c9e7':'#dd9765',windows=part?'#bcf5ff':'#ffcf83',ink='#241d2b'
-  for(let x=1;x<88;x+=30){
-   rect(x,2,29,8,ink);rect(x,1,29,1,rail);rect(x,8,29,1,rail)
-   rect(x+4,10,4,2,ink);rect(x+21,10,4,2,ink)
-   for(let j=2;j<28;j+=4)rect(x+j,4,3,2,windows)
-  }
-  poly(ink,90,2,96,7,96,10,90,10)
-  line(89,1,95,7,rail);rect(95,8,3,1,'#ffec9b')
-  return cache[key]=canvas.toDataURL()
- }
- function track(part,n){
-  const key='track'+part+'-'+clamp(n-part*7,0,6)
-  if(cache[key])return cache[key]
-  const g=pixels(W,H,4),{line,rect}=g
-  const points=pos.map(([x,y])=>[Math.round(x*W/100),Math.round(y*H/100)])
-  for(let i=1;i<points.length;i++){
-   const [x,y]=points[i-1],[u,v]=points[i],done=n>=part*7+i
-   const bend=x+Math.round((u-x)*.54)
-   const p=i===4?[[x,y],[x+17,y-15],[x+17,v+18],[u,v]]:[[x,y],[bend,y],[u,v]]
-   for(let j=1;j<p.length;j++){
-    const [a,b]=p[j-1],[c,d]=p[j]
-    line(a-2,b-2,c-2,d-2,'#100e15',5)
-    line(a-1,b-1,c-1,d-1,done?'#b47439':'#48434b',3)
-    line(a,b,c,d,done?'#ffe4a0':'#a09a98')
-    const ticks=Math.round(Math.hypot(c-a,d-b)/8)
-    for(let k=0;k<ticks;k++)rect(a+(c-a)*k/ticks-1,b+(d-b)*k/ticks-1,3,3,done?'#fff1b5':'#908584')
-   }
-  }
-  return cache[key]=g.canvas.toDataURL()
- }
-
- const coin=()=>'<i class="cpCoin" aria-hidden="true"></i>'
- const balance=()=>db.coins.toLocaleString('zh-CN')
- const place=i=>'第 '+num(i+1)+' 关'
- function entry(){
-  const p=progress(),done=cleared(p),i=next(p),s=stages[i],all=done===N
-  return `<button type="button" class="cpBanner" ${actAttr('campaign')} style="--cpCity:url(${skyline(i>=7?1:0)})">
-   <span class="cpChapterNote">${i>=7?'下篇 · 星夜':'上篇 · 烟霭'}<i></i>${place(i)}　${s.name}</span>
-   <span class="cpFlag">${ico('flag')}</span><span class="cpTitle"><b>闯关模式</b><small>${p.active?'对局已保存 · '+place(i):all?'全线通关 · 任选关卡重玩':'都市巡行 · 已通关 '+done+' / '+N}</small></span>
-   <span class="cpBannerPrize">${coin()} ${p.wins[i]?'再胜':'首通'} +${amount(p,s)}</span>
-   <span class="cpGo">${p.active?'继续闯关':done?'查看路线':'进入闯关'}${ico('go')}</span></button>`
- }
- function station(j,part,n,p){
-  const [x,y]=pos[j],i=part*7+j,s=stages[i],locked=i>n,complete=!!p.wins[i],now=p.active?.i===i
-  const status=now?'进行中':locked?'未解锁':complete?'已通关':'可挑战'
-  return `<button type="button" ${actAttr('cpStation',i)} class="cpStop${locked?' locked':''}${complete?' done':''}${now?' savedRun':''}" style="left:${x}%;top:${y}%"
-   aria-label="${place(i)}，${s.name}，${status}" aria-pressed="${selected===i}" title="${status}">
-   <b>${num(i+1)}</b><small>${s.name}</small>${complete||now?'<i>'+ico(now?'save':'check')+'</i>':''}</button>`
- }
- function open(i){
-  const p=progress(),done=cleared(p)
-  selected=isStage(i)?i:next(p)
-  const s=stages[selected],part=Math.floor(selected/7),d=pickDeck(p),r=p.active
-  const pending=r?.i===selected,locked=selected>done,won=p.wins[selected],f=factions[s.fs[0]],focus=document.activeElement
-  const wasNode=focus?.dataset?.act==='cpStation'
-  const tab=(j,title)=>`<button type="button" class="cpTab" ${actAttr('cpChapter',j)} aria-pressed="${j===part}">${title}<span>${clamp(done-j*7,0,7)} / 7</span></button>`
-  const artwork=k=>`<img draggable="false" src="${illustration(cards[k])}" alt="">`
-  const selectedDeck=pending?r.deck:d
-  const phase=pending?(r.truth.phase==='swap'?'起手换牌':'第 '+r.truth.turn+' 回合'):''
-  const action=pending?'继续战斗':!d?'快速组牌并挑战':won?'重玩本关':'开始挑战'
-  if(screen!=='campaign')setPage('campaign')
-  else dismiss()
-  app.innerHTML=pageHeader('闯关模式','都市巡行','duel',`<button class="cpWallet" title="打开藏品商店" ${actAttr('vault','shop')}>${coin()}${balance()}<small>金币</small></button>`)+`
-  <div class="cpLayout">
-   <section class="cpAtlas">
-    <div class="cpTabs">${tab(0,'上篇 · 烟霭')}${tab(1,'下篇 · 星夜')}</div>
-    <div class="cpMap" aria-label="都市路线图">
-     <img draggable="false" src="${skyline(part)}" alt="">
-     <div class="cpHighway" aria-hidden="true"><img draggable="false" src="${train(part)}" alt=""></div>
-     <img draggable="false" src="${track(part,done)}" alt="">
-     ${pos.map((_,j)=>station(j,part,done,p)).join('')}
-    </div>
-    <div class="cpBelow">
-     <span>通关 <b>${num(done)}</b> / ${N}</span>
-     <span class="cpTicks">${stages.map((_,i)=>'<i class="'+(p.wins[i]?'filled':i===done?'next':'')+'"></i>').join('')}</span>
-     ${r&&r.i!==selected?btn('回到暂存关卡','cpStation',r.i,'save','sm'):btn(done===N?'终点':'当前关卡','cpStation',Math.min(done,N-1),'target','sm')}
-    </div>
-   </section>
-   <aside class="cpFile" style="--cpAccent:${lightFi(f.idx)}">
-    <header class="cpFileTop">
-     <div class="cpFigure">${artwork(scenes[selected])}</div>
-     <div><span>${place(selected)} <em>·</em> ${ratings[s.tier]}</span><h2>${s.name}</h2>
-      <p>${pending?'已暂存 · '+phase:locked?'通过第 '+num(selected)+' 关后解锁':won?'已通关 '+won+' 次':'待挑战'}</p>
-     </div>
-    </header>
-    <div class="cpIntel">
-     <div class="cpFormation"><strong>${f.name}</strong><span>${s.way}</span></div>
-     <p class="cpAlliance">联盟　${s.fs.slice(1).map(fi=>factions[fi].name).join(' · ')}</p>
-     <div class="cpPicks">${s.keys.map(k=>`<button type="button" ${actAttr('inspect',k)} aria-label="查看${cards[k].name}" title="${cards[k].name}">${artwork(k)}<span>${cards[k].name}</span></button>`).join('')}</div>
-     <p class="cpTip">${s.tip}</p>
-    </div>
-    <div class="cpPay"><span>${coin()}${won?'重玩通关':'首次通关'} <strong>+${amount(p,s)}</strong></span><small>${won?'首通 +'+s.first+' 已领取':'重玩 +'+s.again}</small></div>
-    <button class="cpDeck" ${actAttr('cpDeck')} type="button">${ico('decks')}<span><small>${pending?'暂存卡组':'出战卡组'}</small><b>${esc(selectedDeck?.name||'尚未构筑')}</b></span><em>${pending?'重新挑战':selectedDeck?'更换':'自行构筑'}</em>${ico('right')}</button>
-    <div class="cpAction">${locked?btn('前往第 '+num(done+1)+' 关','cpStation',done,'go','big'):btn(action,'cpPlay',selected,pending?'go':'cross','primary big')}</div>
-   </aside>
-  </div>
-  ${!canStore?'<p class="red">当前浏览器无法保存，关闭页面会失去进度。</p>':''}`
-  if(wasNode)app.querySelector('.cpStop[aria-pressed=true]')?.focus({preventScroll:true})
- }
- function pick(){
-  const p=progress(),d=pickDeck(p),pending=p.active?.i===selected
-  const list=db.decks.filter(allowed).map(t=>`<button class="cpOption" type="button" ${actAttr('cpPick',t.uid)} aria-pressed="${t.uid===d?.uid}">
-   <img alt="" src="${illustration(cards[t.ids[0]])}"><span><b>${esc(t.name)}</b><small>${t.fs.map(fi=>factions[fi].name).join(' · ')}</small></span>
-   ${ico(t.uid===d?.uid?'check':'right')}</button>`).join('')
-  modal(pending?'选择卡组重新挑战':'选择出战卡组',`${pending?'<p class="asktext">重新挑战将替换当前暂存。已获得的金币和已通关的进度不受影响。</p>':''}
-   <div class="cpOptions">${list||'<p>请先保存一套 50 张的合法卡组。</p>'}</div>
-   <div class="actionline">${btn('关闭','dismiss')}${btn('添加卡组','buildForDuel','','plus','primary')}</div>`,'50 CARDS',null,'small')
- }
- function fresh(d){
-  const p=progress(),i=selected
-  if(!allowed(d))return pick()
-  if(i>cleared(p))return toast('请先通过上一关')
-  if(!p.active)return start(i,d)
-  agree('重新开始挑战','将替换第 '+num(p.active.i+1)+' 关的暂存对局，已通关记录保留。确定使用「'+esc(d.name)+'」开始第 '+num(i+1)+' 关吗？',()=>start(i,d),'开始挑战')
+  modal('暂停战役',`<p class="asktext">可在下次进入时从当前行动继续。认输将立即结束这次战役，并结算已有战绩。</p>
+   <div class="actionline">${btn('认输','jConcede','','flag','warn')}${btn('继续战斗','dismiss')}${btn('保存离开','jPark','','save','primary')}</div>`,'PAUSE',modalHold(g),'small')
  }
  Object.assign(actMap,{
-  campaign:()=>open(),
-  cpChapter(v){
-   const p=progress(),base=+v*7
-   open(clamp(next(p),base,base+6))
+  campaign:open,jPass:pass,jGuide:guide,jProgress:progress,jLog:history,
+  jDifficulty:difficulty,
+  jLevel(n){
+   const k=Number(n)
+   if(active()||!Number.isInteger(k)||k<0||k>p.ascent)return
+   p.difficulty=k;commit();open()
   },
-  cpStation:v=>open(+v),
-  cpDeck:pick,
-  cpPick(id){
-   const p=progress(),d=getD(id)
-   if(!allowed(d))return toast('请选择合法卡组')
-   if(p.active?.i===selected)return fresh(d)
-   p.deck=d.uid;save();open(selected)
+  jTreasure(){proceed(V.treasure(p))},
+  jQuick(){const d=starterDeck();if(d){chosen=d.uid;open()}},
+  jStart(){
+   const d=ready()||starterDeck()
+   if(!d||!V.begin(p,d,uid(),Math.floor(Math.random()*4294967296)))return
+   db.current=d.uid;proceed(true)
   },
-  cpPlay(v){
-   const p=progress()
-   if(screen!=='campaign'||selected!==+v||selected>cleared(p))return
-   if(p.active?.i===selected)return resume(p.active)
-   fresh(pickDeck(p)||starterDeck())
+  jSelect(id){
+   const r=active(),key=+id
+   if(!r||!V.choices(r).includes(key))return
+   selected=key
+   for(const b of $$('.jStop'))b.setAttribute('aria-pressed',String(+b.dataset.val===key))
+   $('#jDetail').innerHTML=preview(r,r.map.nodes[key])
   },
-  cpAgain(v){
-   if(!game?.campaign||game.truth.phase!=='over')return
-   leaveBattle()
-   if(selected!==+v)open(+v)
-   fresh(pickDeck(progress()))
+  jVisit:id=>proceed(V.visit(p,+id)),jSkip:id=>proceed(V.visit(p,+id,true)),jDecide:id=>proceed(V.decide(p,+id)),
+  jDepart:()=>proceed(V.depart(active())),jRest:()=>proceed(V.rest(active())),
+  jBuy(id){const prior=window.scrollY;proceed(V.buy(p,+id));if(innerWidth>700)window.scrollTo(0,prior)},
+  jSellMenu:()=>inventory('sell'),jGear:()=>inventory('gear'),jCards:()=>inventory('cards'),
+  jSell(id){
+   if(!V.sell(active(),id))return
+   const msg=active().reveal.msg
+   commit();open()
+   if(V.canSell(active()))inventory('sell')
+   toast(msg)
   },
-  cpPark(){if(!game?.campaign)return;record(game);leaveBattle()},
-  cpGiveUp(){if(!game?.campaign)return;dismiss();clearTimeout(game.aiTimer);sendMove({kind:'concede'})}
+  jWear(id){
+   if(!V.wear(active(),id))return
+   scroll=dialog.scrollTop;commit();open();inventory('gear',false)
+  },
+  jInspect(id){
+   scroll=dialog.scrollTop
+   inspect(id)
+   dlgClose=()=>{if(active())inventory(mode,false)}
+  },
+  jAdd:id=>changeCard(id,true),jRemove:id=>changeCard(id,false),
+  jAuto(){if(!active()||active().state==='battle')return;draft=V.auto(active());scroll=0;inventory('cards',false)},
+  jSaveDeck(){if(!V.edit(active(),draft))return;commit();open();toast('已更新本次战役的出战卡组')},
+  jClaim:i=>proceed(V.claim(p,+i)),jGate:v=>proceed(V.gate(p,!!+v)),
+  jDone(){if(p.last)p.last.unseen=false;commit();open()},jLast(){if(p.last&&!active())mount(summary(),p.last.floor)},
+  jPause(){
+   modal('保存与离开',`<p>路线、牌库和携带的饰品已在本机自动保存。选择「结束战役」将结算战绩并清空本次行囊。</p>
+    <div class="actionline">${btn('结束战役','jAbandon','','flag','warn')}${btn('保存回大厅','jHome','','save','primary')}</div>`,'CAMP',null,'small')
+  },
+  jAbandon(){agree('确认结束本次战役','已解锁的内容会保留，眼、备选牌和装备会随本次战役结束而清空。',()=>proceed(V.finish(p,'主动撤离')),'结束并结算')},
+  jHome(){commit();home()},
+  jPark(){if(!game?.campaign)return;const g=game;record(g);dismiss();abortResolution();clearTimeout(g.aiTimer);home()},
+  jConcede(){if(!game?.campaign)return;dismiss();clearTimeout(game.aiTimer);sendMove({kind:'concede'})}
  })
- return {entry,choose,record,back,quit,result,canResume}
+ return {entry,open,back:open,record,quit,result,syncPhase,canResume,choose:(v,g)=>V.choose(v,g.campaign),profile:p,relicBox,progress,pass}
 })()

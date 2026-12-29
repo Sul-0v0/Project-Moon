@@ -33,10 +33,10 @@ function sendMove(a){
 }
 function scheduleAI(){
  const g=game
- if(!g||g.presenting||g.online||g.truth.phase!=='play'||g.truth.active!==1)return
+ if(!g||g.presenting||g.reading||g.online||g.truth.phase!=='play'||g.truth.active!==1)return
  clearTimeout(g.aiTimer)
  g.aiTimer=setTimeout(()=>{
-  if(g!==game||g.presenting||g.truth.phase!=='play'||g.truth.active!==1)return
+  if(g!==game||g.presenting||g.reading||g.truth.phase!=='play'||g.truth.active!==1)return
   const s=g.truth,n=s.log.length
   let action
   try{
@@ -93,11 +93,12 @@ function playerBar(p){
 }
 function mulligan(){
  const s=game.state,p=seats(),me=s.p[p],isWatcher=game.seat===-1,waiting=me.ready||isWatcher
- return `<div class="mulligan">${pageHeader(game.online?(isWatcher?'正在观战':'联机对战'):game.campaign?.label||'AI 对决',isWatcher?'SPECTATE':'OPENING HAND','quitBattle',btn('规则说明','rules','','book','sm'))}
+ return `<div class="mulligan">${pageHeader(game.online?(isWatcher?'正在观战':'联机对战'):game.campaign?.label||'AI 对决',isWatcher?'SPECTATE':'OPENING HAND','quitBattle',game.campaign?glyph('cards','jCards','战役卡册')+glyph('spark','jGear','随身饰品'):btn('规则说明','rules','','book','sm'))}
  <section class="opening">
  <div class="row opener">${badge(me.fs[0])}<span>${esc(game.names[p])}</span><b>VS</b><span>${esc(game.names[1-p])}</span>${badge(s.p[1-p].fs[0])}</div>
  <h1>${waiting?(isWatcher?'双方正在换牌':'等待对手完成换牌'):'选择起手牌'}</h1>
  <p>${isWatcher?'换牌完成后会自动进入战场。':(s.first===p?'你是先手，起手 4 张。':'你是后手，起手 5 张。')+(waiting?'':'点击想换掉的牌，可一次更换任意张。')}</p>
+ ${s.journey?.difficulty>=5?'<div class="panicNotice">难度 5 · 换牌结束后，1 张恐慌加入手牌，2 张洗入牌库。</div>':''}
  ${!isWatcher?`<div class="openCards">${me.hand.map(i=>`<div class="swapCard ${game.swaps.includes(i.id)?'replace':''}">${cardFace(cards[i.key],{action:waiting?'':'swapCard',value:i.id,mode:'openingcard'})}<span>${game.swaps.includes(i.id)?'将换掉此牌':'保留'}</span></div>`).join('')}</div>`:''}
  ${!waiting?btn(game.swaps.length?'更换 '+game.swaps.length+' 张并开始':'全部保留，开始对决','redraw','','go','primary big'):''}</section></div>`
 }
@@ -106,8 +107,8 @@ function tokenTile(u){
  const chosen=game.choice,active=chosen?.id===u.id,valid=game.targets.includes(u.id),partial=chosen?.targets.includes(u.id)
  const movable=game.allowed.some(x=>x.id===u.id),own=u.p===seats(),m=marker(s,u,a)
  const flags=[active?'selected':'',valid?'aimable':'',partial?'targeted':'',movable?'usable':'',own?'friendly':'hostile',u.hq?'hq':'',a.guard?'isguard':''].join(' ')
- return `<button type="button" data-unit="${u.id}" ${u.hq?'':'data-card="'+c.id+'"'} class="unit ${flags}" ${actAttr('aim',u.id)} style="${u.hq?factionTone(fi):tones(c)}">
- ${u.hq?headquartersCard(fi,u.hp,true,game.seat<0?who(u.p):own?'我方':'敌方')
+ return `<button type="button" data-unit="${u.id}" ${u.hq?'':'data-card="'+c.id+'"'} class="unit ${flags} ${!u.hq&&Skins.isFoil(c)?'isFoil':''}" ${actAttr('aim',u.id)} style="${u.hq?factionTone(fi):tones(c)}">
+ ${u.hq?u.p===1&&s.journey?.enemy>=0?CityArt.foeCard(WarCards.enemies[s.journey.enemy],u.hp):headquartersCard(fi,u.hp,true,game.seat<0?who(u.p):own?'我方':'敌方')
  :`<span class="nodeTitle">${payLabel(c,a.fee)}<b>${esc(c.name)}</b></span>
  <div class="tokenArt"><div class="tokenPortrait"><img draggable="false" alt="" src="${illustration(c)}"></div>
 
@@ -121,7 +122,7 @@ function lane(name,list,kind,count,showGaps){
 }
 function handFace(i,index,list){
  let c=cards[i.key],can=game.allowed.some(a=>a.id===i.id),active=game.choice?.id===i.id
- return `<button type="button" class="hcard ${c.unit?'handUnit':'handOrder'} ${can?'usable':''} ${active?'selected':''} ${i.armed?'armed':''}" data-hand="${i.id}" ${actAttr('playHand',i.id)} style="${tones(c)};${fanStyle(index,list.length)}" data-card="${i.key}">
+ return `<button type="button" class="hcard ${Skins.isFoil(c)?'isFoil':''} ${c.unit?'handUnit':'handOrder'} ${can?'usable':''} ${active?'selected':''} ${i.armed?'armed':''}" data-hand="${i.id}" ${actAttr('playHand',i.id)} style="${tones(c)};${fanStyle(index,list.length)}" data-card="${i.key}">
  <span class="handTop">${payLabel(c)}<span>${c.unit?esc(c.name):i.armed?'已激活':c.type}</span></span><div class="handpic"><img src="${illustration(c)}" alt="" draggable="false"></div>
  <div class="handStats">${c.unit?`<strong class="atk">${ico('sword',12)}${c.attack}</strong>${rolePicture(c.role)}<b class="hp">${c.defense}${ico('heart',12)}</b>`:`<strong><i>${c.type==='反制'?'?':'!'}</i>${esc(c.name)}</strong>`}</div><div class="handText">${esc(c.desc)}</div><div class="miniGrade" aria-label="等级 ${c.rarity}">${c.rarity}</div></button>`
 }
@@ -138,7 +139,7 @@ function board(){
  const frontName=s.front.length?(s.front[0].p===p?(watch?'甲方':'我方'):(watch?'乙方':'敌方'))+'前线':'前线'
  const whoTurn=g.presenting?'结算中':s.phase==='over'?'对局结束':watch?who(s.active)+'回合':turn?'我方回合':g.busy?'同步中':'对方回合'
  return `<header class="battlehead"><div class="row deskTitle">${glyph('flag','quitBattle',watch||s.phase==='over'?'离开':'退出对局')}<small>${watch?'观战':g.online?'房间 '+esc(g.room):g.campaign?.label||'AI 对决'}</small></div>
- <div class="row fightMenu">${g.online&&!watch&&s.phase!=='over'?glyph('copy','netShare','邀请观战'):''}${glyph('log','showLog','战斗记录')}${glyph('book','rules','规则说明')}${glyph('settings','settings','设置')}</div></header>
+ <div class="row fightMenu">${g.campaign&&s.phase!=='over'?glyph('cards','jCards','战役卡册')+glyph('spark','jGear','随身饰品'):''}${g.online&&!watch&&s.phase!=='over'?glyph('copy','netShare','邀请观战'):''}${glyph('log','showLog','战斗记录')}${glyph('book','rules','规则说明')}${glyph('settings','settings','设置')}</div></header>
  <div class="battle-main">
  <div class="playzone">
  ${playerBar(1-p)}
@@ -158,6 +159,7 @@ function board(){
 }
 function syncBoard(events=[]){
  const g=game;if(!g||screen!=='battle')return
+ if(g.campaign)Campaign.syncPhase(g)
  const s=g.state,arena=$('#arena')
  const handOffset=$('.hand',arena)?.scrollLeft||0
  const old=new Map($$('.unit',arena).map(el=>[+el.dataset.unit,{r:el.getBoundingClientRect(),el}]))
